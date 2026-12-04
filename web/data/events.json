@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-03 21:21:41",
-  "total_events": 66,
-  "total_free": 35,
-  "total_hot": 5,
+  "updated_at": "2026-12-04 10:58:12",
+  "total_events": 73,
+  "total_free": 43,
+  "total_hot": 4,
   "top_venues": [
     {
       "id": "legacy_tpe",
@@ -10,7 +10,7 @@
       "city": "臺北市",
       "tagline": "華山旗艦中型專場空間",
       "vibe": "專場指標",
-      "count": 7
+      "count": 8
     },
     {
       "id": "live_warehouse",
@@ -58,6 +58,22 @@
       "city": "臺北市",
       "tagline": "中正・英式街頭酒館與龐克音牆",
       "vibe": "街頭躁動",
+      "count": 1
+    },
+    {
+      "id": "paramount",
+      "name": "百樂門酒館",
+      "city": "高雄市",
+      "tagline": "高雄熱血獨立龐克小酒館",
+      "vibe": "南方地下核心",
+      "count": 1
+    },
+    {
+      "id": "taipei_arena",
+      "name": "台北小巨蛋 / 北流",
+      "city": "臺北市",
+      "tagline": "大型萬人體育館與流行音樂中心",
+      "vibe": "殿堂大場",
       "count": 1
     },
     {
@@ -1158,6 +1174,110 @@
     },
     {
       "id": "ev_42",
+      "title": "寫信馬拉松 - 12/12台北場",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "華山文創園區中4A館",
+      "venue_id": "other",
+      "location": "華山文創園區中4A館",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "someshiit 山姆",
+        "Lizi 栗子"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10405/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/09b5b3462bad4dc78643c2d632826202.jpeg"
+    },
+    {
+      "id": "ev_43",
+      "title": "2026 條通祭 — 條音派對 -12/12",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "林森公園",
+      "venue_id": "other",
+      "location": "林森公園",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "陳珊妮",
+        "Yuragi",
+        "Hello Nico",
+        "持修",
+        "Suspended 4th",
+        "拍謝少年 Sorry Youth",
+        "イルカポリス 海豚刑警",
+        "DJ MATT",
+        "DJ Smash"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10401/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/3757b1af86684f5eae9eda88312a1426.jpeg"
+    },
+    {
+      "id": "ev_44",
+      "title": "重型宇宙派對 EP8：POPCORN",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "百樂門酒館",
+      "venue_id": "paramount",
+      "location": "百樂門酒館",
+      "city": "高雄市",
+      "region": "南部",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "漁光倒 Yuguang Fall",
+        "乙水 yeewater",
+        "莊蕎嫣 Faye.",
+        "ANTi FALL"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/9821/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/08/08/ab549b0113164b96b5fd22a4ef797afb.jpeg"
+    },
+    {
+      "id": "ev_45",
+      "title": "顏社二十一週年演唱會-12/12",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "台北小巨蛋 / 北流",
+      "venue_id": "taipei_arena",
+      "location": "台北小巨蛋 / 北流",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "迪拉Dela",
+        "Soft Lipa",
+        "國蛋GorDoN",
+        "MISS KO葛仲珊",
+        "李英宏 DJ DIDILONG",
+        "Leo王",
+        "春艷 Chunyan",
+        "李權哲",
+        "PUZZLEMAN",
+        "DJ MR.GIN",
+        "陳嫺靜",
+        "趙翊帆",
+        "方品融"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10078/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/03/496c40b185874cb987a3962f95a0f5b0.jpeg"
+    },
+    {
+      "id": "ev_46",
       "title": "2026 魏品勻 David Wei 《還好我們都被生出來了》Full Band 發片專場",
       "date": "2026-12-12",
       "time": "",
@@ -1175,6 +1295,107 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv0424581",
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/1bf741488d694da78cec156ca877b949.jpeg"
+    },
+    {
+      "id": "ev_47",
+      "title": "ON FIRE DAY 2026 滅火器高雄巨蛋演唱會",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "高雄巨蛋",
+      "venue_id": "other",
+      "location": "高雄巨蛋",
+      "city": "高雄市",
+      "region": "南部",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "滅火器 Fire EX."
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/9742/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/07/25/501a83dfc7ba44c3b5fd11606e74931e.jpeg"
+    },
+    {
+      "id": "ev_48",
+      "title": "Legacy Presents【2026都市女聲】：小球（莊鵑瑛）《Reset：Roots》－台北場",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "Legacy Taipei",
+      "venue_id": "legacy_tpe",
+      "location": "Legacy Taipei",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "NT$ 1,700 - 3,200",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "莊小球",
+        "小球（莊鵑瑛）"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv04196b4",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/04/9aeeda98290143518998cda5a235ea8d.png"
+    },
+    {
+      "id": "ev_49",
+      "title": "書帆 ShuShu 2026《長出自己的樣子》專場",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "野地方 Wild Lab",
+      "venue_id": "other",
+      "location": "野地方 Wild Lab",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "書帆 ShuShu"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10179/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/17/b72dde79ce544d27a0400139d1970778.jpeg"
+    },
+    {
+      "id": "ev_50",
+      "title": "台中一",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "Legacy Taipei",
+      "venue_id": "legacy_tpe",
+      "location": "Legacy Taipei",
+      "city": "臺中市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "美秀集團"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10265/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/eabeac269801444b82c3dd8e8b643841.jpeg"
+    },
+    {
+      "id": "ev_51",
+      "title": "deca joins［SPACED］NIGHT SOUND BATH 夜間聲浴-12/12",
+      "date": "2026-12-12",
+      "time": "",
+      "venue": "忠泰樂生活",
+      "venue_id": "other",
+      "location": "忠泰樂生活",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "deca joins"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10360/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/b36dc79372db45eebf13659c901ca461.jpeg"
     },
     {
       "id": "indievox_《永遠是生誕祭有多好》鬼灯翠生誕祭_2026-12-12",
@@ -1219,26 +1440,6 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv042231e",
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042231e_05967e0c5a616eddc586ff341ce0e754.png"
-    },
-    {
-      "id": "indievox_Legacy Presents：小球（莊鵑瑛）《Rese..._2026-12-12",
-      "title": "Legacy Presents：小球（莊鵑瑛）《Rese...",
-      "date": "2026-12-12",
-      "time": "19:30",
-      "venue": "Legacy Taipei",
-      "venue_id": "legacy_tpe",
-      "location": "Legacy Taipei",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "NT$ 1,700 - 3,200",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "小球（莊鵑瑛）"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv04196b4",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04196b4_cfeb4c3d5606f7398264dadfda66f6a2.jpg"
     },
     {
       "id": "indievox_Smiling death on the stage 第七層 墮戀地獄_2026-12-13",
@@ -1497,24 +1698,6 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/27_iv04329a5",
       "image_url": "https://indievox.static.tixcraft.com/images/activity/27_iv04329a5_be402265a835ea3ae5eaeeeb46e07cb6.jpeg"
-    },
-    {
-      "id": "indievox_白昼夢観測者 天乃絵空2027生誕祭＆1st original song release_2027-01-30",
-      "title": "白昼夢観測者 天乃絵空2027生誕祭＆1st original song release",
-      "date": "2027-01-30",
-      "time": "",
-      "venue": "Live House",
-      "venue_id": "other",
-      "location": "Live House",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": true,
-      "performers": [],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/27_iv042902e",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/27_iv042902e_ce53d0b01d04cec5fc9021f6af98394b.png"
     },
     {
       "id": "indievox_Legacy PresentsHaezee黃瑋昕《SOFT CHAOS 失序是種浪漫》-台中場_2027-01-31",
