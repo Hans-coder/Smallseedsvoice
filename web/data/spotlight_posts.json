@@ -1,37 +1,8 @@
 [
   {
     "type": "spotlight",
-    "title": "虎山音樂祭 Tiger Mountain Ramble",
-    "text": "⚑ 2026/12/05㊅ 《虎山音樂祭 Tiger Mountain Ramble》（售票）\n\n❑ 地點：[Unknown] Live House ❑\n\n▶ 購票系統：Indievox\n\n💬 這陣容太扯了吧！快 @ 你那個聽團狂魔朋友 👇\n\n🔗 依展演空間看全台本週演出：見首頁連結",
-    "images": [
-      "https://indievox.static.tixcraft.com/images/activity/26_iv04241ad_b17123c527390d00f83ba8b229024820.jpg"
-    ],
-    "event": {
-      "activity_id": "indievox_虎山音樂祭 Tiger Mountain Ramble_2026-12-05",
-      "name": "虎山音樂祭 Tiger Mountain Ramble",
-      "performers": [],
-      "date": "2026-12-05",
-      "start_time": null,
-      "time": "Unknown",
-      "venue_name": "Live House",
-      "city": "Unknown",
-      "price": null,
-      "ticket_sale_date": null,
-      "is_free": "unknown",
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv04241ad",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04241ad_b17123c527390d00f83ba8b229024820.jpg",
-      "note": "Scraped from Indievox (Table View)",
-      "reliability": "official",
-      "is_hot": true,
-      "card_url": "cards/spotlight_1.jpg"
-    },
-    "card_url": "cards/spotlight_1.jpg"
-  },
-  {
-    "type": "spotlight",
     "title": "《永遠是生誕祭有多好》鬼灯翠生誕祭",
-    "text": "⚑ 2026/12/12㊅ 13:00 《《永遠是生誕祭有多好》鬼灯翠生誕祭》（售票）\n\n➤ 卡司陣容：\n♥︎鬼灯翠 w/99ㄑㄑ ♥︎琉璃花RURIKA\n\n❑ 地點：[Unknown] LIVE WAREHOUSE 小庫 ❑\n\n▶ 購票系統：Indievox\n\n💬 聽過他們的舉手！你私心最推他們哪一首歌？🎧\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "text": "⚑ 2026/12/12㊅ 13:00 《《永遠是生誕祭有多好》鬼灯翠生誕祭》（售票）\n\n➤ 卡司陣容：\n♥︎鬼灯翠 w/99ㄑㄑ ♥︎琉璃花RURIKA\n\n❑ 地點：[Unknown] LIVE WAREHOUSE 小庫 ❑\n\n▶ 購票系統：Indievox\n\n💬 這陣容太扯了吧！快 @ 你那個聽團狂魔朋友 👇\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
       "https://indievox.static.tixcraft.com/images/activity/26_iv0426486_68e0de3e64904ddcb7d358384217c926.jpg"
     ],
@@ -59,14 +30,14 @@
       "is_discovery": false,
       "performer_profiles": {},
       "genre": "Other",
-      "card_url": "cards/spotlight_2.jpg"
+      "card_url": "cards/spotlight_1.jpg"
     },
-    "card_url": "cards/spotlight_2.jpg"
+    "card_url": "cards/spotlight_1.jpg"
   },
   {
     "type": "spotlight",
     "title": "龐克折返跑音樂節",
-    "text": "⚑ 2026/12/12㊅ 12:00 《龐克折返跑音樂節》（售票）\n\n➤ 卡司陣容：\n♥︎來自台灣 ♥︎日本 ♥︎韓國 ♥︎新加坡 等亞洲地區約40組樂團\n\n❑ 地點：[Unknown] 水湳轉運中心 戶外草地廣場 ❑\n\n▶ 購票系統：Indievox\n\n💬 假日還不知道去哪晃？先轉發收藏起來，找朋友衝一波 🏃‍♂️\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "text": "⚑ 2026/12/12㊅ 12:00 《龐克折返跑音樂節》（售票）\n\n➤ 卡司陣容：\n♥︎來自台灣 ♥︎日本 ♥︎韓國 ♥︎新加坡 等亞洲地區約40組樂團\n\n❑ 地點：[Unknown] 水湳轉運中心 戶外草地廣場 ❑\n\n▶ 購票系統：Indievox\n\n💬 標記那個每次都說要聽團、但最後放鳥的朋友一起衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
       "https://indievox.static.tixcraft.com/images/activity/26_iv042231e_05967e0c5a616eddc586ff341ce0e754.png"
     ],
@@ -96,55 +67,66 @@
       "is_discovery": false,
       "performer_profiles": {},
       "genre": "Other",
+      "card_url": "cards/spotlight_2.jpg"
+    },
+    "card_url": "cards/spotlight_2.jpg"
+  },
+  {
+    "type": "spotlight",
+    "title": "黑熊部落 - 12/6",
+    "text": "⚑ 2026/12/06㊐ 《黑熊部落 - 12/6》（免費）\n\n➤ 卡司陣容：\n♥︎瑜珈Dehna ♥︎PUZZLEMAN ♥︎emoment ♥︎someshiit 山姆 ♥︎Barbara ♥︎嶼浵．Isle of tone ♥︎Junkyard Shaman ♥︎Afra Lin ♥︎蘇文劭劭Shao ♥︎馬尾\n\n❑ 地點：[南投縣] 顏氏牧場 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "images": [
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/58e3fd9fb48a4c858a7cf510c3c57c77.jpeg"
+    ],
+    "event": {
+      "name": "2026 黑熊部落 - 12/6",
+      "date": "2026-12-06",
+      "time": "10:00",
+      "venue_name": "顏氏牧場",
+      "city": "南投縣",
+      "performers": [
+        "瑜珈Dehna",
+        "PUZZLEMAN",
+        "emoment",
+        "someshiit 山姆",
+        "Barbara",
+        "嶼浵．Isle of tone",
+        "Junkyard Shaman",
+        "Afra Lin",
+        "蘇文劭劭Shao",
+        "馬尾"
+      ],
+      "source_url": "https://streetvoice.com/gigs/10399/",
+      "ticket_url": "https://streetvoice.com/gigs/10399/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/58e3fd9fb48a4c858a7cf510c3c57c77.jpeg",
+      "source": "StreetVoice",
+      "is_free": "unknown",
       "card_url": "cards/spotlight_3.jpg"
     },
     "card_url": "cards/spotlight_3.jpg"
   },
   {
     "type": "spotlight",
-    "title": "黑熊部落 - 12/5",
-    "text": "⚑ 2026/12/05㊅ 《黑熊部落 - 12/5》（免費）\n\n➤ 卡司陣容：\n♥︎睡後故事 ♥︎Aloha Production 夏悅舞集 ♥︎YoungLee 337 ♥︎DSPS ♥︎伍悅 ♥︎裘海正 ♥︎小老虎jfever ♥︎HARIKUYAMAKU ♥︎鄒紹凡 ♥︎孟萱 ♥︎搭好,我們出不去 ♥︎安慶 age 等 27 組藝人\n\n❑ 地點：[南投縣] 顏氏牧場 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "title": "TWO step to heaven : ONE step from hell",
+    "text": "⚑ 2026/12/06㊐ 《TWO step to heaven : ONE step from hell》（免費）\n\n➤ 卡司陣容：\n♥︎Into The Unknown ♥︎From Ashes ♥︎Tru/Me ♥︎Madcock\n\n❑ 地點：[臺中市] The Pillars 柱 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/4d8afc29e3e4417899b3ba7cd547f381.jpeg"
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/1e5cc2d4a2244e32a648f4b2aca9557a.jpeg"
     ],
     "event": {
-      "name": "2026 黑熊部落 - 12/5",
-      "date": "2026-12-05",
-      "time": "12:40",
-      "venue_name": "顏氏牧場",
-      "city": "南投縣",
+      "name": "TWO step to heaven : ONE step from hell",
+      "date": "2026-12-06",
+      "time": "12:30",
+      "venue_name": "The Pillars 柱",
+      "city": "臺中市",
       "performers": [
-        "睡後故事",
-        "Aloha Production 夏悅舞集",
-        "YoungLee 337",
-        "DSPS",
-        "伍悅",
-        "裘海正",
-        "小老虎jfever",
-        "HARIKUYAMAKU",
-        "鄒紹凡",
-        "孟萱",
-        "搭好,我們出不去",
-        "安慶 age",
-        "克里夫 Cliff",
-        "PiNkChAin",
-        "蔡丹尼",
-        "Cen Cen",
-        "林昀駿 Troy Lin",
-        "BACKBEAT BROTHERS",
-        "DJ KAZULA",
-        "DJ SON",
-        "ARC",
-        "BÜ1",
-        "Ccc333ccc",
-        "Oskii",
-        "KIKIWAWA",
-        "四四拍",
-        "Lin Meng B2B Harikuyamaku"
+        "Into The Unknown",
+        "From Ashes",
+        "Tru/Me",
+        "Madcock"
       ],
-      "source_url": "https://streetvoice.com/gigs/10398/",
-      "ticket_url": "https://streetvoice.com/gigs/10398/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/4d8afc29e3e4417899b3ba7cd547f381.jpeg",
+      "source_url": "https://streetvoice.com/gigs/10274/",
+      "ticket_url": "https://streetvoice.com/gigs/10274/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/1e5cc2d4a2244e32a648f4b2aca9557a.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
       "card_url": "cards/spotlight_4.jpg"
@@ -153,41 +135,24 @@
   },
   {
     "type": "spotlight",
-    "title": "妖山祭・妖霧漫山 Mont. Monster Matsuri・Misty Mountain Mysteria - 12/5",
-    "text": "⚑ 2026/12/05㊅ 《妖山祭・妖霧漫山 Mont. Monster Matsuri・Misty Mountain Mysteria - 12/5》（免費）\n\n➤ 卡司陣容：\n♥︎百合花 ♥︎blu mush ♥︎夢已如來 ♥︎嚎哮排演 ♥︎野巢 ♥︎荒山茉莉 Molly in Mountain ♥︎藍色釣魚竿Bluerod ♥︎錢泥QIANNI ♥︎SecondSun ♥︎妹妹派奇 ♥︎第三象限 ♥︎捌島瑜珈 等 19 組藝人\n\n❑ 地點：[臺北市] 荒山劇場 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "title": "☁️企鵝貓專場",
+    "text": "⚑ 2026/12/06㊐ 《☁️企鵝貓專場》（免費）\n\n➤ 卡司陣容：\n♥︎企鵝貓 Penguincat ♥︎范安婷 Anie Fann\n\n❑ 地點：[臺北市] 女巫店 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/299c4ac966f3486dba2b7ace94a5a20a.jpeg"
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/10/12/e0a9bd26f49046bb9e0d1c2f7d8d1ae4.jpeg"
     ],
     "event": {
-      "name": "2026 妖山祭・妖霧漫山 Mont. Monster Matsuri・Misty Mountain Mysteria - 12/5",
-      "date": "2026-12-05",
-      "time": "13:30",
-      "venue_name": "荒山劇場",
+      "name": "☁️2026企鵝貓專場【一部分的我停留在那一年】",
+      "date": "2026-12-06",
+      "time": "19:00",
+      "venue_name": "女巫店",
       "city": "臺北市",
       "performers": [
-        "百合花",
-        "blu mush",
-        "夢已如來",
-        "嚎哮排演",
-        "野巢",
-        "荒山茉莉 Molly in Mountain",
-        "藍色釣魚竿Bluerod",
-        "錢泥QIANNI",
-        "SecondSun",
-        "妹妹派奇",
-        "第三象限",
-        "捌島瑜珈",
-        "極米 JĊANG",
-        "嘉芸",
-        "媛明袁",
-        "City Pleasure",
-        "Michael Wu",
-        "Finn 黃士勛",
-        "溜水仔"
+        "企鵝貓 Penguincat",
+        "范安婷 Anie Fann"
       ],
-      "source_url": "https://streetvoice.com/gigs/10387/",
-      "ticket_url": "https://streetvoice.com/gigs/10387/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/299c4ac966f3486dba2b7ace94a5a20a.jpeg",
+      "source_url": "https://streetvoice.com/gigs/10155/",
+      "ticket_url": "https://streetvoice.com/gigs/10155/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/12/e0a9bd26f49046bb9e0d1c2f7d8d1ae4.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
       "card_url": "cards/spotlight_5.jpg"
@@ -196,25 +161,25 @@
   },
   {
     "type": "spotlight",
-    "title": "第七屆 Kahuzas 音樂節｜嘎呼拉斯",
-    "text": "⚑ 2026/12/05㊅ 《第七屆 Kahuzas 音樂節｜嘎呼拉斯》（免費）\n\n➤ 卡司陣容：\n♥︎生祥樂隊 ♥︎Sauljaljui 戴曉君 ♥︎滅火器 Fire EX.\n\n❑ 地點：高雄市立寶來國民中學 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "title": "Song of Autumn",
+    "text": "⚑ 2026/12/06㊐ 《Song of Autumn》（免費）\n\n➤ 卡司陣容：\n♥︎深夜康佩尼 ♥︎莎賓娜大樂隊 ♥︎倒數計時 Voidtimer\n\n❑ 地點：[臺中市] The Pillars 柱 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/fca1ee82166945f790f314f622cd2201.jpeg"
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/10/26/2e2ba9c84dfa4a2f99a0f30e8376cdc7.jpeg"
     ],
     "event": {
-      "name": "第七屆 Kahuzas 音樂節｜嘎呼拉斯",
-      "date": "2026-12-05",
-      "time": "15:00",
-      "venue_name": "高雄市立寶來國民中學",
-      "city": "高雄市",
+      "name": "【秋之歌】Song of Autumn【台中場】",
+      "date": "2026-12-06",
+      "time": "19:00",
+      "venue_name": "The Pillars 柱",
+      "city": "臺中市",
       "performers": [
-        "生祥樂隊",
-        "Sauljaljui 戴曉君",
-        "滅火器 Fire EX."
+        "深夜康佩尼",
+        "莎賓娜大樂隊",
+        "倒數計時 Voidtimer"
       ],
-      "source_url": "https://streetvoice.com/gigs/10324/",
-      "ticket_url": "https://streetvoice.com/gigs/10324/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/fca1ee82166945f790f314f622cd2201.jpeg",
+      "source_url": "https://streetvoice.com/gigs/10243/",
+      "ticket_url": "https://streetvoice.com/gigs/10243/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/26/2e2ba9c84dfa4a2f99a0f30e8376cdc7.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
       "card_url": "cards/spotlight_6.jpg"
@@ -223,32 +188,25 @@
   },
   {
     "type": "spotlight",
-    "title": "下酒祭 FEAT.日本",
-    "text": "⚑ 2026/12/05㊅ 《下酒祭 FEAT.日本》（免費）\n\n➤ 卡司陣容：\n♥︎THE WAVY ♥︎DSPS ♥︎工口紳士 ♥︎存在証明 NO FACE NO REaLiTY ♥︎BG8LOCC ♥︎庸俗救星Vulgar Savior ♥︎薄荷綠工廠(Mint Green Mill) ♥︎宅邦戰隊 ♥︎otakuni ♥︎オタク二\n\n❑ 地點：[高雄市] 高雄流行音樂中心 海風廣場 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "title": "YES, SIR!!!!",
+    "text": "⚑ 2026/12/06㊐ 《YES, SIR!!!!》（免費）\n\n➤ 卡司陣容：\n♥︎野舍Yesirr ♥︎波羅密 ボロメ ♥︎文明人 The civilized\n\n❑ 地點：[臺北市] Revolver ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/6915425c9e2e48788bf391a9fc08beb7.jpeg"
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/30/935c232e42b5462bacd241aef7cd2898.jpeg"
     ],
     "event": {
-      "name": "2026下酒祭 FEAT.日本",
-      "date": "2026-12-05",
-      "time": "15:00",
-      "venue_name": "高雄流行音樂中心 海風廣場",
-      "city": "高雄市",
+      "name": "YES, SIR!!!!",
+      "date": "2026-12-06",
+      "time": "19:30",
+      "venue_name": "Revolver",
+      "city": "臺北市",
       "performers": [
-        "THE WAVY",
-        "DSPS",
-        "工口紳士",
-        "存在証明 NO FACE NO REaLiTY",
-        "BG8LOCC",
-        "庸俗救星Vulgar Savior",
-        "薄荷綠工廠(Mint Green Mill)",
-        "宅邦戰隊",
-        "otakuni",
-        "オタク二"
+        "野舍Yesirr",
+        "波羅密 ボロメ",
+        "文明人 The civilized"
       ],
-      "source_url": "https://streetvoice.com/gigs/10400/",
-      "ticket_url": "https://streetvoice.com/gigs/10400/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/6915425c9e2e48788bf391a9fc08beb7.jpeg",
+      "source_url": "https://streetvoice.com/gigs/10437/",
+      "ticket_url": "https://streetvoice.com/gigs/10437/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/30/935c232e42b5462bacd241aef7cd2898.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
       "card_url": "cards/spotlight_7.jpg"
@@ -257,26 +215,30 @@
   },
   {
     "type": "spotlight",
-    "title": "Ring 誓約之聲18週年成人式 - 續。成年主張",
-    "text": "⚑ 2026/12/05㊅ 《Ring 誓約之聲18週年成人式 - 續。成年主張》（免費）\n\n➤ 卡司陣容：\n♥︎Ring -誓約之聲- ♥︎DIZLIKE\n\n❑ 地點：[台北市] 凝聚力音樂娛樂Cohesion Space ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "title": "造音現場｜LOUDER STAGE #04－AMIMA × 布魯飛斯與鐵人 blueface × Simple mind 頭腦簡單",
+    "text": "⚑ 2026/12/09㊂ 《造音現場｜LOUDER STAGE #04－AMIMA × 布魯飛斯與鐵人 blueface × Simple mind 頭腦簡單》（免費）\n\n➤ 卡司陣容：\n♥︎Amima-band ♥︎布魯飛斯與鐵人 ♥︎Simple mind\n\n❑ 地點：[台北市] 凝聚力音樂娛樂Cohesion Space ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/13238227775949e086a10dc7984225cf.jpeg"
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/63b965c20a1447a6b7f58a5f5cc93933.jpeg"
     ],
     "event": {
-      "name": "Ring 誓約之聲18週年成人式 - 續。成年主張",
-      "date": "2026-12-05",
-      "time": "18:30",
+      "name": "造音現場｜LOUDER STAGE #04－AMIMA × 布魯飛斯與鐵人 blueface × Simple mind 頭腦簡單",
+      "date": "2026-12-09",
+      "time": "19:00",
       "venue_name": "凝聚力音樂娛樂Cohesion Space",
       "city": "台北市",
       "performers": [
-        "Ring -誓約之聲-",
-        "DIZLIKE"
+        "Amima-band",
+        "布魯飛斯與鐵人",
+        "Simple mind"
       ],
-      "source_url": "https://streetvoice.com/gigs/10348/",
-      "ticket_url": "https://streetvoice.com/gigs/10348/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/13238227775949e086a10dc7984225cf.jpeg",
+      "source_url": "https://streetvoice.com/gigs/10307/",
+      "ticket_url": "https://streetvoice.com/gigs/10307/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/63b965c20a1447a6b7f58a5f5cc93933.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
+      "is_discovery": false,
+      "performer_profiles": {},
+      "genre": "Other",
       "card_url": "cards/spotlight_8.jpg"
     },
     "card_url": "cards/spotlight_8.jpg"
