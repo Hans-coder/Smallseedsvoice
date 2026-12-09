@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-08 07:26:51",
+  "updated_at": "2026-12-09 06:23:10",
   "total_events": 61,
   "total_free": 32,
-  "total_hot": 2,
+  "total_hot": 3,
   "top_venues": [
     {
       "id": "live_warehouse",
@@ -26,7 +26,7 @@
       "city": "Unknown",
       "tagline": "台中專場旗艦地標",
       "vibe": "中部核心",
-      "count": 5
+      "count": 4
     },
     {
       "id": "pipe",
@@ -302,6 +302,24 @@
       "ticket_platform": "官方售票",
       "ticket_url": "https://streetvoice.com/gigs/10359/",
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/4b08ba5bd93d4f66b6b85a9554f480f5.jpeg"
+    },
+    {
+      "id": "indievox_12/11龐克折返跑前夜祭_2026-12-11",
+      "title": "12/11龐克折返跑前夜祭",
+      "date": "2026-12-11",
+      "time": "",
+      "venue": "Live House",
+      "venue_id": "other",
+      "location": "Live House",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": true,
+      "performers": [],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv043404a",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043404a_f0a4c9ed292eea3ed6ca31e8e88ed31b.jpg"
     },
     {
       "id": "ev_11",
@@ -973,28 +991,6 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04275ca_3d4159b2e89241c8048d9b079a1a2915.jpg"
     },
     {
-      "id": "indievox_Songwriters’ Hangout in SUB 寫歌人的派對 in SUB_2026-12-18",
-      "title": "Songwriters’ Hangout in SUB 寫歌人的派對 in SUB",
-      "date": "2026-12-18",
-      "time": "20:00",
-      "venue": "SUB",
-      "venue_id": "other",
-      "location": "SUB",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "楊大正",
-        "國國",
-        "鄒序"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv043338e",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043338e_6662412d76348baee063eed729a81057.jpg"
-    },
-    {
       "id": "indievox_The Next Big Thing 大團誕生（年終特別場）_2026-12-18",
       "title": "The Next Big Thing 大團誕生（年終特別場）",
       "date": "2026-12-18",
@@ -1017,6 +1013,26 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043265b_bddf3d836d6877863b2e31d560660139.jpg"
     },
     {
+      "id": "indievox_BELISH《想起你的時刻》不插電小巡迴 - 台中場_2026-12-18",
+      "title": "BELISH《想起你的時刻》不插電小巡迴 - 台中場",
+      "date": "2026-12-18",
+      "time": "19:30",
+      "venue": "Legacy Taichung",
+      "venue_id": "legacy_tc",
+      "location": "Legacy Taichung",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "BELISH"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042611a",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042611a_ddaf3bcd4606a73395896c53e2ea0622.jpg"
+    },
+    {
       "id": "indievox_G蛋布丁《布丁的房間》演唱會_2026-12-18",
       "title": "G蛋布丁《布丁的房間》演唱會",
       "date": "2026-12-18",
@@ -1037,8 +1053,30 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04304c2_44b6da62523a29c84ae03e4ae57e1086.jpg"
     },
     {
-      "id": "indievox_『air in hurt』 Hammer Head Shark 2nd EP “air” Releas..._2026-12-18",
-      "title": "『air in hurt』 Hammer Head Shark 2nd EP “air” Releas...",
+      "id": "indievox_Songwriters’ Hangout in SUB 寫歌人的派對 in SUB_2026-12-18",
+      "title": "Songwriters’ Hangout in SUB 寫歌人的派對 in SUB",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "venue": "SUB",
+      "venue_id": "other",
+      "location": "SUB",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "楊大正",
+        "國國",
+        "鄒序"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv043338e",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043338e_6662412d76348baee063eed729a81057.jpg"
+    },
+    {
+      "id": "indievox_『air in hurt』 Hammer Head Shark 2nd EP “air” Rel..._2026-12-18",
+      "title": "『air in hurt』 Hammer Head Shark 2nd EP “air” Rel...",
       "date": "2026-12-18",
       "time": "",
       "venue": "PIPE Live Music",
@@ -1057,24 +1095,65 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0428894_c035838abaac477ed3dc918adc40da09.jpg"
     },
     {
-      "id": "indievox_BELISH《想起你的時刻》不插電小巡迴 - 台中場_2026-12-18",
-      "title": "BELISH《想起你的時刻》不插電小巡迴 - 台中場",
-      "date": "2026-12-18",
-      "time": "19:30",
-      "venue": "Legacy Taichung",
-      "venue_id": "legacy_tc",
-      "location": "Legacy Taichung",
+      "id": "indievox_《射後不理＃ 爽就好了》Live Podcast 【Six and the Citie..._2026-12-19",
+      "title": "《射後不理＃ 爽就好了》Live Podcast 【Six and the Citie...",
+      "date": "2026-12-19",
+      "time": "",
+      "venue": "Live House",
+      "venue_id": "other",
+      "location": "Live House",
       "city": "Unknown",
       "region": "全台其他",
       "price": "售票",
       "is_free": false,
       "is_hot": false,
       "performers": [
-        "BELISH"
+        "Six and the Cities"
       ],
       "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042611a",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042611a_ddaf3bcd4606a73395896c53e2ea0622.jpg"
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042892b",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042892b_d3a2ea579b3578e9398546fc70358f41.jpg"
+    },
+    {
+      "id": "indievox_12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射馬..._2026-12-19",
+      "title": "12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射馬...",
+      "date": "2026-12-19",
+      "time": "",
+      "venue": "Live House",
+      "venue_id": "other",
+      "location": "Live House",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "核子風暴NUCLEAR TEMPEST",
+        "輻射馬"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv041871d",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv041871d_9554c3918762f919e2f5f7e743de5214.png"
+    },
+    {
+      "id": "indievox_人生如電——林生祥30週年演唱會 - 高雄場_2026-12-19",
+      "title": "人生如電——林生祥30週年演唱會 - 高雄場",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "venue": "駁二 LIVE WAREHOUSE",
+      "venue_id": "live_warehouse",
+      "location": "駁二 LIVE WAREHOUSE",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "林生祥"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv0423232",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0423232_35fe78286dc9397b454967ffcdbd532a.jpg"
     },
     {
       "id": "indievox_老吾老以及人之老-台中站：88balaz、胖虎、來者何人_2026-12-19",
@@ -1097,66 +1176,6 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv0431351",
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0431351_ec7955052f4711e7da7f83f4ee022143.jpg"
-    },
-    {
-      "id": "indievox_12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射..._2026-12-19",
-      "title": "12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射...",
-      "date": "2026-12-19",
-      "time": "",
-      "venue": "Live House",
-      "venue_id": "other",
-      "location": "Live House",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "核子風暴NUCLEAR TEMPEST"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv041871d",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv041871d_9554c3918762f919e2f5f7e743de5214.png"
-    },
-    {
-      "id": "indievox_《射後不理＃ 爽就好了》Live Podcast 【Six and the Cities..._2026-12-19",
-      "title": "《射後不理＃ 爽就好了》Live Podcast 【Six and the Cities...",
-      "date": "2026-12-19",
-      "time": "",
-      "venue": "Live House",
-      "venue_id": "other",
-      "location": "Live House",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "Six and the Cities"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042892b",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042892b_d3a2ea579b3578e9398546fc70358f41.jpg"
-    },
-    {
-      "id": "indievox_人生如電——林生祥30週年演唱會 - 高雄場_2026-12-19",
-      "title": "人生如電——林生祥30週年演唱會 - 高雄場",
-      "date": "2026-12-19",
-      "time": "19:00",
-      "venue": "駁二 LIVE WAREHOUSE",
-      "venue_id": "live_warehouse",
-      "location": "駁二 LIVE WAREHOUSE",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "林生祥"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv0423232",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0423232_35fe78286dc9397b454967ffcdbd532a.jpg"
     },
     {
       "id": "indievox_阿克沃 Awkward《裂縫之間》專輯發片場－台北站_2026-12-19",
@@ -1295,24 +1314,6 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042149b_5665f674589ff3b65bf4b04240806c49.png"
     },
     {
-      "id": "indievox_HOME 𝗫 傷心欲絕 台北演出_2026-12-23",
-      "title": "HOME 𝗫 傷心欲絕 台北演出",
-      "date": "2026-12-23",
-      "time": "20:00",
-      "venue": "SUB",
-      "venue_id": "other",
-      "location": "SUB",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042677b",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042677b_2ff7a3ee19c019a61155549a7c585124.jpg"
-    },
-    {
       "id": "indievox_Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep_2026-12-25",
       "title": "Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep",
       "date": "2026-12-25",
@@ -1333,24 +1334,24 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04332de_bcc9e81a9f854cb9f4a90bf52da523a1.jpg"
     },
     {
-      "id": "indievox_Legacy Presents曾淑勤＆王瑞瑜《撥動勤弦，歲月瑜音》_2027-01-17",
-      "title": "Legacy Presents曾淑勤＆王瑞瑜《撥動勤弦，歲月瑜音》",
-      "date": "2027-01-17",
-      "time": "19:00",
-      "venue": "Legacy Taichung",
-      "venue_id": "legacy_tc",
-      "location": "Legacy Taichung",
+      "id": "indievox_ThERE small gig vol.1-秋口 / 施勁瑋_2027-01-16",
+      "title": "ThERE small gig vol.1-秋口 / 施勁瑋",
+      "date": "2027-01-16",
+      "time": "",
+      "venue": "桃園ThERE音樂展演空間",
+      "venue_id": "other",
+      "location": "桃園ThERE音樂展演空間",
       "city": "Unknown",
       "region": "全台其他",
-      "price": "NT$ 1,980 - 2,300",
+      "price": "NT$ 500 - 600",
       "is_free": false,
       "is_hot": false,
       "performers": [
-        "曾淑勤＆王瑞瑜"
+        "秋口 / 施勁瑋"
       ],
       "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/27_iv0433578",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/27_iv0433578_7f57cbebee8d798e1430878f7be5f00d.jpg"
+      "ticket_url": "https://www.indievox.com/activity/detail/27_iv04338c3",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/27_iv04338c3_bfac52c8763bb65c1945ade3b7e3ce9c.png"
     },
     {
       "id": "indievox_Legacy PresentsHaezee黃瑋昕《SOFT CHAOS 失序是種浪漫》-台北場_2027-01-29",
