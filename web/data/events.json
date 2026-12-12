@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-11 11:23:18",
-  "total_events": 59,
-  "total_free": 29,
-  "total_hot": 3,
+  "updated_at": "2026-12-12 11:44:18",
+  "total_events": 62,
+  "total_free": 32,
+  "total_hot": 2,
   "top_venues": [
-    {
-      "id": "live_warehouse",
-      "name": "駁二 LIVE WAREHOUSE",
-      "city": "高雄市",
-      "tagline": "高雄港邊倉庫・南方聽團大本營",
-      "vibe": "港都浪潮",
-      "count": 6
-    },
     {
       "id": "legacy_tpe",
       "name": "Legacy Taipei",
       "city": "臺北市",
       "tagline": "華山旗艦中型專場空間",
       "vibe": "專場指標",
-      "count": 5
+      "count": 6
+    },
+    {
+      "id": "live_warehouse",
+      "name": "駁二 LIVE WAREHOUSE",
+      "city": "高雄市",
+      "tagline": "高雄港邊倉庫・南方聽團大本營",
+      "vibe": "港都浪潮",
+      "count": 4
     },
     {
       "id": "pipe",
@@ -26,14 +26,6 @@
       "city": "臺北市",
       "tagline": "公館水岸・自來水抽水機房派對",
       "vibe": "水岸低頻",
-      "count": 3
-    },
-    {
-      "id": "legacy_tc",
-      "name": "Legacy Taichung",
-      "city": "Unknown",
-      "tagline": "台中專場旗艦地標",
-      "vibe": "中部核心",
       "count": 3
     },
     {
@@ -53,136 +45,33 @@
       "count": 2
     },
     {
+      "id": "legacy_tc",
+      "name": "Legacy Taichung",
+      "city": "Unknown",
+      "tagline": "台中專場旗艦地標",
+      "vibe": "中部核心",
+      "count": 2
+    },
+    {
       "id": "paramount",
       "name": "百樂門酒館",
       "city": "高雄市",
       "tagline": "高雄熱血獨立龐克小酒館",
       "vibe": "南方地下核心",
       "count": 1
+    },
+    {
+      "id": "clapper",
+      "name": "Clapper Studio",
+      "city": "臺北市",
+      "tagline": "三創生活・科技聲光展演館",
+      "vibe": "科技聲光",
+      "count": 1
     }
   ],
   "events": [
     {
       "id": "ev_0",
-      "title": "話梅鹿 Prune Deer “角林 The Antler Woods” 台北發片專場",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "駁二 LIVE WAREHOUSE",
-      "venue_id": "live_warehouse",
-      "location": "駁二 LIVE WAREHOUSE",
-      "city": "高雄市",
-      "region": "南部",
-      "price": "免費",
-      "is_free": true,
-      "is_hot": false,
-      "performers": [
-        "話梅鹿 Prune Deer"
-      ],
-      "ticket_platform": "官方售票",
-      "ticket_url": "https://streetvoice.com/gigs/10209/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/e11925426f6a4f7c88de979ed5f20dc0.jpeg"
-    },
-    {
-      "id": "ev_1",
-      "title": "花式狀態SAVOR:f(23)-雪莉曾SHAriTseng @女巫店",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "女巫店",
-      "venue_id": "other",
-      "location": "女巫店",
-      "city": "臺北市",
-      "region": "全台其他",
-      "price": "免費",
-      "is_free": true,
-      "is_hot": false,
-      "performers": [
-        "雪莉曾SHAriTseng",
-        "羅昊 HG"
-      ],
-      "ticket_platform": "官方售票",
-      "ticket_url": "https://streetvoice.com/gigs/10333/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/13/9acdee9f483d4db198e76c9e91d280ca.jpeg"
-    },
-    {
-      "id": "ev_2",
-      "title": "溫室雜草《MixCheck》專輯發片場 香港站",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "The Burrow",
-      "venue_id": "other",
-      "location": "The Burrow",
-      "city": "九龍",
-      "region": "全台其他",
-      "price": "免費",
-      "is_free": true,
-      "is_hot": false,
-      "performers": [
-        "溫室雜草 Easy Weeds"
-      ],
-      "ticket_platform": "官方售票",
-      "ticket_url": "https://streetvoice.com/gigs/10018/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/09/25/9b280eab48bd4988b3f371374bb345cf.jpeg"
-    },
-    {
-      "id": "ev_3",
-      "title": "高雄場｜Ofelia 歐菲《明年我要出專輯啦！》",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "駁二 LIVE WAREHOUSE",
-      "venue_id": "live_warehouse",
-      "location": "駁二 LIVE WAREHOUSE",
-      "city": "高雄市",
-      "region": "南部",
-      "price": "免費",
-      "is_free": true,
-      "is_hot": false,
-      "performers": [
-        "Ofelia 歐菲"
-      ],
-      "ticket_platform": "官方售票",
-      "ticket_url": "https://streetvoice.com/gigs/10156/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/12/9b051224ac0d4bf3aa8de1ab73e8821c.jpeg"
-    },
-    {
-      "id": "ev_4",
-      "title": "deca joins［SPACED］NIGHT SOUND BATH 夜間聲浴-12/11",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "忠泰樂生活",
-      "venue_id": "other",
-      "location": "忠泰樂生活",
-      "city": "臺北市",
-      "region": "全台其他",
-      "price": "免費",
-      "is_free": true,
-      "is_hot": false,
-      "performers": [
-        "deca joins"
-      ],
-      "ticket_platform": "官方售票",
-      "ticket_url": "https://streetvoice.com/gigs/10359/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/4b08ba5bd93d4f66b6b85a9554f480f5.jpeg"
-    },
-    {
-      "id": "indievox_12/11龐克折返跑前夜祭_2026-12-11",
-      "title": "12/11龐克折返跑前夜祭",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "Live House",
-      "venue_id": "other",
-      "location": "Live House",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": true,
-      "performers": [],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv043404a",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043404a_f0a4c9ed292eea3ed6ca31e8e88ed31b.jpg"
-    },
-    {
-      "id": "ev_5",
       "title": "在我如何如何之前",
       "date": "2026-12-12",
       "time": "",
@@ -202,7 +91,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/11/192508bb876a49e690534c093e7619ae.jpeg"
     },
     {
-      "id": "ev_6",
+      "id": "ev_1",
       "title": "𝗖𝗥𝗔𝗕 𝗣𝗟𝗔𝗬 𝟮𝟬𝟮𝟲 蟹逅小聚場 - 12/12",
       "date": "2026-12-12",
       "time": "",
@@ -246,7 +135,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/d4f84ca04d5b4320b7bd2d305c906c31.jpeg"
     },
     {
-      "id": "ev_7",
+      "id": "ev_2",
       "title": "寫信馬拉松 - 12/12台北場",
       "date": "2026-12-12",
       "time": "",
@@ -267,7 +156,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/09b5b3462bad4dc78643c2d632826202.jpeg"
     },
     {
-      "id": "ev_8",
+      "id": "ev_3",
       "title": "2026 條通祭 — 條音派對 -12/12",
       "date": "2026-12-12",
       "time": "",
@@ -295,7 +184,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/3757b1af86684f5eae9eda88312a1426.jpeg"
     },
     {
-      "id": "ev_9",
+      "id": "ev_4",
       "title": "重型宇宙派對 EP8：POPCORN",
       "date": "2026-12-12",
       "time": "",
@@ -318,7 +207,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/08/08/ab549b0113164b96b5fd22a4ef797afb.jpeg"
     },
     {
-      "id": "ev_10",
+      "id": "ev_5",
       "title": "顏社二十一週年演唱會-12/12",
       "date": "2026-12-12",
       "time": "",
@@ -350,7 +239,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/03/496c40b185874cb987a3962f95a0f5b0.jpeg"
     },
     {
-      "id": "ev_11",
+      "id": "ev_6",
       "title": "2026 魏品勻 David Wei 《還好我們都被生出來了》Full Band 發片專場",
       "date": "2026-12-12",
       "time": "",
@@ -370,7 +259,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/1bf741488d694da78cec156ca877b949.jpeg"
     },
     {
-      "id": "ev_12",
+      "id": "ev_7",
       "title": "ON FIRE DAY 2026 滅火器高雄巨蛋演唱會",
       "date": "2026-12-12",
       "time": "",
@@ -390,7 +279,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/07/25/501a83dfc7ba44c3b5fd11606e74931e.jpeg"
     },
     {
-      "id": "ev_13",
+      "id": "ev_8",
       "title": "Legacy Presents【2026都市女聲】：小球（莊鵑瑛）《Reset：Roots》－台北場",
       "date": "2026-12-12",
       "time": "",
@@ -411,7 +300,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/04/9aeeda98290143518998cda5a235ea8d.png"
     },
     {
-      "id": "ev_14",
+      "id": "ev_9",
       "title": "書帆 ShuShu 2026《長出自己的樣子》專場",
       "date": "2026-12-12",
       "time": "",
@@ -431,7 +320,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/17/b72dde79ce544d27a0400139d1970778.jpeg"
     },
     {
-      "id": "ev_15",
+      "id": "ev_10",
       "title": "台中一",
       "date": "2026-12-12",
       "time": "",
@@ -451,7 +340,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/eabeac269801444b82c3dd8e8b643841.jpeg"
     },
     {
-      "id": "ev_16",
+      "id": "ev_11",
       "title": "deca joins［SPACED］NIGHT SOUND BATH 夜間聲浴-12/12",
       "date": "2026-12-12",
       "time": "",
@@ -515,7 +404,7 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042231e_05967e0c5a616eddc586ff341ce0e754.png"
     },
     {
-      "id": "ev_17",
+      "id": "ev_12",
       "title": "𝗖𝗥𝗔𝗕 𝗣𝗟𝗔𝗬 𝟮𝟬𝟮𝟲 蟹逅小聚場 - 12/13",
       "date": "2026-12-13",
       "time": "",
@@ -542,7 +431,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/ca9578adffa6443c98dd426d8bd26df1.jpeg"
     },
     {
-      "id": "ev_18",
+      "id": "ev_13",
       "title": "Smiling death on the stage 第七層 墮戀地獄",
       "date": "2026-12-13",
       "time": "",
@@ -566,7 +455,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/d893e5cb6e6c4393b0d37e94e9dcf78f.jpeg"
     },
     {
-      "id": "ev_19",
+      "id": "ev_14",
       "title": "寫信馬拉松 - 12/13台北場",
       "date": "2026-12-13",
       "time": "",
@@ -587,7 +476,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/10ab22485a9f442caf7d1d5d0f4229f8.jpeg"
     },
     {
-      "id": "ev_20",
+      "id": "ev_15",
       "title": "2026 條通祭 — 條音派對 -12/13",
       "date": "2026-12-13",
       "time": "",
@@ -615,7 +504,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/08/d92372b8ff314c05be864e6609f4cb5d.jpeg"
     },
     {
-      "id": "ev_21",
+      "id": "ev_16",
       "title": "顏社二十一週年演唱會-12/13加場",
       "date": "2026-12-13",
       "time": "",
@@ -647,7 +536,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/03/dae991680ae247c9b2dffc3e3c979ebb.jpeg"
     },
     {
-      "id": "ev_22",
+      "id": "ev_17",
       "title": "ON FIRE DAY 2026 滅火器高雄巨蛋演唱會-12/13加場",
       "date": "2026-12-13",
       "time": "",
@@ -667,7 +556,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/08/08/337f594e87cd4d4b82916aaf74e80bd4.jpeg"
     },
     {
-      "id": "ev_23",
+      "id": "ev_18",
       "title": "honeydip 2026 ”Before Sunrise” 台北公演",
       "date": "2026-12-13",
       "time": "",
@@ -688,7 +577,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/08/11cbde13a1d14bc1922bc6fbe8545bf6.png"
     },
     {
-      "id": "ev_24",
+      "id": "ev_19",
       "title": "台日爆音10TH 「SHANK × SHOOTUP」",
       "date": "2026-12-13",
       "time": "",
@@ -709,7 +598,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/17/55e4c1420a8d4919b0a52c7c0aeb7669.jpeg"
     },
     {
-      "id": "ev_25",
+      "id": "ev_20",
       "title": "BELISH《想起你的時刻》2026不插電小巡迴-台北場",
       "date": "2026-12-13",
       "time": "",
@@ -729,7 +618,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/22/5b66e2da48304a76b99b9a91279abf8a.jpeg"
     },
     {
-      "id": "ev_26",
+      "id": "ev_21",
       "title": "台中二",
       "date": "2026-12-13",
       "time": "",
@@ -749,7 +638,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/ab84124384464eb3bc6a5f649788a371.jpeg"
     },
     {
-      "id": "ev_27",
+      "id": "ev_22",
       "title": "deca joins［SPACED］NIGHT SOUND BATH 夜間聲浴-12/13",
       "date": "2026-12-13",
       "time": "",
@@ -789,7 +678,7 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0423082_91b7180281a330643e547a37d4e3aee2.jpg"
     },
     {
-      "id": "ev_28",
+      "id": "ev_23",
       "title": "Romantic Theater invites “ 曽我部惠一 ” w/謝明諺",
       "date": "2026-12-14",
       "time": "",
@@ -810,7 +699,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/fa3392c682c94d20bab5aadd4c788308.jpeg"
     },
     {
-      "id": "ev_29",
+      "id": "ev_24",
       "title": "《聖誕大戰2：烈鷹 vs. 王若琳》",
       "date": "2026-12-15",
       "time": "",
@@ -831,7 +720,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/05/00669c1bb96e431ab4d28ceab944d029.jpeg"
     },
     {
-      "id": "ev_30",
+      "id": "ev_25",
       "title": "造音現場｜LOUDER STAGE #05－THE EON永夜 × REMAX × 大鮮肉Big Fresh Men",
       "date": "2026-12-16",
       "time": "",
@@ -853,7 +742,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/d2e05ae919e440a6a6e4ab12bc51266b.jpeg"
     },
     {
-      "id": "ev_31",
+      "id": "ev_26",
       "title": "自然人・冬幻季限定｜昆蟲白—小白＆包子 insecteens guitar duo set",
       "date": "2026-12-17",
       "time": "",
@@ -873,7 +762,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/55376b2e47e043c4a57a2975539ffee4.jpeg"
     },
     {
-      "id": "ev_32",
+      "id": "ev_27",
       "title": "宇宙人《Dear You》Live Tour - 12/17 台北場",
       "date": "2026-12-17",
       "time": "",
@@ -913,14 +802,197 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04275ca_3d4159b2e89241c8048d9b079a1a2915.jpg"
     },
     {
-      "id": "indievox_Songwriters’ Hangout in SUB 寫歌人的派對 in SUB_2026-12-18",
+      "id": "ev_28",
+      "title": "老吾老以及人之老-高雄站：88balaz、胖虎、四分衛",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "中山一路276號",
+      "venue_id": "other",
+      "location": "中山一路276號",
+      "city": "高雄市",
+      "region": "南部",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "88balaz",
+        "四分衛樂團",
+        "胖虎 punkhoo"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10352/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/d943997d4227441dbfd6dcc52259dd79.jpeg"
+    },
+    {
+      "id": "ev_29",
+      "title": "☁️白日夢小島創作專場Daydream Island🏝️",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "Mountaintown Coffee Roasters",
+      "venue_id": "other",
+      "location": "Mountaintown Coffee Roasters",
+      "city": "臺中市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "米粒島Nia"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10183/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/21/ac8b41b85c8b4b8aab9c1652eade3bc7.jpeg"
+    },
+    {
+      "id": "ev_30",
+      "title": "BELISH《想起你的時刻》2026不插電小巡迴-台中場",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "Legacy Taipei",
+      "venue_id": "legacy_tpe",
+      "location": "Legacy Taipei",
+      "city": "臺中市",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "BELISH"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042611a",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/22/b9fa109ec61541c0ad6909a34dff075c.jpeg"
+    },
+    {
+      "id": "ev_31",
+      "title": "無常樂《黎明與暮色之間》— ECLIPSE 蝕（共演：陳文山）",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "女巫店",
+      "venue_id": "other",
+      "location": "女巫店",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "無常樂",
+        "陳文山"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10396/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/10/b3e5c163c2ab42658d8fe3d990d7aa9d.png"
+    },
+    {
+      "id": "ev_32",
+      "title": "鄧小巧《Before Bedtime》音樂會 - 12/18",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "The Burrow",
+      "venue_id": "other",
+      "location": "The Burrow",
+      "city": "九龍",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "鄧小巧"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10206/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/b58b96056e104658b816d9cdda95a0f2.jpeg"
+    },
+    {
+      "id": "ev_33",
+      "title": "宇宙人《Dear You》Live Tour - 12/18 台北場",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "Legacy TERA",
+      "venue_id": "other",
+      "location": "Legacy TERA",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "宇宙人 小帳"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10213/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/9f0a2222bffb41dda055f22d1d2777ba.jpeg"
+    },
+    {
+      "id": "ev_34",
+      "title": "SONNIE桑尼《桑心男孩俱樂部 SONNIE BOYZ CLUB》2026 發片專場 - 台北",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "Clapper Studio",
+      "venue_id": "clapper",
+      "location": "Clapper Studio",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "SONNIE 桑尼"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10220/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/9b4cb860c0f54b1db1ad6002a986b1be.jpeg"
+    },
+    {
+      "id": "ev_35",
+      "title": "《漂亮，祝你美好。》YoungLee Tour 2026 台南場",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "漂丿白鷺live house",
+      "venue_id": "other",
+      "location": "漂丿白鷺live house",
+      "city": "臺南市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "YoungLee 337"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10309/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/9ff03917ea684558a68b25f12b2bf3b2.jpeg"
+    },
+    {
+      "id": "ev_36",
+      "title": "桃東洄游-Jason李玠融創作專場【台東日出場】",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "臺東就藝會 海洋小客廳",
+      "venue_id": "other",
+      "location": "臺東就藝會 海洋小客廳",
+      "city": "臺東縣",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "Jason李玠融"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10372/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/16/a296919e74d8431abec34d7e2f4be833.jpeg"
+    },
+    {
+      "id": "ev_37",
       "title": "Songwriters’ Hangout in SUB 寫歌人的派對 in SUB",
       "date": "2026-12-18",
-      "time": "20:00",
+      "time": "",
       "venue": "SUB",
       "venue_id": "other",
       "location": "SUB",
-      "city": "Unknown",
+      "city": "臺北市",
       "region": "全台其他",
       "price": "售票",
       "is_free": false,
@@ -928,21 +1000,25 @@
       "performers": [
         "楊大正",
         "國國",
+        "鄒序 hogan",
+        "ana",
+        "杜郢POLO",
+        "羊駝小姐",
         "鄒序"
       ],
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv043338e",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043338e_6662412d76348baee063eed729a81057.jpg"
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/05/3e8c8c390d1f41369233d26083816849.jpeg"
     },
     {
-      "id": "indievox_The Next Big Thing 大團誕生（年終特別場）_2026-12-18",
-      "title": "The Next Big Thing 大團誕生（年終特別場）",
+      "id": "ev_38",
+      "title": "2026 The Next Big Thing 大團誕生（年終特別場）",
       "date": "2026-12-18",
-      "time": "20:00",
+      "time": "",
       "venue": "Legacy Taipei",
       "venue_id": "legacy_tpe",
       "location": "Legacy Taipei",
-      "city": "Unknown",
+      "city": "臺北市",
       "region": "全台其他",
       "price": "NT$ 300 - 900",
       "is_free": false,
@@ -950,11 +1026,12 @@
       "performers": [
         "梁河懸",
         "MORE BE US",
+        "倒數計時 Voidtimer",
         "倒數計時"
       ],
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv043265b",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043265b_bddf3d836d6877863b2e31d560660139.jpg"
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/07/fc11357b1d1143efbc6c933a2a6f3d96.png"
     },
     {
       "id": "indievox_G蛋布丁《布丁的房間》演唱會_2026-12-18",
@@ -977,8 +1054,8 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04304c2_44b6da62523a29c84ae03e4ae57e1086.jpg"
     },
     {
-      "id": "indievox_『air in hurt』 Hammer Head Shark 2nd EP “air” Releas..._2026-12-18",
-      "title": "『air in hurt』 Hammer Head Shark 2nd EP “air” Releas...",
+      "id": "indievox_『air in hurt』 Hammer Head Shark 2nd EP “air” Rel..._2026-12-18",
+      "title": "『air in hurt』 Hammer Head Shark 2nd EP “air” Rel...",
       "date": "2026-12-18",
       "time": "",
       "venue": "PIPE Live Music",
@@ -997,28 +1074,8 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0428894_c035838abaac477ed3dc918adc40da09.jpg"
     },
     {
-      "id": "indievox_BELISH《想起你的時刻》不插電小巡迴 - 台中場_2026-12-18",
-      "title": "BELISH《想起你的時刻》不插電小巡迴 - 台中場",
-      "date": "2026-12-18",
-      "time": "19:30",
-      "venue": "Legacy Taichung",
-      "venue_id": "legacy_tc",
-      "location": "Legacy Taichung",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "BELISH"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042611a",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042611a_ddaf3bcd4606a73395896c53e2ea0622.jpg"
-    },
-    {
-      "id": "indievox_《射後不理＃ 爽就好了》Live Podcast 【Six and the Cities..._2026-12-19",
-      "title": "《射後不理＃ 爽就好了》Live Podcast 【Six and the Cities...",
+      "id": "indievox_12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射馬..._2026-12-19",
+      "title": "12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射馬...",
       "date": "2026-12-19",
       "time": "",
       "venue": "Live House",
@@ -1030,11 +1087,12 @@
       "is_free": false,
       "is_hot": false,
       "performers": [
-        "Six and the Cities"
+        "核子風暴NUCLEAR TEMPEST",
+        "輻射馬"
       ],
       "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042892b",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042892b_d3a2ea579b3578e9398546fc70358f41.jpg"
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv041871d",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv041871d_9554c3918762f919e2f5f7e743de5214.png"
     },
     {
       "id": "indievox_老吾老以及人之老-台中站：88balaz、胖虎、來者何人_2026-12-19",
@@ -1059,6 +1117,26 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0431351_ec7955052f4711e7da7f83f4ee022143.jpg"
     },
     {
+      "id": "indievox_《射後不理＃ 爽就好了》Live Podcast 【Six and the Citie..._2026-12-19",
+      "title": "《射後不理＃ 爽就好了》Live Podcast 【Six and the Citie...",
+      "date": "2026-12-19",
+      "time": "",
+      "venue": "Live House",
+      "venue_id": "other",
+      "location": "Live House",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "Six and the City"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042892b",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042892b_d3a2ea579b3578e9398546fc70358f41.jpg"
+    },
+    {
       "id": "indievox_阿克沃 Awkward《裂縫之間》專輯發片場－台北站_2026-12-19",
       "title": "阿克沃 Awkward《裂縫之間》專輯發片場－台北站",
       "date": "2026-12-19",
@@ -1077,26 +1155,6 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv0428143",
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0428143_a91541a58e722502a7c69e294c8fae63.png"
-    },
-    {
-      "id": "indievox_12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射..._2026-12-19",
-      "title": "12.19 《 核子風暴NUCLEAR TEMPEST 》-輻射...",
-      "date": "2026-12-19",
-      "time": "",
-      "venue": "Live House",
-      "venue_id": "other",
-      "location": "Live House",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [
-        "核子風暴NUCLEAR TEMPEST"
-      ],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv041871d",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv041871d_9554c3918762f919e2f5f7e743de5214.png"
     },
     {
       "id": "indievox_高雄站｜觀觀Guanguan樂隊港台巡演_2026-12-19",
@@ -1139,24 +1197,6 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0423232_35fe78286dc9397b454967ffcdbd532a.jpg"
     },
     {
-      "id": "indievox_12.20  黑色與深色之間Between Dark and Black_2026-12-20",
-      "title": "12.20  黑色與深色之間Between Dark and Black",
-      "date": "2026-12-20",
-      "time": "",
-      "venue": "Live House",
-      "venue_id": "other",
-      "location": "Live House",
-      "city": "Unknown",
-      "region": "全台其他",
-      "price": "售票",
-      "is_free": false,
-      "is_hot": false,
-      "performers": [],
-      "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv043344b",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043344b_b14b1fa49d3e939e5bb6c2e014d694f1.jpeg"
-    },
-    {
       "id": "indievox_12.20  聲聲不息_2026-12-20",
       "title": "12.20  聲聲不息",
       "date": "2026-12-20",
@@ -1173,6 +1213,24 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv0427351",
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0427351_d6e5671926387f060387e9ed4ec74e5b.png"
+    },
+    {
+      "id": "indievox_12.20  黑色與深色之間Between Dark and Black_2026-12-20",
+      "title": "12.20  黑色與深色之間Between Dark and Black",
+      "date": "2026-12-20",
+      "time": "",
+      "venue": "Live House",
+      "venue_id": "other",
+      "location": "Live House",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "售票",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv043344b",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv043344b_b14b1fa49d3e939e5bb6c2e014d694f1.jpeg"
     },
     {
       "id": "indievox_SHADOWS x ENTH Presents. -EAZY- WINTER_2026-12-20",
@@ -1198,6 +1256,26 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04243d9_500e942645a0c3bb258ff3a4bef6ce13.jpg"
     },
     {
+      "id": "indievox_薄暮EVENFALL 年度專場《暮已成舟》_2026-12-20",
+      "title": "薄暮EVENFALL 年度專場《暮已成舟》",
+      "date": "2026-12-20",
+      "time": "19:30",
+      "venue": "SUB",
+      "venue_id": "other",
+      "location": "SUB",
+      "city": "Unknown",
+      "region": "全台其他",
+      "price": "NT$ 800 - 1,500",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "薄暮EVENFALL"
+      ],
+      "ticket_platform": "Indievox",
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042149b",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042149b_5665f674589ff3b65bf4b04240806c49.png"
+    },
+    {
       "id": "indievox_《尋愛未明》✦ 琉璃花𝐑𝐔𝐑𝐈𝐊𝐀 主催ライブ_2026-12-20",
       "title": "《尋愛未明》✦ 琉璃花𝐑𝐔𝐑𝐈𝐊𝐀 主催ライブ",
       "date": "2026-12-20",
@@ -1218,24 +1296,22 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04142fd_dd6f47072f2514e278655ab7b36e8195.jpg"
     },
     {
-      "id": "indievox_薄暮EVENFALL 年度專場《暮已成舟》_2026-12-20",
-      "title": "薄暮EVENFALL 年度專場《暮已成舟》",
-      "date": "2026-12-20",
-      "time": "19:30",
+      "id": "indievox_HOME 𝗫 傷心欲絕 台北演出_2026-12-23",
+      "title": "HOME 𝗫 傷心欲絕 台北演出",
+      "date": "2026-12-23",
+      "time": "20:00",
       "venue": "SUB",
       "venue_id": "other",
       "location": "SUB",
       "city": "Unknown",
       "region": "全台其他",
-      "price": "NT$ 800 - 1,500",
+      "price": "售票",
       "is_free": false,
       "is_hot": false,
-      "performers": [
-        "薄暮EVENFALL"
-      ],
+      "performers": [],
       "ticket_platform": "Indievox",
-      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042149b",
-      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042149b_5665f674589ff3b65bf4b04240806c49.png"
+      "ticket_url": "https://www.indievox.com/activity/detail/26_iv042677b",
+      "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042677b_2ff7a3ee19c019a61155549a7c585124.jpg"
     },
     {
       "id": "indievox_12.25  您好，我聽一下。Hello， Let me have a listen._2026-12-25",
