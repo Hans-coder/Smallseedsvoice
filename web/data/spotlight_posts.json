@@ -1,162 +1,8 @@
 [
   {
     "type": "spotlight",
-    "title": "𝗖𝗥𝗔𝗕 𝗣𝗟𝗔𝗬 𝟮𝟬𝟮𝟲 蟹逅小聚場 - 12/13",
-    "text": "⚑ 2026/12/13㊐ 《𝗖𝗥𝗔𝗕 𝗣𝗟𝗔𝗬 𝟮𝟬𝟮𝟲 蟹逅小聚場 - 12/13》（免費）\n\n➤ 卡司陣容：\n♥︎公館青少年 GGteens ♥︎青虫 aoi ♥︎陳以恆 ♥︎柔 米 Zoomie ♥︎Subyub 李拾壹 ♥︎Andr ♥︎高小糕 Gao Xiao Gao ♥︎晨間工作坊\n\n❑ 地點：[苗栗縣] 藍鵲渡假莊園 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
-    "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/ca9578adffa6443c98dd426d8bd26df1.jpeg"
-    ],
-    "event": {
-      "name": "𝗖𝗥𝗔𝗕 𝗣𝗟𝗔𝗬 𝟮𝟬𝟮𝟲 蟹逅小聚場 - 12/13",
-      "date": "2026-12-13",
-      "time": "08:00",
-      "venue_name": "藍鵲渡假莊園",
-      "city": "苗栗縣",
-      "performers": [
-        "公館青少年 GGteens",
-        "青虫 aoi",
-        "陳以恆",
-        "柔 米 Zoomie",
-        "Subyub 李拾壹",
-        "Andr",
-        "高小糕 Gao Xiao Gao",
-        "晨間工作坊"
-      ],
-      "source_url": "https://streetvoice.com/gigs/10404/",
-      "ticket_url": "https://streetvoice.com/gigs/10404/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/ca9578adffa6443c98dd426d8bd26df1.jpeg",
-      "source": "StreetVoice",
-      "is_free": "unknown",
-      "card_url": "cards/spotlight_1.jpg"
-    },
-    "card_url": "cards/spotlight_1.jpg"
-  },
-  {
-    "type": "spotlight",
-    "title": "寫信馬拉松 - 12/13台北場",
-    "text": "⚑ 2026/12/13㊐ 《寫信馬拉松 - 12/13台北場》（免費）\n\n➤ 卡司陣容：\n♥︎克里夫 Cliff ♥︎凹與山 Our Shame\n\n❑ 地點：[臺北市] 華山文創園區中4A館 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
-    "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/10ab22485a9f442caf7d1d5d0f4229f8.jpeg"
-    ],
-    "event": {
-      "name": "寫信馬拉松 - 12/13台北場",
-      "date": "2026-12-13",
-      "time": "14:00",
-      "venue_name": "華山文創園區中4A館",
-      "city": "臺北市",
-      "performers": [
-        "克里夫 Cliff",
-        "凹與山 Our Shame"
-      ],
-      "source_url": "https://streetvoice.com/gigs/10406/",
-      "ticket_url": "https://streetvoice.com/gigs/10406/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/10ab22485a9f442caf7d1d5d0f4229f8.jpeg",
-      "source": "StreetVoice",
-      "is_free": "unknown",
-      "card_url": "cards/spotlight_2.jpg"
-    },
-    "card_url": "cards/spotlight_2.jpg"
-  },
-  {
-    "type": "spotlight",
-    "title": "條通祭 — 條音派對 -12/13",
-    "text": "⚑ 2026/12/13㊐ 《條通祭 — 條音派對 -12/13》（免費）\n\n➤ 卡司陣容：\n♥︎硝子羊 ♥︎盧廣仲 ♥︎ALI ♥︎溫蒂漫步 Wendy Wander ♥︎xiexie ♥︎傻子與白痴 ♥︎Wayne's so sad 傷心欲絕 ♥︎DJ MATT ♥︎DJ Smash\n\n❑ 地點：[臺北市] 林森公園 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
-    "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/08/d92372b8ff314c05be864e6609f4cb5d.jpeg"
-    ],
-    "event": {
-      "name": "2026 條通祭 — 條音派對 -12/13",
-      "date": "2026-12-13",
-      "time": "14:00",
-      "venue_name": "林森公園",
-      "city": "臺北市",
-      "performers": [
-        "硝子羊",
-        "盧廣仲",
-        "ALI",
-        "溫蒂漫步 Wendy Wander",
-        "xiexie",
-        "傻子與白痴",
-        "Wayne's so sad 傷心欲絕",
-        "DJ MATT",
-        "DJ Smash"
-      ],
-      "source_url": "https://streetvoice.com/gigs/10469/",
-      "ticket_url": "https://streetvoice.com/gigs/10469/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/08/d92372b8ff314c05be864e6609f4cb5d.jpeg",
-      "source": "StreetVoice",
-      "is_free": "unknown",
-      "card_url": "cards/spotlight_3.jpg"
-    },
-    "card_url": "cards/spotlight_3.jpg"
-  },
-  {
-    "type": "spotlight",
-    "title": "顏社二十一週年演唱會-12/13加場",
-    "text": "⚑ 2026/12/13㊐ 《顏社二十一週年演唱會-12/13加場》（免費）\n\n➤ 卡司陣容：\n♥︎Soft Lipa ♥︎國蛋GorDoN ♥︎MISS KO 葛仲珊 ♥︎李英宏 DJ DIDILONG ♥︎Leo王 ♥︎春艷 Chunyan ♥︎李權哲 ♥︎PUZZLEMAN ♥︎DJ MR.GIN ♥︎陳嫺靜 ♥︎趙翊帆 ♥︎方品融 等 13 組藝人\n\n❑ 地點：[臺北市] 臺北流行音樂中心 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
-    "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/10/03/dae991680ae247c9b2dffc3e3c979ebb.jpeg"
-    ],
-    "event": {
-      "name": "顏社二十一週年演唱會-12/13加場",
-      "date": "2026-12-13",
-      "time": "17:00",
-      "venue_name": "臺北流行音樂中心",
-      "city": "臺北市",
-      "performers": [
-        "Soft Lipa",
-        "國蛋GorDoN",
-        "MISS KO 葛仲珊",
-        "李英宏 DJ DIDILONG",
-        "Leo王",
-        "春艷 Chunyan",
-        "李權哲",
-        "PUZZLEMAN",
-        "DJ MR.GIN",
-        "陳嫺靜",
-        "趙翊帆",
-        "方品融",
-        "迪拉 Dela"
-      ],
-      "source_url": "https://streetvoice.com/gigs/10079/",
-      "ticket_url": "https://streetvoice.com/gigs/10079/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/03/dae991680ae247c9b2dffc3e3c979ebb.jpeg",
-      "source": "StreetVoice",
-      "is_free": "unknown",
-      "card_url": "cards/spotlight_4.jpg"
-    },
-    "card_url": "cards/spotlight_4.jpg"
-  },
-  {
-    "type": "spotlight",
-    "title": "台日爆音10TH 「SHANK × SHOOTUP」",
-    "text": "⚑ 2026/12/13㊐ 《台日爆音10TH 「SHANK × SHOOTUP」》（免費）\n\n➤ 卡司陣容：\n♥︎SHANK ♥︎SHOOTUP\n\n❑ 地點：[臺北市] Pipe Live Music ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
-    "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/10/17/55e4c1420a8d4919b0a52c7c0aeb7669.jpeg"
-    ],
-    "event": {
-      "name": "台日爆音10TH 「SHANK × SHOOTUP」",
-      "date": "2026-12-13",
-      "time": "19:00",
-      "venue_name": "Pipe Live Music",
-      "city": "臺北市",
-      "performers": [
-        "SHANK",
-        "SHOOTUP"
-      ],
-      "source_url": "https://streetvoice.com/gigs/10177/",
-      "ticket_url": "https://streetvoice.com/gigs/10177/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/17/55e4c1420a8d4919b0a52c7c0aeb7669.jpeg",
-      "source": "StreetVoice",
-      "is_free": "unknown",
-      "card_url": "cards/spotlight_5.jpg"
-    },
-    "card_url": "cards/spotlight_5.jpg"
-  },
-  {
-    "type": "spotlight",
     "title": "Romantic Theater invites “ 曽我部惠一 ” w/謝明諺",
-    "text": "⚑ 2026/12/14㊀ 《Romantic Theater invites “ 曽我部惠一 ” w/謝明諺》（免費）\n\n➤ 卡司陣容：\n♥︎曽我部恵一 ♥︎謝明諺\n\n❑ 地點：[臺北市] 玉成戲院錄音室 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "text": "⚑ 2026/12/14㊀ 《Romantic Theater invites “ 曽我部惠一 ” w/謝明諺》（免費）\n\n➤ 卡司陣容：\n♥︎曽我部恵一 ♥︎謝明諺\n\n❑ 地點：[臺北市] 玉成戲院錄音室 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
     "images": [
       "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/fa3392c682c94d20bab5aadd4c788308.jpeg"
     ],
@@ -175,12 +21,9 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/fa3392c682c94d20bab5aadd4c788308.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
-      "is_discovery": false,
-      "performer_profiles": {},
-      "genre": "Other",
-      "card_url": "cards/spotlight_6.jpg"
+      "card_url": "cards/spotlight_1.jpg"
     },
-    "card_url": "cards/spotlight_6.jpg"
+    "card_url": "cards/spotlight_1.jpg"
   },
   {
     "type": "spotlight",
@@ -204,12 +47,9 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/05/00669c1bb96e431ab4d28ceab944d029.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
-      "is_discovery": false,
-      "performer_profiles": {},
-      "genre": "Other",
-      "card_url": "cards/spotlight_7.jpg"
+      "card_url": "cards/spotlight_2.jpg"
     },
-    "card_url": "cards/spotlight_7.jpg"
+    "card_url": "cards/spotlight_2.jpg"
   },
   {
     "type": "spotlight",
@@ -234,9 +74,186 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/d2e05ae919e440a6a6e4ab12bc51266b.jpeg",
       "source": "StreetVoice",
       "is_free": "unknown",
-      "is_discovery": false,
-      "performer_profiles": {},
-      "genre": "Other",
+      "card_url": "cards/spotlight_3.jpg"
+    },
+    "card_url": "cards/spotlight_3.jpg"
+  },
+  {
+    "type": "spotlight",
+    "title": "老吾老以及人之老-高雄站：88balaz、胖虎、四分衛",
+    "text": "⚑ 2026/12/18㊄ 《老吾老以及人之老-高雄站：88balaz、胖虎、四分衛》（免費）\n\n➤ 卡司陣容：\n♥︎88balaz ♥︎四分衛樂團 ♥︎胖虎 punkhoo\n\n❑ 地點：[高雄市] 中山一路276號 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "images": [
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/d943997d4227441dbfd6dcc52259dd79.jpeg"
+    ],
+    "event": {
+      "name": "老吾老以及人之老-高雄站：88balaz、胖虎、四分衛",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "venue_name": "中山一路276號",
+      "city": "高雄市",
+      "performers": [
+        "88balaz",
+        "四分衛樂團",
+        "胖虎 punkhoo"
+      ],
+      "source_url": "https://streetvoice.com/gigs/10352/",
+      "ticket_url": "https://streetvoice.com/gigs/10352/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/d943997d4227441dbfd6dcc52259dd79.jpeg",
+      "source": "StreetVoice",
+      "is_free": "unknown",
+      "card_url": "cards/spotlight_4.jpg"
+    },
+    "card_url": "cards/spotlight_4.jpg"
+  },
+  {
+    "type": "spotlight",
+    "title": "無常樂《黎明與暮色之間》— ECLIPSE 蝕（共演：陳文山）",
+    "text": "⚑ 2026/12/18㊄ 《無常樂《黎明與暮色之間》— ECLIPSE 蝕（共演：陳文山）》（免費）\n\n➤ 卡司陣容：\n♥︎無常樂 ♥︎陳文山\n\n❑ 地點：[臺北市] 女巫店 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "images": [
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/10/b3e5c163c2ab42658d8fe3d990d7aa9d.png"
+    ],
+    "event": {
+      "name": "無常樂《黎明與暮色之間》— ECLIPSE 蝕（共演：陳文山）",
+      "date": "2026-12-18",
+      "time": "19:30",
+      "venue_name": "女巫店",
+      "city": "臺北市",
+      "performers": [
+        "無常樂",
+        "陳文山"
+      ],
+      "source_url": "https://streetvoice.com/gigs/10396/",
+      "ticket_url": "https://streetvoice.com/gigs/10396/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/10/b3e5c163c2ab42658d8fe3d990d7aa9d.png",
+      "source": "StreetVoice",
+      "is_free": "unknown",
+      "card_url": "cards/spotlight_5.jpg"
+    },
+    "card_url": "cards/spotlight_5.jpg"
+  },
+  {
+    "type": "spotlight",
+    "title": "爛泥發芽10週年 - 12/19",
+    "text": "⚑ 2026/12/19㊅ 《爛泥發芽10週年 - 12/19》（免費）\n\n➤ 卡司陣容：\n♥︎Wayne's so sad 傷心欲絕 ♥︎無妄合作社No-nonsense Collective ♥︎溫室雜草 Easy Weeds ♥︎普通隊長 ♥︎BB彈 BB BOMB ♥︎荒山茉莉 Molly in Mountain ♥︎SHOOTUP ♥︎SADOG ♥︎上山Over The Top ♥︎打倒三明治 Sandwich fail ♥︎頂加集會 M.L.C ♥︎梁河懸 等 26 組藝人\n\n❑ 地點：[新北市] 陽光草坪 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "images": [
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/f781defa6d254ecaa83298e7b775435d.jpeg"
+    ],
+    "event": {
+      "name": "爛泥發芽10週年 - 12/19",
+      "date": "2026-12-19",
+      "time": "11:00",
+      "venue_name": "陽光草坪",
+      "city": "新北市",
+      "performers": [
+        "Wayne's so sad 傷心欲絕",
+        "無妄合作社No-nonsense Collective",
+        "溫室雜草 Easy Weeds",
+        "普通隊長",
+        "BB彈 BB BOMB",
+        "荒山茉莉 Molly in Mountain",
+        "SHOOTUP",
+        "SADOG",
+        "上山Over The Top",
+        "打倒三明治 Sandwich fail",
+        "頂加集會 M.L.C",
+        "梁河懸",
+        "無先生 Mr.Noproperty",
+        "徐行",
+        "DEFEAT THE GIANT",
+        "BUTTER RIOT",
+        "老貓偵探社",
+        "blu mush",
+        "輻射魚市 Nuclear Fish Market",
+        "Motif Hive",
+        "少年A",
+        "Acid brain酸腦",
+        "貓拳",
+        "梅西的房間",
+        "九月高校",
+        "みみ（mimi）"
+      ],
+      "source_url": "https://streetvoice.com/gigs/10410/",
+      "ticket_url": "https://streetvoice.com/gigs/10410/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/f781defa6d254ecaa83298e7b775435d.jpeg",
+      "source": "StreetVoice",
+      "is_free": "unknown",
+      "card_url": "cards/spotlight_6.jpg"
+    },
+    "card_url": "cards/spotlight_6.jpg"
+  },
+  {
+    "type": "spotlight",
+    "title": "爛泥發芽10週年 - 12/20",
+    "text": "⚑ 2026/12/20㊐ 《爛泥發芽10週年 - 12/20》（免費）\n\n➤ 卡司陣容：\n♥︎固定客GOODICK ♥︎謝和弦 R-chord ♥︎OBSESS ♥︎88balaz ♥︎RANDOM ♥︎胖虎 punkhoo ♥︎腦體馬戲團 Circus Braintly ♥︎眠氣 Hypersomnia ♥︎The Deposers 罷黜者 ♥︎倒車入庫 Reversing into Garage ♥︎一點生 ♥︎The Broken Flowers 碎紙花 等 27 組藝人\n\n❑ 地點：[新北市] 陽光草坪 ❑\n\n💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "images": [
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/712438eeae494e68acfc7b3ca198da79.jpeg"
+    ],
+    "event": {
+      "name": "爛泥發芽10週年 - 12/20",
+      "date": "2026-12-20",
+      "time": "11:00",
+      "venue_name": "陽光草坪",
+      "city": "新北市",
+      "performers": [
+        "固定客GOODICK",
+        "謝和弦 R-chord",
+        "OBSESS",
+        "88balaz",
+        "RANDOM",
+        "胖虎 punkhoo",
+        "腦體馬戲團 Circus Braintly",
+        "眠氣 Hypersomnia",
+        "The Deposers 罷黜者",
+        "倒車入庫 Reversing into Garage",
+        "一點生",
+        "The Broken Flowers 碎紙花",
+        "貳伍吸菸所 Smoking Area 25",
+        "粹垢 TRAEGO",
+        "貓膽汁 cat's bile",
+        "Traveller旅人",
+        "白頻率 White Frequency",
+        "廢埕 The Land Reborn",
+        "深深一擊",
+        "emoment",
+        "波羅密 ボロメ",
+        "鯊魚娃娃機 ToyShark",
+        "應聲倒地",
+        "The Salitus",
+        "銀杏中年",
+        "薩圖提嘎",
+        "龐蟹Punkshxt!"
+      ],
+      "source_url": "https://streetvoice.com/gigs/10411/",
+      "ticket_url": "https://streetvoice.com/gigs/10411/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/712438eeae494e68acfc7b3ca198da79.jpeg",
+      "source": "StreetVoice",
+      "is_free": "unknown",
+      "card_url": "cards/spotlight_7.jpg"
+    },
+    "card_url": "cards/spotlight_7.jpg"
+  },
+  {
+    "type": "spotlight",
+    "title": "聲聲不息",
+    "text": "⚑ 2026/12/20㊐ 《聲聲不息》（免費）\n\n➤ 卡司陣容：\n♥︎morning star ♥︎Monkey Banana\n\n❑ 地點：[臺中市] 迴響音樂藝文展演空間 ❑\n\n💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶\n\n🔗 依展演空間看全台本週演出：見首頁連結",
+    "images": [
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/37f1cb0f35a949f38cff4269eae15b99.jpeg"
+    ],
+    "event": {
+      "name": "聲聲不息",
+      "date": "2026-12-20",
+      "time": "18:30",
+      "venue_name": "迴響音樂藝文展演空間",
+      "city": "臺中市",
+      "performers": [
+        "morning star",
+        "Monkey Banana"
+      ],
+      "source_url": "https://streetvoice.com/gigs/10196/",
+      "ticket_url": "https://streetvoice.com/gigs/10196/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/37f1cb0f35a949f38cff4269eae15b99.jpeg",
+      "source": "StreetVoice",
+      "is_free": "unknown",
       "card_url": "cards/spotlight_8.jpg"
     },
     "card_url": "cards/spotlight_8.jpg"
