@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14 09:52:37",
-  "total_events": 53,
-  "total_free": 26,
+  "updated_at": "2026-12-15 15:58:52",
+  "total_events": 54,
+  "total_free": 27,
   "total_hot": 0,
   "top_venues": [
     {
@@ -72,27 +72,6 @@
   "events": [
     {
       "id": "ev_0",
-      "title": "Romantic Theater invites “ 曽我部惠一 ” w/謝明諺",
-      "date": "2026-12-14",
-      "time": "",
-      "venue": "玉成戲院錄音室",
-      "venue_id": "other",
-      "location": "玉成戲院錄音室",
-      "city": "臺北市",
-      "region": "全台其他",
-      "price": "免費",
-      "is_free": true,
-      "is_hot": false,
-      "performers": [
-        "曽我部恵一",
-        "謝明諺"
-      ],
-      "ticket_platform": "官方售票",
-      "ticket_url": "https://streetvoice.com/gigs/10351/",
-      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/fa3392c682c94d20bab5aadd4c788308.jpeg"
-    },
-    {
-      "id": "ev_1",
       "title": "《聖誕大戰2：烈鷹 vs. 王若琳》",
       "date": "2026-12-15",
       "time": "",
@@ -113,7 +92,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/05/00669c1bb96e431ab4d28ceab944d029.jpeg"
     },
     {
-      "id": "ev_2",
+      "id": "ev_1",
       "title": "造音現場｜LOUDER STAGE #05－THE EON永夜 × REMAX × 大鮮肉Big Fresh Men",
       "date": "2026-12-16",
       "time": "",
@@ -135,7 +114,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/d2e05ae919e440a6a6e4ab12bc51266b.jpeg"
     },
     {
-      "id": "ev_3",
+      "id": "ev_2",
       "title": "自然人・冬幻季限定｜昆蟲白—小白＆包子 insecteens guitar duo set",
       "date": "2026-12-17",
       "time": "",
@@ -155,7 +134,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/55376b2e47e043c4a57a2975539ffee4.jpeg"
     },
     {
-      "id": "ev_4",
+      "id": "ev_3",
       "title": "宇宙人《Dear You》Live Tour - 12/17 台北場",
       "date": "2026-12-17",
       "time": "",
@@ -193,7 +172,7 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv04275ca_3d4159b2e89241c8048d9b079a1a2915.jpg"
     },
     {
-      "id": "ev_5",
+      "id": "ev_4",
       "title": "老吾老以及人之老-高雄站：88balaz、胖虎、四分衛",
       "date": "2026-12-18",
       "time": "",
@@ -215,7 +194,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/d943997d4227441dbfd6dcc52259dd79.jpeg"
     },
     {
-      "id": "ev_6",
+      "id": "ev_5",
       "title": "☁️白日夢小島創作專場Daydream Island🏝️",
       "date": "2026-12-18",
       "time": "",
@@ -235,7 +214,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/21/ac8b41b85c8b4b8aab9c1652eade3bc7.jpeg"
     },
     {
-      "id": "ev_7",
+      "id": "ev_6",
       "title": "BELISH《想起你的時刻》2026不插電小巡迴-台中場",
       "date": "2026-12-18",
       "time": "",
@@ -255,7 +234,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/22/b9fa109ec61541c0ad6909a34dff075c.jpeg"
     },
     {
-      "id": "ev_8",
+      "id": "ev_7",
       "title": "無常樂《黎明與暮色之間》— ECLIPSE 蝕（共演：陳文山）",
       "date": "2026-12-18",
       "time": "",
@@ -276,7 +255,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/10/b3e5c163c2ab42658d8fe3d990d7aa9d.png"
     },
     {
-      "id": "ev_9",
+      "id": "ev_8",
       "title": "鄧小巧《Before Bedtime》音樂會 - 12/18",
       "date": "2026-12-18",
       "time": "",
@@ -296,7 +275,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/b58b96056e104658b816d9cdda95a0f2.jpeg"
     },
     {
-      "id": "ev_10",
+      "id": "ev_9",
       "title": "宇宙人《Dear You》Live Tour - 12/18 台北場",
       "date": "2026-12-18",
       "time": "",
@@ -316,7 +295,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/9f0a2222bffb41dda055f22d1d2777ba.jpeg"
     },
     {
-      "id": "ev_11",
+      "id": "ev_10",
       "title": "SONNIE桑尼《桑心男孩俱樂部 SONNIE BOYZ CLUB》2026 發片專場 - 台北",
       "date": "2026-12-18",
       "time": "",
@@ -336,7 +315,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/9b4cb860c0f54b1db1ad6002a986b1be.jpeg"
     },
     {
-      "id": "ev_12",
+      "id": "ev_11",
       "title": "《漂亮，祝你美好。》YoungLee Tour 2026 台南場",
       "date": "2026-12-18",
       "time": "",
@@ -356,7 +335,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/9ff03917ea684558a68b25f12b2bf3b2.jpeg"
     },
     {
-      "id": "ev_13",
+      "id": "ev_12",
       "title": "桃東洄游-Jason李玠融創作專場【台東日出場】",
       "date": "2026-12-18",
       "time": "",
@@ -376,7 +355,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/16/a296919e74d8431abec34d7e2f4be833.jpeg"
     },
     {
-      "id": "ev_14",
+      "id": "ev_13",
       "title": "Songwriters’ Hangout in SUB 寫歌人的派對 in SUB",
       "date": "2026-12-18",
       "time": "",
@@ -402,7 +381,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/05/3e8c8c390d1f41369233d26083816849.jpeg"
     },
     {
-      "id": "ev_15",
+      "id": "ev_14",
       "title": "2026 The Next Big Thing 大團誕生（年終特別場）",
       "date": "2026-12-18",
       "time": "",
@@ -463,7 +442,7 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0428894_c035838abaac477ed3dc918adc40da09.jpg"
     },
     {
-      "id": "ev_16",
+      "id": "ev_15",
       "title": "爛泥發芽10週年 - 12/19",
       "date": "2026-12-19",
       "time": "",
@@ -508,7 +487,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/f781defa6d254ecaa83298e7b775435d.jpeg"
     },
     {
-      "id": "ev_17",
+      "id": "ev_16",
       "title": "步行者《城市裡的後搖》漢神洲際 專場",
       "date": "2026-12-19",
       "time": "",
@@ -528,7 +507,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/09/25/a63f451d01e24cd2be205fe0f316b1e0.jpeg"
     },
     {
-      "id": "ev_18",
+      "id": "ev_17",
       "title": "阿克沃 Awkward《裂縫之間》專輯發片場－台北站",
       "date": "2026-12-19",
       "time": "",
@@ -549,7 +528,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/3b9133a8e3bf4296bde0a55c92c18258.jpeg"
     },
     {
-      "id": "ev_19",
+      "id": "ev_18",
       "title": "黃奇斌【若無你我欲去佗位】限定專場",
       "date": "2026-12-19",
       "time": "",
@@ -569,7 +548,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/9ac3a4bfd7e7461ca4c4441e1e5443c2.jpeg"
     },
     {
-      "id": "ev_20",
+      "id": "ev_19",
       "title": "老吾老以及人之老-台中站：88balaz、胖虎、來者何人",
       "date": "2026-12-19",
       "time": "",
@@ -593,7 +572,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/14/39e623c6461a457893f76e4e6ca1a412.jpeg"
     },
     {
-      "id": "ev_21",
+      "id": "ev_20",
       "title": "段芸芸 Cloudie《麻雀雖小 Little Sparrow》創作專場",
       "date": "2026-12-19",
       "time": "",
@@ -613,7 +592,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/ae46c1e658da45f5b9b5e10ba7ded7c0.jpeg"
     },
     {
-      "id": "ev_22",
+      "id": "ev_21",
       "title": "《 核子風暴NUCLEAR TEMPEST 》-輻射馬卡龍 中北巡迴-台中場",
       "date": "2026-12-19",
       "time": "",
@@ -633,7 +612,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/08/29/6c270829e44b43e88e4a347c32f54d4d.jpeg"
     },
     {
-      "id": "ev_23",
+      "id": "ev_22",
       "title": "鄧小巧《Before Bedtime》音樂會 - 12/19",
       "date": "2026-12-19",
       "time": "",
@@ -653,7 +632,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/d7a3c787b0e5431faff8b87c9ea5d6fa.jpeg"
     },
     {
-      "id": "ev_24",
+      "id": "ev_23",
       "title": "台北一",
       "date": "2026-12-19",
       "time": "",
@@ -673,7 +652,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/31/590515b926514fb181cd0d3d68a92fbb.jpeg"
     },
     {
-      "id": "ev_25",
+      "id": "ev_24",
       "title": "青原 FIDA《FEARLESS 長夜有光》年終快車",
       "date": "2026-12-19",
       "time": "",
@@ -767,7 +746,7 @@
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0427650_6c668dbd9799438c5435606182a77ae3.jpg"
     },
     {
-      "id": "ev_26",
+      "id": "ev_25",
       "title": "爛泥發芽10週年 - 12/20",
       "date": "2026-12-20",
       "time": "",
@@ -813,7 +792,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/712438eeae494e68acfc7b3ca198da79.jpeg"
     },
     {
-      "id": "ev_27",
+      "id": "ev_26",
       "title": "體熊專科十週年股東大會—體熊人物誌 MEN…in Body Bear",
       "date": "2026-12-20",
       "time": "",
@@ -833,7 +812,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/21/991e4c83d5134a8dbada9c6b276fb14d.jpeg"
     },
     {
-      "id": "ev_28",
+      "id": "ev_27",
       "title": "聲聲不息",
       "date": "2026-12-20",
       "time": "",
@@ -854,7 +833,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/10/23/37f1cb0f35a949f38cff4269eae15b99.jpeg"
     },
     {
-      "id": "ev_29",
+      "id": "ev_28",
       "title": "《漂亮，祝你美好。》YoungLee Tour 2026 台北場",
       "date": "2026-12-20",
       "time": "",
@@ -874,7 +853,7 @@
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/07/7062a260186b4eb19be3af8bc3bcd3e4.jpeg"
     },
     {
-      "id": "ev_30",
+      "id": "ev_29",
       "title": "台北二",
       "date": "2026-12-20",
       "time": "",
@@ -989,6 +968,47 @@
       "ticket_platform": "Indievox",
       "ticket_url": "https://www.indievox.com/activity/detail/26_iv042149b",
       "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042149b_5665f674589ff3b65bf4b04240806c49.png"
+    },
+    {
+      "id": "ev_30",
+      "title": "2026 你太白了，去曬黑 《早點曬黑》台北專場",
+      "date": "2026-12-23",
+      "time": "",
+      "venue": "聲色 Sounds Good",
+      "venue_id": "other",
+      "location": "聲色 Sounds Good",
+      "city": "臺北市",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "你太白了，去曬黑 ShyHey"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10328/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/09/77db32517f68445998f1be155ffa4531.jpeg"
+    },
+    {
+      "id": "ev_31",
+      "title": "Jondoe無名氏Ｘ大竹研",
+      "date": "2026-12-23",
+      "time": "",
+      "venue": "野地方 Wild Lab",
+      "venue_id": "other",
+      "location": "野地方 Wild Lab",
+      "city": "Taipei City",
+      "region": "全台其他",
+      "price": "免費",
+      "is_free": true,
+      "is_hot": false,
+      "performers": [
+        "Jondoe無名氏",
+        "大竹研"
+      ],
+      "ticket_platform": "官方售票",
+      "ticket_url": "https://streetvoice.com/gigs/10439/",
+      "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/c689f8a4dd7b478bb109619978f3d337.jpeg"
     },
     {
       "id": "indievox_HOME 𝗫 傷心欲絕 台北演出_2026-12-23",
