@@ -1,9 +1,9 @@
 [
   {
-    "text": "【全台音樂活動週報 🎸】(12/21 (週一) - 12/27 (週日))\n\n下週全台共有 8 場音樂現場！\n✨ 2 場完全免費戶外/市集活動，聽團行事曆準備排起來 🏃‍♂️\n\n詳細每日場次請看下方串文整理 👇\n💬 這週你打算衝哪幾場？還是要去哪個 Livehouse 喝酒？留言區開聊！\n\n🗺️ 想依照「展演空間」或「縣市」秒查所有演出？首頁網站已同步更新！\n\n📅 12/23 (週三)\n• [台北] 你太白了，去曬黑 《早點曬黑》台北專場 @ 聲色 Sounds Good\n• Jondoe無名氏Ｘ大竹研 @ 野地方 Wild Lab\n• [台北] HOME 𝗫 傷心欲絕 台北演出 @ SUB\n\n📅 12/24 (週四)\n• [台中] Legacy Presents王中平＆江念庭《中意一曲，念念... @ Legacy Taichung 音樂展演空間\n• [台北] 魚條《變形》——台北場 @ Revolver\n\n📅 12/25 (週五)\n• 12.25  您好，我聽一下。Hello， Let me have a listen. @ Live House",
+    "text": "【全台音樂活動週報 🎸】(12/21 (週一) - 12/27 (週日))\n\n下週全台共有 8 場音樂現場！\n✨ 2 場完全免費戶外/市集活動，聽團行事曆準備排起來 🏃‍♂️\n\n詳細每日場次請看下方串文整理 👇\n💬 這週你打算衝哪幾場？還是要去哪個 Livehouse 喝酒？留言區開聊！\n\n🗺️ 想依照「展演空間」或「縣市」秒查所有演出？首頁網站已同步更新！\n📅 12/21 (週一)\n• [高雄] 高雄聖誕生活節 - 12/21 @ 高雄中央公園\n\n📅 12/22 (週二)\n• [高雄] 高雄聖誕生活節 - 12/22 @ 中央公園\n\n📅 12/23 (週三)\n• [台北] HOME 𝗫 傷心欲絕 台北演出 @ SUB\n\n📅 12/24 (週四)\n• [台中] Legacy Presents王中平＆江念庭《中意一曲，念念... @ Legacy Taichung 音樂展演空間\n• [台北] 魚條《變形》——台北場 @ Revolver\n\n📅 12/25 (週五)\n• 12.25  您好，我聽一下。Hello， Let me have a listen. @ Live House",
     "images": [
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/09/77db32517f68445998f1be155ffa4531.jpeg",
-      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/c689f8a4dd7b478bb109619978f3d337.jpeg",
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bd3d79ca2a5b44bdb7e55ceb686b3868.jpeg",
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bc68f593c6274d398749afaf92b3c248.jpeg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv042677b_2ff7a3ee19c019a61155549a7c585124.jpg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv0429100_66426bdfa63aebf8641b9f708bfb2661.jpg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv042981d_c0aa181d8d8345e05cc64a2ccb563590.jpg",
@@ -11,32 +11,35 @@
     ],
     "events": [
       {
-        "name": "2026 你太白了，去曬黑 《早點曬黑》台北專場",
-        "date": "2026-12-23",
-        "venue_name": "聲色 Sounds Good",
-        "city": "臺北市",
+        "name": "2026高雄聖誕生活節 - 12/21",
+        "date": "2026-12-21",
+        "venue_name": "高雄中央公園",
+        "city": "高雄市",
         "performers": [
-          "你太白了，去曬黑 ShyHey"
+          "DJ MR. GIN",
+          "馬克/SAVAGE.M & Shawn",
+          "李英宏 DJ DIDILONG"
         ],
-        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/09/77db32517f68445998f1be155ffa4531.jpeg",
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bd3d79ca2a5b44bdb7e55ceb686b3868.jpeg",
         "ticket_platform": "",
-        "ticket_url": "https://streetvoice.com/gigs/10328/",
+        "ticket_url": "https://streetvoice.com/gigs/10490/",
         "price": "",
         "is_hot": false,
         "card_url": "cards/card_1.jpg"
       },
       {
-        "name": "【週三野孩】Jondoe無名氏Ｘ大竹研",
-        "date": "2026-12-23",
-        "venue_name": "野地方 Wild Lab",
-        "city": "Taipei City",
+        "name": "2026高雄聖誕生活節 - 12/22",
+        "date": "2026-12-22",
+        "venue_name": "中央公園",
+        "city": "高雄市",
         "performers": [
-          "Jondoe無名氏",
-          "大竹研"
+          "Tizzy Bac",
+          "邱淑蟬",
+          "Fun Fun Fun"
         ],
-        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/c689f8a4dd7b478bb109619978f3d337.jpeg",
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bc68f593c6274d398749afaf92b3c248.jpeg",
         "ticket_platform": "",
-        "ticket_url": "https://streetvoice.com/gigs/10439/",
+        "ticket_url": "https://streetvoice.com/gigs/10491/",
         "price": "",
         "is_hot": false,
         "card_url": "cards/card_2.jpg"
@@ -110,7 +113,7 @@
     ]
   },
   {
-    "text": "週末要去哪？整理了這週的場次給各位：\n\n• Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep @ SUB•\n• Legacy Presents趙詠華＆于冠華 @ Legacy Taichung 音樂展演空間 [台中]\n\n自己斟酌時間啦",
+    "text": "週末跑哪？幫大家整理一下這場場都不能錯過的局：\n\n• Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep @ SUB•\n• [台中] Legacy Presents趙詠華＆于冠華 @ Legacy Taichung 音樂展演空間\n\n現場見啦！",
     "images": [
       "https://indievox.static.tixcraft.com/images/activity/26_iv04332de_bcc9e81a9f854cb9f4a90bf52da523a1.jpg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv043029a_6c1a6c003a7433a7f4bb2a9f349ed7ad.jpg"
