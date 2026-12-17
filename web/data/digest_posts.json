@@ -1,13 +1,14 @@
 [
   {
-    "text": "【全台音樂活動週報 🎸】(12/21 (週一) - 12/27 (週日))\n\n下週全台共有 8 場音樂現場！\n✨ 2 場完全免費戶外/市集活動，聽團行事曆準備排起來 🏃‍♂️\n\n詳細每日場次請看下方串文整理 👇\n💬 這週你打算衝哪幾場？還是要去哪個 Livehouse 喝酒？留言區開聊！\n\n🗺️ 想依照「展演空間」或「縣市」秒查所有演出？首頁網站已同步更新！\n📅 12/21 (週一)\n• [高雄] 高雄聖誕生活節 - 12/21 @ 高雄中央公園\n\n📅 12/22 (週二)\n• [高雄] 高雄聖誕生活節 - 12/22 @ 中央公園\n\n📅 12/23 (週三)\n• [台北] HOME 𝗫 傷心欲絕 台北演出 @ SUB\n\n📅 12/24 (週四)\n• [台中] Legacy Presents王中平＆江念庭《中意一曲，念念... @ Legacy Taichung 音樂展演空間\n• [台北] 魚條《變形》——台北場 @ Revolver\n\n📅 12/25 (週五)\n• 12.25  您好，我聽一下。Hello， Let me have a listen. @ Live House",
+    "text": "【全台音樂活動週報 🎸】(12/21 (週一) - 12/27 (週日))\n\n下週全台共有 12 場音樂現場！\n✨ 6 場完全免費戶外/市集活動，聽團行事曆準備排起來 🏃‍♂️\n\n詳細每日場次請看下方串文整理 👇\n💬 這週你打算衝哪幾場？還是要去哪個 Livehouse 喝酒？留言區開聊！\n\n🗺️ 想依照「展演空間」或「縣市」秒查所有演出？首頁網站已同步更新！\n📅 12/21 (週一)\n• [高雄] 高雄聖誕生活節 - 12/21 @ 高雄中央公園\n\n📅 12/22 (週二)\n• [高雄] 高雄聖誕生活節 - 12/22 @ 中央公園\n\n📅 12/23 (週三)\n• [高雄] 高雄聖誕生活節 - 12/23 @ 高雄中央公園\n• [台北] 你太白了，去曬黑 《早點曬黑》台北專場 @ 聲色 Sounds Good\n• [台北] HOME 𝗫 傷心欲絕 台北演出 @ SUB\n• [台北] Jondoe無名氏Ｘ大竹研 @ 野地方 Wild Lab\n• [台北] 耶！復活了 -聖誕混沌大決戰- @ Revolver\n\n📅 12/24 (週四)",
     "images": [
       "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bd3d79ca2a5b44bdb7e55ceb686b3868.jpeg",
       "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bc68f593c6274d398749afaf92b3c248.jpeg",
-      "https://indievox.static.tixcraft.com/images/activity/26_iv042677b_2ff7a3ee19c019a61155549a7c585124.jpg",
-      "https://indievox.static.tixcraft.com/images/activity/26_iv0429100_66426bdfa63aebf8641b9f708bfb2661.jpg",
-      "https://indievox.static.tixcraft.com/images/activity/26_iv042981d_c0aa181d8d8345e05cc64a2ccb563590.jpg",
-      "https://indievox.static.tixcraft.com/images/activity/26_iv0434298_20e8d16e5c557b0b16db4b5c1ac671f9.jpeg"
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/279e7b703a5f4e6c95aba49e44e00d59.jpeg",
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/09/77db32517f68445998f1be155ffa4531.jpeg",
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/11/28/e39c7dbc6e1e4cf5aa488b4de8744a95.jpeg",
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/c689f8a4dd7b478bb109619978f3d337.jpeg",
+      "https://akstatic.streetvoice.com/venue_activity_image/2026/12/09/0c1c39d3b3474f04b44a91ca20924193.jpeg"
     ],
     "events": [
       {
@@ -45,20 +46,107 @@
         "card_url": "cards/card_2.jpg"
       },
       {
+        "name": "2026高雄聖誕生活節 - 12/23",
+        "date": "2026-12-23",
+        "venue_name": "高雄中央公園",
+        "city": "高雄市",
+        "performers": [
+          "宇宙人 小帳",
+          "粗大Band Thick Big Band",
+          "無妄合作社No-nonsense Collective"
+        ],
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/279e7b703a5f4e6c95aba49e44e00d59.jpeg",
+        "ticket_platform": "",
+        "ticket_url": "https://streetvoice.com/gigs/10492/",
+        "price": "",
+        "is_hot": false,
+        "card_url": "cards/card_3.jpg"
+      },
+      {
+        "name": "2026 你太白了，去曬黑 《早點曬黑》台北專場",
+        "date": "2026-12-23",
+        "venue_name": "聲色 Sounds Good",
+        "city": "臺北市",
+        "performers": [
+          "你太白了，去曬黑 ShyHey"
+        ],
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/09/77db32517f68445998f1be155ffa4531.jpeg",
+        "ticket_platform": "",
+        "ticket_url": "https://streetvoice.com/gigs/10328/",
+        "price": "",
+        "is_hot": false,
+        "card_url": "cards/card_4.jpg"
+      },
+      {
         "name": "HOME 𝗫 傷心欲絕 台北演出",
         "date": "2026-12-23",
         "venue_name": "SUB",
-        "city": "Unknown",
+        "city": "臺北市",
         "performers": [
-          "傷心欲絕"
+          "HOME",
+          "Wayne's so sad 傷心欲絕"
         ],
-        "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv042677b_2ff7a3ee19c019a61155549a7c585124.jpg",
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/28/e39c7dbc6e1e4cf5aa488b4de8744a95.jpeg",
         "ticket_platform": "Indievox",
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv042677b",
         "price": "預售票",
         "is_hot": false,
-        "card_url": "cards/card_3.jpg"
+        "card_url": "cards/card_5.jpg"
       },
+      {
+        "name": "【週三野孩】Jondoe無名氏Ｘ大竹研",
+        "date": "2026-12-23",
+        "venue_name": "野地方 Wild Lab",
+        "city": "臺北市",
+        "performers": [
+          "Jondoe無名氏",
+          "大竹研"
+        ],
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/c689f8a4dd7b478bb109619978f3d337.jpeg",
+        "ticket_platform": "",
+        "ticket_url": "https://streetvoice.com/gigs/10439/",
+        "price": "",
+        "is_hot": false,
+        "card_url": "cards/card_6.jpg"
+      },
+      {
+        "name": "耶！復活了 -聖誕混沌大決戰-",
+        "date": "2026-12-23",
+        "venue_name": "Revolver",
+        "city": "臺北市",
+        "performers": [
+          "FIREBURST火爆樂團",
+          "Happyland",
+          "NANASHi"
+        ],
+        "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/09/0c1c39d3b3474f04b44a91ca20924193.jpeg",
+        "ticket_platform": "",
+        "ticket_url": "https://streetvoice.com/gigs/10471/",
+        "price": "",
+        "is_hot": false,
+        "card_url": "cards/card_7.jpg"
+      }
+    ],
+    "cards": [
+      "cards/card_1.jpg",
+      "cards/card_2.jpg",
+      "cards/card_3.jpg",
+      "cards/card_4.jpg",
+      "cards/card_5.jpg",
+      "cards/card_6.jpg",
+      "cards/card_7.jpg"
+    ]
+  },
+  {
+    "text": "週末要去了沒？幫大家看了一下這檔的局，自己斟酌時間卡位啦：\n\n📅 12/25 (週五)\n\n• [台中] Legacy Presents王中平＆江念庭《中意一曲，念念... @ Legacy Taichung 音樂展演空間\n• [台北] 魚條《變形》——台北場 @ Revolver\n• 12.25  您好，我聽一下。Hello， Let me have a listen. @ Live House\n• Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep @ SUB\n• [台中] Legacy Presents趙詠華＆于冠華 @ Legacy Taichung 音樂展演空間",
+    "images": [
+      "https://indievox.static.tixcraft.com/images/activity/26_iv0429100_66426bdfa63aebf8641b9f708bfb2661.jpg",
+      "https://indievox.static.tixcraft.com/images/activity/26_iv042981d_c0aa181d8d8345e05cc64a2ccb563590.jpg",
+      "https://indievox.static.tixcraft.com/images/activity/26_iv0434298_20e8d16e5c557b0b16db4b5c1ac671f9.jpeg",
+      "https://indievox.static.tixcraft.com/images/activity/26_iv04332de_bcc9e81a9f854cb9f4a90bf52da523a1.jpg",
+      "https://indievox.static.tixcraft.com/images/activity/26_iv043029a_6c1a6c003a7433a7f4bb2a9f349ed7ad.jpg"
+    ],
+    "events": [
       {
         "name": "Legacy Presents王中平＆江念庭《中意一曲，念念...",
         "date": "2026-12-24",
@@ -72,7 +160,7 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0429100",
         "price": "預售票 1980 元 / 現場票 2300 元 / 身障票 990 元（線上購票）",
         "is_hot": false,
-        "card_url": "cards/card_4.jpg"
+        "card_url": "cards/card_8.jpg"
       },
       {
         "name": "魚條《變形》——台北場",
@@ -87,7 +175,7 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv042981d",
         "price": "預售700元／現場800元",
         "is_hot": false,
-        "card_url": "cards/card_5.jpg"
+        "card_url": "cards/card_9.jpg"
       },
       {
         "name": "12.25  您好，我聽一下。Hello， Let me have a listen.",
@@ -100,25 +188,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0434298",
         "price": "｜票價Ticket",
         "is_hot": false,
-        "card_url": "cards/card_6.jpg"
-      }
-    ],
-    "cards": [
-      "cards/card_1.jpg",
-      "cards/card_2.jpg",
-      "cards/card_3.jpg",
-      "cards/card_4.jpg",
-      "cards/card_5.jpg",
-      "cards/card_6.jpg"
-    ]
-  },
-  {
-    "text": "週末跑哪？幫大家整理一下這場場都不能錯過的局：\n\n• Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep @ SUB•\n• [台中] Legacy Presents趙詠華＆于冠華 @ Legacy Taichung 音樂展演空間\n\n現場見啦！",
-    "images": [
-      "https://indievox.static.tixcraft.com/images/activity/26_iv04332de_bcc9e81a9f854cb9f4a90bf52da523a1.jpg",
-      "https://indievox.static.tixcraft.com/images/activity/26_iv043029a_6c1a6c003a7433a7f4bb2a9f349ed7ad.jpg"
-    ],
-    "events": [
+        "card_url": "cards/card_10.jpg"
+      },
       {
         "name": "Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep",
         "date": "2026-12-25",
@@ -132,7 +203,7 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv04332de",
         "price": "預售票",
         "is_hot": false,
-        "card_url": "cards/card_7.jpg"
+        "card_url": "cards/card_11.jpg"
       },
       {
         "name": "Legacy Presents趙詠華＆于冠華",
@@ -147,12 +218,15 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv043029a",
         "price": "預售票 1980 元 / 現場票 2300 元 / 身障票 990 元（線上購票）",
         "is_hot": false,
-        "card_url": "cards/card_8.jpg"
+        "card_url": "cards/card_12.jpg"
       }
     ],
     "cards": [
-      "cards/card_7.jpg",
-      "cards/card_8.jpg"
+      "cards/card_8.jpg",
+      "cards/card_9.jpg",
+      "cards/card_10.jpg",
+      "cards/card_11.jpg",
+      "cards/card_12.jpg"
     ]
   }
 ]
