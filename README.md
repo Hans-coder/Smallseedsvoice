@@ -4,7 +4,7 @@
 
 ## 版本與本機預覽
 
-目前版本：`v0.9.0-preview.2`。前台頂部與頁尾、後台登入頁與管理頁都會顯示版本。版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+目前版本：`v0.9.0-preview.3`。前台頁面最下方、後台登入頁與管理頁都會顯示版本。版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
 
 每次要提供可比較的版本時，同步更新 `web/version.json` 與 `src/__init__.py`，測試後建立對應的 Git tag（格式：`v主版.次版.修訂版-preview.序號`）。預覽版 tag 只表示本地檢視基準，不代表已上線。既有提交 `b472257` 回溯標記為 `v0.9.0-preview.1`，該版當時尚未在頁面顯示版號。
 

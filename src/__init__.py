@@ -2,6 +2,6 @@
 台灣音樂活動抓取與發布系統
 """
 
-__version__ = "0.9.0-preview.2"
+__version__ = "0.9.0-preview.3"
 
 

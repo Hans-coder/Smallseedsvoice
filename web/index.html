@@ -72,7 +72,7 @@
         linear-gradient(to bottom, transparent 90%, rgba(0,0,0,0.5) 100%);
     }
 
-    /* Top Utility / Announcement Bar */
+    /* Data update timestamp */
     .top-meta-bar {
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(13, 14, 18, 0.95);
@@ -81,31 +81,10 @@
       font-size: 0.72rem;
       color: var(--text-sub);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       max-width: 1280px;
       margin: 0 auto;
-    }
-
-    .top-meta-bar .status-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .app-version {
-      color: var(--accent-spotlight);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-spotlight);
-      box-shadow: 0 0 6px var(--accent-spotlight);
-      display: inline-block;
     }
 
     /* Main Navigation */
@@ -752,7 +731,6 @@
       white-space: nowrap;
     }
 
-    .card-showtime.unknown { color: var(--text-muted); }
 
     .venue-city-pill {
       background: rgba(255, 255, 255, 0.07);
@@ -1109,10 +1087,20 @@
       color: var(--accent-spotlight);
     }
 
+    .footer-version {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-align: right;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 768px) {
-      .top-meta-bar { font-size: 0.66rem; gap: 8px; }
-      .top-meta-bar .status-copy { display: none; }
+      .top-meta-bar { font-size: 0.66rem; }
       .nav-container {
         padding: 10px 14px;
         gap: 8px;
@@ -1179,13 +1167,8 @@
 </head>
 <body>
 
-  <!-- Top Metadata Bar -->
+  <!-- Data update timestamp -->
   <div class="top-meta-bar">
-    <div class="status-indicator">
-      <span class="status-dot"></span>
-      <span class="app-version" data-app-version>版本載入中</span>
-      <span class="status-copy">全台 LIVEHOUSE & 音樂祭資料庫已就緒</span>
-    </div>
     <div id="meta-update-time">資料更新：載入中...</div>
   </div>
 
@@ -1223,7 +1206,7 @@
           <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-sub);">// 週報整合現場索引</span>
         </div>
       </div>
-      <h2 class="hero-heading">探索身邊的 <span class="spotlight-text">現場音浪</span></h2>
+      <h2 class="hero-heading">探索身邊的 <span class="spotlight-text">現場表演</span></h2>
       <p class="hero-curation-text">週末想聽誰？搜樂團、挑場館，找到下一場想衝的 Live。</p>
     </section>
 
@@ -1329,14 +1312,12 @@
       <div class="footer-left">
         <strong style="color: var(--text-main); font-family: var(--font-display);">聽團小聲音 · 台灣 Livehouse 現場指南</strong>
         <p>串接 StreetVoice、KKTIX、iNDIEVOX、tixCraft 等全台售票與獨立音樂數據，每週即時更新。</p>
-        <p>版本：<span data-app-version>版本載入中</span></p>
       </div>
       <div class="footer-links">
-        <a href="https://www.threads.net/@smallseedsvoice" target="_blank" rel="noopener">Threads 策展 (@smallseedsvoice)</a>
-        <a href="https://github.com/Hans-coder/Smallseedsvoice" target="_blank" rel="noopener">GitHub</a>
-        <a href="admin.html" style="opacity: 0.45;" title="管理員策展後台">後台</a>
+        <a href="https://www.threads.net/@smallseedsvoice" target="_blank" rel="noopener">Threads (@smallseedsvoice)</a>
       </div>
     </div>
+    <div class="footer-version">版本：<span data-app-version>版本載入中</span></div>
   </footer>
 
   <script>
@@ -1662,7 +1643,7 @@
         const priceBadgeClass = e.is_free ? 'free' : e.price_status === 'unknown' ? 'unknown' : 'paid';
         const priceBadgeText = formatPriceDisplay(e.price, e.is_free);
         const detailLabel = e.is_free ? '看免費活動詳情' : e.price_status === 'unknown' ? '查官方票價與詳情' : '查看官方資訊與購票';
-        const calendarLabel = e.time ? '加到行事曆' : '加入全天提醒，開演時間未收錄';
+        const calendarLabel = e.time ? '加到行事曆' : '加到行事曆（全天）';
 
         const imageHtml = e.image_url 
           ? `<img src="${e.image_url}" alt="${e.title}" class="card-flyer-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-flyer-fallback\\'><span>LIVE MUSIC</span><span style=\\'font-size:0.65rem\\'>${e.venue}</span></div>'">`
@@ -1685,7 +1666,7 @@
               <div class="venue-line">
                 <span class="venue-city-pill">${e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認'}</span>
                 <span>${e.venue}</span>
-                <span class="card-showtime ${e.time ? '' : 'unknown'}">· ${e.time ? `${e.time} 開演` : '開演時間未收錄'}</span>
+                ${e.time ? `<span class="card-showtime">· ${e.time} 開演</span>` : ''}
               </div>
               <h4 class="card-gig-title" title="${e.title}">${e.title}</h4>
               <div class="lineup-strip">
@@ -1751,7 +1732,7 @@
 
           return `
             <div class="timeline-row">
-              <div class="timeline-time-col">${e.time ? `${e.time} 開演` : '開演時間未收錄'}</div>
+              ${e.time ? `<div class="timeline-time-col">${e.time} 開演</div>` : ''}
               <div class="timeline-thumb-col">${thumbHtml}</div>
               <div class="timeline-info-col">
                 <div class="timeline-venue-meta">
@@ -1774,7 +1755,7 @@
                 <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent('${e.id}', event)" title="收藏">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </button>
-                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="${e.time ? '加到行事曆' : '加入全天提醒，開演時間未收錄'}" aria-label="${e.time ? '加到行事曆' : '加入全天提醒，開演時間未收錄'}">
+                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="${e.time ? '加到行事曆' : '加到行事曆（全天）'}" aria-label="${e.time ? '加到行事曆' : '加到行事曆（全天）'}">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
                 </button>
               </div>
@@ -1839,12 +1820,12 @@
         }
         const title = encodeURIComponent(`[聽團] ${e.title}`);
         const location = encodeURIComponent(`${e.venue} (${e.city})`);
-        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n${hasStartTime ? `本站收錄開演時間：${e.time}；日曆結束時間暫估為開演後 2 小時。` : '本站未收錄開演時間；此行程是全天提醒，請向官方確認。'}\n實際演出時間與長度請以官方頁為準：${e.ticket_url || '無'}\n來源：聽團小聲音`);
+        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n${hasStartTime ? `本站收錄開演時間：${e.time}；日曆結束時間暫估為開演後 2 小時。` : '依演出日期建立全天提醒；開演鐘點請見官方活動資訊。'}\n實際演出時間與長度請以官方頁為準：${e.ticket_url || '無'}\n來源：聽團小聲音`);
 
         // Direct Google Calendar Web Link
         const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&ctz=Asia/Taipei&details=${details}&location=${location}`;
         window.open(gcalUrl, '_blank');
-        showToast(hasStartTime ? '已開啟日曆；結束時間暫估 2 小時' : '已開啟全天提醒，請向官方確認開演時間');
+        showToast(hasStartTime ? '已開啟日曆；結束時間暫估 2 小時' : '已開啟日曆全天提醒');
       } catch (err) {
         console.error('Add to calendar error:', err);
       }
@@ -1859,7 +1840,7 @@
         const priceLabel = e.is_free ? '免費入場' : e.price_status === 'unknown' ? '票價待確認' : '售票';
         const text = `⚑ ${e.date} 《${e.title}》（${priceLabel}）\n`
           + (performersText ? `➤ 卡司：${performersText}\n` : '')
-          + `◷ 開演時間：${e.time || '未收錄，請看官方頁'}\n`
+          + (e.time ? `◷ 開演：${e.time}\n` : '')
           + `❑ 地點：[${e.city}] ${e.venue}\n`
           + `💬 快標記聽團朋朋一起衝現場！\n`
           + `🔗 官方活動資訊：${e.ticket_url || '未提供'}\n`
