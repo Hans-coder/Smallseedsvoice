@@ -909,6 +909,7 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
+  <script src="version.js" defer></script>
 </head>
 <body>
 
@@ -918,6 +919,7 @@
       <span class="passcode-stamp">ADMIN LOCK</span>
       <h2 class="passcode-title">聽團小聲音 · 策展後台</h2>
       <p class="passcode-desc">此頁面為管理員專屬，請輸入通行密碼以預覽每週貼文草稿並進行發布。</p>
+      <p class="passcode-desc">版本：<span data-app-version>版本載入中</span></p>
       <input type="password" id="input-passcode" class="passcode-input" placeholder="••••••••" autocomplete="current-password" autofocus />
       <div id="passcode-error" class="error-msg">通行密碼錯誤，請重新輸入</div>
       <button class="btn-unlock" id="btn-unlock">解鎖進入後台</button>
@@ -971,7 +973,7 @@
         <span class="admin-badge">ADMIN</span>
         <div class="admin-title-wrap">
           <div class="admin-title">小聲音發文後台</div>
-          <span class="admin-sub">CURATOR CONSOLE // MOBILE</span>
+          <span class="admin-sub">CURATOR CONSOLE // <span data-app-version>版本載入中</span></span>
         </div>
       </div>
 

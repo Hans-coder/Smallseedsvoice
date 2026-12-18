@@ -2,6 +2,14 @@
 
 全台音樂演出自動化策展與展演空間探索系統。整合多平台爬蟲（KKTIX、iNDIEVOX、tixCraft、TicketPlus、StreetVoice），透過 AI 與品味策展轉化為高互動社群貼文，並提供專屬的「全台 Livehouse 展演空間探索地圖網站」。
 
+## 版本與本機預覽
+
+目前版本：`v0.9.0-preview.2`。前台頂部與頁尾、後台登入頁與管理頁都會顯示版本。版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+
+每次要提供可比較的版本時，同步更新 `web/version.json` 與 `src/__init__.py`，測試後建立對應的 Git tag（格式：`v主版.次版.修訂版-preview.序號`）。預覽版 tag 只表示本地檢視基準，不代表已上線。既有提交 `b472257` 回溯標記為 `v0.9.0-preview.1`，該版當時尚未在頁面顯示版號。
+
+只預覽前台可在 `web/` 目錄執行 `python3 -m http.server 8765 --bind 127.0.0.1`，再開啟 `http://127.0.0.1:8765/`。
+
 ---
 
 ## 🌟 核心特色與架構

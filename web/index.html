@@ -93,6 +93,12 @@
       gap: 6px;
     }
 
+    .app-version {
+      color: var(--accent-spotlight);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     .status-dot {
       width: 6px;
       height: 6px;
@@ -1105,7 +1111,8 @@
 
     /* Responsive adjustments */
     @media (max-width: 768px) {
-      .top-meta-bar { font-size: 0.66rem; }
+      .top-meta-bar { font-size: 0.66rem; gap: 8px; }
+      .top-meta-bar .status-copy { display: none; }
       .nav-container {
         padding: 10px 14px;
         gap: 8px;
@@ -1168,6 +1175,7 @@
       .timeline-actions-col { grid-column: 2; justify-self: end; }
     }
   </style>
+  <script src="version.js" defer></script>
 </head>
 <body>
 
@@ -1175,7 +1183,8 @@
   <div class="top-meta-bar">
     <div class="status-indicator">
       <span class="status-dot"></span>
-      <span>全台 LIVEHOUSE & 音樂祭資料庫已就緒</span>
+      <span class="app-version" data-app-version>版本載入中</span>
+      <span class="status-copy">全台 LIVEHOUSE & 音樂祭資料庫已就緒</span>
     </div>
     <div id="meta-update-time">資料更新：載入中...</div>
   </div>
@@ -1320,6 +1329,7 @@
       <div class="footer-left">
         <strong style="color: var(--text-main); font-family: var(--font-display);">聽團小聲音 · 台灣 Livehouse 現場指南</strong>
         <p>串接 StreetVoice、KKTIX、iNDIEVOX、tixCraft 等全台售票與獨立音樂數據，每週即時更新。</p>
+        <p>版本：<span data-app-version>版本載入中</span></p>
       </div>
       <div class="footer-links">
         <a href="https://www.threads.net/@smallseedsvoice" target="_blank" rel="noopener">Threads 策展 (@smallseedsvoice)</a>
@@ -1651,7 +1661,8 @@
 
         const priceBadgeClass = e.is_free ? 'free' : e.price_status === 'unknown' ? 'unknown' : 'paid';
         const priceBadgeText = formatPriceDisplay(e.price, e.is_free);
-        const detailLabel = e.is_free ? '看免費活動詳情' : e.price_status === 'unknown' ? '查票價與活動資訊' : '查看票價與購票';
+        const detailLabel = e.is_free ? '看免費活動詳情' : e.price_status === 'unknown' ? '查官方票價與詳情' : '查看官方資訊與購票';
+        const calendarLabel = e.time ? '加到行事曆' : '加入全天提醒，開演時間未收錄';
 
         const imageHtml = e.image_url 
           ? `<img src="${e.image_url}" alt="${e.title}" class="card-flyer-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-flyer-fallback\\'><span>LIVE MUSIC</span><span style=\\'font-size:0.65rem\\'>${e.venue}</span></div>'">`
@@ -1674,7 +1685,7 @@
               <div class="venue-line">
                 <span class="venue-city-pill">${e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認'}</span>
                 <span>${e.venue}</span>
-                <span class="card-showtime ${e.time ? '' : 'unknown'}">· ${e.time ? `${e.time} 開演` : '時間待確認'}</span>
+                <span class="card-showtime ${e.time ? '' : 'unknown'}">· ${e.time ? `${e.time} 開演` : '開演時間未收錄'}</span>
               </div>
               <h4 class="card-gig-title" title="${e.title}">${e.title}</h4>
               <div class="lineup-strip">
@@ -1692,7 +1703,7 @@
                 <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent('${e.id}', event)" title="${isSaved ? '已收藏' : '加入想衝清單'}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </button>
-                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="加到行事曆 (Google / iCal)">
+                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="${calendarLabel}" aria-label="${calendarLabel}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </button>
                 <button class="action-icon-btn" onclick="copyEventShare('${encodeURIComponent(JSON.stringify(e))}', event)" title="複製標記好友文字">
@@ -1740,11 +1751,11 @@
 
           return `
             <div class="timeline-row">
-              <div class="timeline-time-col">${e.time || '時間未定'}</div>
+              <div class="timeline-time-col">${e.time ? `${e.time} 開演` : '開演時間未收錄'}</div>
               <div class="timeline-thumb-col">${thumbHtml}</div>
               <div class="timeline-info-col">
                 <div class="timeline-venue-meta">
-                  <span class="venue-city-pill">${e.city || '全台'}</span>
+                  <span class="venue-city-pill">${e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認'}</span>
                   <span>${e.venue}</span>
                   ${e.is_free ? '<span style="color:var(--accent-free); font-weight:700;">[免費]</span>' : ''}
                 </div>
@@ -1763,7 +1774,7 @@
                 <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent('${e.id}', event)" title="收藏">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </button>
-                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="加到日曆">
+                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="${e.time ? '加到行事曆' : '加入全天提醒，開演時間未收錄'}" aria-label="${e.time ? '加到行事曆' : '加入全天提醒，開演時間未收錄'}">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
                 </button>
               </div>
@@ -1795,7 +1806,7 @@
       searchQuery = artistName;
       document.getElementById('btn-clear-search').style.display = 'block';
       renderActiveView();
-      document.querySelector('.control-station').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('results-headline').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     document.getElementById('view-grid-container').addEventListener('click', e => {
@@ -1815,7 +1826,8 @@
         }
 
         let dates;
-        if (/^([01]?\d|2[0-3]):[0-5]\d$/.test(e.time || '')) {
+        const hasStartTime = /^([01]?\d|2[0-3]):[0-5]\d$/.test(e.time || '');
+        if (hasStartTime) {
           const start = new Date(`${e.date}T${e.time}:00`);
           const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
           const stamp = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
@@ -1827,12 +1839,12 @@
         }
         const title = encodeURIComponent(`[聽團] ${e.title}`);
         const location = encodeURIComponent(`${e.venue} (${e.city})`);
-        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n開始時間與演出長度請以官方頁為準：${e.ticket_url || '無'}\n來源：聽團小聲音`);
+        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n${hasStartTime ? `本站收錄開演時間：${e.time}；日曆結束時間暫估為開演後 2 小時。` : '本站未收錄開演時間；此行程是全天提醒，請向官方確認。'}\n實際演出時間與長度請以官方頁為準：${e.ticket_url || '無'}\n來源：聽團小聲音`);
 
         // Direct Google Calendar Web Link
         const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&ctz=Asia/Taipei&details=${details}&location=${location}`;
         window.open(gcalUrl, '_blank');
-        showToast('已開啟 Google 日曆建立行程 📅');
+        showToast(hasStartTime ? '已開啟日曆；結束時間暫估 2 小時' : '已開啟全天提醒，請向官方確認開演時間');
       } catch (err) {
         console.error('Add to calendar error:', err);
       }
@@ -1847,9 +1859,11 @@
         const priceLabel = e.is_free ? '免費入場' : e.price_status === 'unknown' ? '票價待確認' : '售票';
         const text = `⚑ ${e.date} 《${e.title}》（${priceLabel}）\n`
           + (performersText ? `➤ 卡司：${performersText}\n` : '')
+          + `◷ 開演時間：${e.time || '未收錄，請看官方頁'}\n`
           + `❑ 地點：[${e.city}] ${e.venue}\n`
           + `💬 快標記聽團朋朋一起衝現場！\n`
-          + `🔗 完整演出與票價：${window.location.origin + window.location.pathname}\n`
+          + `🔗 官方活動資訊：${e.ticket_url || '未提供'}\n`
+          + `🔎 更多演出：${window.location.origin + window.location.pathname}\n`
           + `🎧 追蹤 Threads：@smallseedsvoice`;
 
         navigator.clipboard.writeText(text).then(() => {
@@ -1900,6 +1914,13 @@
       searchQuery = e.target.value.trim();
       clearBtn.style.display = searchQuery ? 'block' : 'none';
       renderActiveView();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && searchQuery) {
+        searchInput.blur();
+        document.getElementById('results-headline').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     clearBtn.addEventListener('click', () => {
