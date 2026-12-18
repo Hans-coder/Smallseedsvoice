@@ -251,6 +251,12 @@ def main():
             
         with open("data/digest_raw.json", "r", encoding="utf-8") as f:
             events = json.load(f)
+
+        before_title_filter = len(events)
+        invalid_titles = {'', 'unknown', 'unknown event', '音樂演出活動'}
+        events = [e for e in events if str(e.get('name') or e.get('activity_name') or '').strip().lower() not in invalid_titles]
+        if len(events) != before_title_filter:
+            logger.warning('Skipped %d events with unusable titles', before_title_filter - len(events))
             
         if not events:
             raise ValueError("data/digest_raw.json contains no events; preserving the last successful data.")
@@ -319,6 +325,10 @@ def main():
         # Auto-update web data for the venue explorer (ALWAYS executed)
         from scripts.build_web_data import build_data
         build_data()
+        from scripts.audit_event_data import audit_file
+        quality_report = audit_file()
+        if quality_report['critical_count']:
+            raise ValueError('活動資料有發布阻斷問題，詳見 data/quality_review.json')
 
     # --- Step 3: Post ---
     if args.step in ['post', 'all']:

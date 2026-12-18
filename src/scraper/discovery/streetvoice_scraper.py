@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
 from src.utils.pricing import extract_price_from_description
+from src.utils.event_details import extract_city, extract_city_from_description, extract_start_time, extract_venue
 
 logger = setup_logger(__name__)
 
@@ -100,9 +101,26 @@ class StreetVoiceScraper(BaseScraper):
                     price = extract_price_from_description(description)
                     if price:
                         detail['price'] = price
-                    time_match = re.search(r'演出時間[^\n]*?((?:[01]?\d|2[0-3]):[0-5]\d)', description)
-                    if time_match:
-                        detail['start_time'] = time_match.group(1)
+                    start_time = extract_start_time(description)
+                    if start_time:
+                        detail['start_time'] = start_time
+                    location = event_data.get('location') or {}
+                    if isinstance(location, dict):
+                        venue = location.get('name') or extract_venue(description)
+                        if venue:
+                            detail['venue_name'] = venue
+                        address = location.get('address') or {}
+                        address_text = address.get('streetAddress', '') if isinstance(address, dict) else str(address)
+                        city = extract_city(address_text) or extract_city_from_description(description)
+                        if city:
+                            detail['city'] = city
+                    else:
+                        venue = extract_venue(description)
+                        if venue:
+                            detail['venue_name'] = venue
+                        city = extract_city_from_description(description)
+                        if city:
+                            detail['city'] = city
             return detail
         except Exception as e:
             logger.warning(f"Failed to fetch StreetVoice detail for {url}: {e}")

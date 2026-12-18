@@ -78,6 +78,7 @@ jobs:
              data/digest_raw.json
              data/digest_posts.json
              data/scraping_errors.json
+             data/quality_review.json
              artifacts/social_cards.html
              artifacts/card_*.jpg
           retention-days: 1

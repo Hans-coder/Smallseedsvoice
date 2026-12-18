@@ -98,7 +98,8 @@ def normalize_venue_name(venue: str) -> str:
 
 def normalize_title_for_matching(title: str) -> str:
     """專為比對設計的極簡標題標準化"""
-    cleaned = clean_event_title(title or "")
+    cleaned = re.sub(r'^\s*\d{1,2}[./-]\d{1,2}\s*', '', title or "")
+    cleaned = clean_event_title(cleaned)
     # 移除非中英文字元與數字
     cleaned = re.sub(r'[^\w\u4e00-\u9fff]+', '', cleaned.lower())
     return cleaned
@@ -213,6 +214,23 @@ def merge_event_details(base_event: dict, incoming_event: dict) -> dict:
                       or (inc_is_ticketing and not base_is_ticketing and base_venue != inc_venue)):
         base_event['venue_name'] = inc_venue
         base_event['location'] = inc_venue
+
+    # Keep verified logistics when the discovery listing has placeholders.
+    incoming_time = str(incoming_event.get('start_time') or '')
+    base_time = str(base_event.get('start_time') or '')
+    if re.fullmatch(r'(?:[01]?\d|2[0-3]):[0-5]\d', incoming_time) and (
+        not re.fullmatch(r'(?:[01]?\d|2[0-3]):[0-5]\d', base_time)
+        or (inc_is_ticketing and not base_is_ticketing)
+    ):
+        base_event['start_time'] = incoming_time
+
+    incoming_city = str(incoming_event.get('city') or '').strip()
+    base_city = str(base_event.get('city') or '').strip()
+    if incoming_city.lower() not in {'', 'unknown', '未提供', '地點待確認'} and (
+        base_city.lower() in {'', 'unknown', '未提供', '地點待確認'}
+        or (inc_is_ticketing and not base_is_ticketing and base_city != incoming_city)
+    ):
+        base_event['city'] = incoming_city
 
     # 5. 圖片優先度（若 base 沒有圖，或 incoming 是更高清的售票海報）
     if not base_event.get('image_url') and incoming_event.get('image_url'):

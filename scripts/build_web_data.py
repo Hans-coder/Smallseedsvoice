@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List
 from src.utils.pricing import normalize_price_text, price_status
+from src.utils.event_details import extract_city
 
 # 知名展演空間正規化對照表 (Venue Mapping)
 KNOWN_VENUES = [
@@ -49,8 +50,10 @@ def normalize_venue(venue_raw: str, location_raw: str) -> Dict[str, str]:
                 }
     
     # 預設提取
-    clean_v = venue_raw.strip() if venue_raw and venue_raw not in ["Unknown", "See Details", "未提供"] else location_raw.strip()
-    return {"venue_id": "other", "venue_display": clean_v or "全台展演空間", "city": "", "tagline": "", "vibe": ""}
+    placeholders = {"unknown", "see details", "未提供", "live house", "場地詳見官網", ""}
+    clean_v = next((value.strip() for value in (venue_raw or "", location_raw or "")
+                    if value.strip().lower() not in placeholders), "")
+    return {"venue_id": "other", "venue_display": clean_v or "場地待確認", "city": "", "tagline": "", "vibe": ""}
 
 def get_region(city: str) -> str:
     city = (city or "").replace("臺", "台")
@@ -120,10 +123,11 @@ def format_price_range(raw_price: str) -> str:
 
 def clean_title(title: str) -> str:
     if not title:
-        return "音樂演出活動"
+        return ""
     # 移除常見多餘前綴
     t = re.sub(r"^\s*【[^】]+】\s*", "", title)
     t = re.sub(r"^\s*\[[^\]]+\]\s*", "", t)
+    t = re.sub(r"^\s*\d{1,2}[./-]\d{1,2}(?:\s*\([^)]*\))?\s*", "", t)
     return t.strip()
 
 def build_data():
@@ -150,7 +154,7 @@ def build_data():
         title = clean_title(e.get("name") or e.get("activity_name") or "")
         date_str = e.get("date") or e.get("time") or ""
         # 排除無效標題或過往無效資料
-        if not title or title.startswith("http"):
+        if not title or title.lower() in {"unknown", "unknown event", "音樂演出活動"} or title.startswith("http"):
             continue
 
         # 排除已結束超過一週（7天）的過期活動
@@ -167,7 +171,7 @@ def build_data():
         venue_info = normalize_venue(e.get("venue_name", ""), e.get("location", ""))
         raw_city = str(e.get("city") or "").strip()
         city = raw_city if raw_city not in ["Unknown", "未知", "未提供"] else ""
-        city = city or venue_info["city"] or "地點待確認"
+        city = city or extract_city(e.get("location") or "") or venue_info["city"] or "地點待確認"
         if city in NON_TAIWAN_CITIES:
             continue
         region = get_region(city)

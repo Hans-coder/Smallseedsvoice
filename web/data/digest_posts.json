@@ -331,11 +331,10 @@
     ]
   },
   {
-    "text": "週末兩天各地的場次出來了，幫大家整理一下這波：\n\n【台中場】\n• [台中] 《漂亮，祝你美好。》_YoungLee Tour _台中場 @ Legacy Taichung 音樂展演空間\n\n【高雄場】\n• [高雄] 高雄場｜The Cheers Cheers  「Clove·Tou... @ Live House\n\n📅 12/26 (週六) (下)\n• [高雄] Unknown Event @ LIVE WAREHOUSE 小庫\n• 淺堤《沈默的鉅作》空間敘事三部曲 Part 2... @ Live House\n• [台北] 國語作業簿 🎄台北歡樂耶誕城 @ Live House",
+    "text": "週末兩天各地的場次出來了，幫大家整理一下這波：\n\n【台中場】\n• [台中] 《漂亮，祝你美好。》_YoungLee Tour _台中場 @ Legacy Taichung 音樂展演空間\n\n【高雄場】\n• [高雄] 高雄場｜The Cheers Cheers  「Clove·Tou... @ Live House\n\n📅 12/26 (週六) (下)\n• 淺堤《沈默的鉅作》空間敘事三部曲 Part 2... @ Live House\n• [台北] 國語作業簿 🎄台北歡樂耶誕城 @ Live House",
     "images": [
       "https://indievox.static.tixcraft.com/images/activity/26_iv042954d_48c582771af35ac148d1b9d85f84a752.jpg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv0427755_fa98a8f9675cba395c30bd2fac475fcf.jpg",
-      "https://indievox.static.tixcraft.com/images/activity/26_iv0422821_3f573b33effba277db07b8afd693ec7c.jpg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv0427142_ecf4240a8823271d5dfcba2816ec6569.jpg",
       "https://indievox.static.tixcraft.com/images/activity/26_iv0421171_c675698e5023fcf94ff42d8bb1d1b89f.png"
     ],
@@ -370,25 +369,6 @@
         "price": "票價｜單人預售 650 / 現場票 800",
         "is_hot": false,
         "card_url": "cards/card_18.jpg",
-        "price_status": "paid"
-      },
-      {
-        "name": "Unknown Event",
-        "date": "2026-12-26",
-        "venue_name": "LIVE WAREHOUSE 小庫",
-        "city": "Unknown",
-        "performers": [
-          "壞蛋王・老五",
-          "草包小姐",
-          "拿照片出來",
-          "獵星計畫"
-        ],
-        "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0422821_3f573b33effba277db07b8afd693ec7c.jpg",
-        "ticket_platform": "Indievox",
-        "ticket_url": "https://www.indievox.com/activity/detail/26_iv0422821",
-        "price": "單人預售票",
-        "is_hot": false,
-        "card_url": "cards/card_19.jpg",
         "price_status": "paid"
       },
       {
@@ -427,7 +407,6 @@
     "cards": [
       "cards/card_17.jpg",
       "cards/card_18.jpg",
-      "cards/card_19.jpg",
       "cards/card_20.jpg",
       "cards/card_21.jpg"
     ]

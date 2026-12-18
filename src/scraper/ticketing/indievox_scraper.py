@@ -6,6 +6,7 @@ from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
 from src.utils.text_cleaners import refine_image_url, clean_event_title
 from src.utils.pricing import extract_price_from_description
+from src.utils.event_details import extract_city_from_description, extract_start_time, extract_venue
 
 logger = setup_logger(__name__)
 
@@ -91,25 +92,34 @@ class IndievoxScraper(BaseScraper):
             og_img = soup.find('meta', property='og:image') or soup.find('meta', attrs={'name': 'og:image'})
             detail["image_url"] = refine_image_url(og_img.get('content')) if og_img else None
 
+            full_title = (soup.select_one('h2.activity-title') or
+                          soup.select_one('meta[property="og:title"]') or
+                          soup.select_one('meta[name="og:title"]'))
+            if full_title:
+                title_text = full_title.get('content') if full_title.name == 'meta' else full_title.get_text(strip=True)
+                title_text = re.sub(r'\s*\|\s*iNDIEVOX\s*$', '', title_text or '', flags=re.I)
+                if title_text and not title_text.endswith(('...', '…')):
+                    detail['name'] = title_text
+
             # Indievox detail often has a paragraph inside #intro
             intro_div = soup.find('div', id='intro')
             if intro_div:
-                intro_text = intro_div.get_text(separator='\n')
+                # Keep text split across nested spans together (including split price digits).
+                for break_tag in intro_div.find_all(['br', 'hr']):
+                    break_tag.replace_with('\n')
+                intro_text = intro_div.get_text(separator='')
                 detail['price'] = extract_price_from_description(intro_text) or None
+                detail['start_time'] = extract_start_time(intro_text) or None
+                venue = extract_venue(intro_text)
+                if venue:
+                    detail['venue_name'] = venue
+                city = extract_city_from_description(intro_text)
+                if city:
+                    detail['city'] = city
                 for line in intro_text.split('\n'):
                     line = line.strip()
-                    if "演出日期及時間" in line or "演出時間" in line:
-                        import re
-                        time_match = re.search(r'(\d{2}:\d{2})', line)
-                        if time_match:
-                            detail["start_time"] = time_match.group(1)
-                    elif "票價" in line and not detail['price']:
-                        detail["price"] = line.replace("票價：", "").replace("票價:", "").strip() or None
-                    elif "售票時間" in line or "啟售時間" in line:
+                    if "售票時間" in line or "啟售時間" in line:
                         detail["ticket_sale_date"] = line.replace("售票時間：", "").replace("售票時間:", "").strip()
-                    elif "演出地點" in line:
-                        venue = line.replace("演出地點：", "").replace("演出地點:", "").strip()
-                        detail["venue_name"] = venue.split('（')[0].split('(')[0].strip()
                     elif "演出者" in line:
                         raw_performers = line.replace("演出者：", "").replace("演出者:", "").strip()
                         raw_performers = raw_performers.replace('、', ',').replace('｜', ',').replace('|', ',').split(',')

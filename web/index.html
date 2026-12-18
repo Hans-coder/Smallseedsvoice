@@ -733,12 +733,20 @@
 
     .venue-line {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--text-muted);
     }
+
+    .card-showtime {
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .card-showtime.unknown { color: var(--text-muted); }
 
     .venue-city-pill {
       background: rgba(255, 255, 255, 0.07);
@@ -1126,15 +1134,10 @@
       .filter-group-container { padding-top: 10px; }
       .primary-filters { display: block; width: 100%; min-width: 0; }
       .quick-filters {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        padding-bottom: 6px;
-        margin-right: -12px;
-        padding-right: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .quick-filters::-webkit-scrollbar { display: none; }
-      .quick-filters .filter-chip { flex: 0 0 auto; white-space: nowrap; }
+      .quick-filters .filter-chip { min-width: 0; text-align: center; }
       .region-filters { padding-top: 5px; }
       .filter-chip { min-height: 38px; }
       .venue-showcase-section { margin-bottom: 18px; }
@@ -1669,8 +1672,9 @@
             </div>
             <div class="ticket-card-body">
               <div class="venue-line">
-                <span class="venue-city-pill">${e.city || '全台'}</span>
+                <span class="venue-city-pill">${e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認'}</span>
                 <span>${e.venue}</span>
+                <span class="card-showtime ${e.time ? '' : 'unknown'}">· ${e.time ? `${e.time} 開演` : '時間待確認'}</span>
               </div>
               <h4 class="card-gig-title" title="${e.title}">${e.title}</h4>
               <div class="lineup-strip">
