@@ -7,6 +7,7 @@ from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
 from src.utils.pricing import extract_price_from_description
 from src.utils.event_details import extract_city, extract_city_from_description, extract_start_time, extract_venue
+from src.utils.date_parser import next_month_day
 
 logger = setup_logger(__name__)
 
@@ -48,12 +49,9 @@ class StreetVoiceScraper(BaseScraper):
                 else:
                     m_val = m_match.group(1).zfill(2)
                 
-                current_year = datetime.now().year
                 # Extract digits for day
                 day_match = re.search(r'(\d+)', day_text)
-                day_val = day_match.group(1).zfill(2) if day_match else "01"
-                
-                current_date_str = f"{current_year}-{m_val}-{day_val}"
+                current_date_str = next_month_day(int(m_val), int(day_match.group(1))) if day_match else None
 
             # 2. Extract Events within this container's right column
             # They are in li.list-group-item
@@ -61,10 +59,10 @@ class StreetVoiceScraper(BaseScraper):
             for item in items:
                 event_data = self.parse_event(item, current_date_str)
                 if event_data:
-                    # Date Filter: Only next 4 days (half-week)
+                    # Keep the same 180-day horizon as ticketing sources.
                     if event_data.get('date'):
                         today = datetime.now().strftime("%Y-%m-%d")
-                        max_date = (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d")
+                        max_date = (datetime.now() + timedelta(days=180)).strftime("%Y-%m-%d")
                         if event_data['date'] < today or event_data['date'] > max_date:
                             continue
 

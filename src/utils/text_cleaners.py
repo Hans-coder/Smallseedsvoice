@@ -3,13 +3,15 @@ import re
 from datetime import datetime
 from src.utils.pricing import price_status
 
-def clean_event_title(title: str) -> str:
+def clean_event_title(title: str, preserve_year: bool = True) -> str:
     """清理活動標題，移除贅字"""
     if not title:
         return ""
     
-    # 1. 移除年份 (2024, 2025, 2026)
-    title = re.sub(r'202[4-6][\s\-/]*', '', title)
+    # The year is part of the public event name and must remain searchable.
+    # Existing activity IDs and fuzzy matching still use the legacy form.
+    if not preserve_year:
+        title = re.sub(r'202[4-6][\s\-/]*', '', title)
     
     # 2. 移除 "台灣"、"TAIWAN"、"Taiwan"
     title = re.sub(r'(台灣|TAIWAN|Taiwan)[\s\-]*', '', title)
@@ -99,7 +101,7 @@ def normalize_venue_name(venue: str) -> str:
 def normalize_title_for_matching(title: str) -> str:
     """專為比對設計的極簡標題標準化"""
     cleaned = re.sub(r'^\s*\d{1,2}[./-]\d{1,2}\s*', '', title or "")
-    cleaned = clean_event_title(cleaned)
+    cleaned = clean_event_title(cleaned, preserve_year=False)
     # 移除非中英文字元與數字
     cleaned = re.sub(r'[^\w\u4e00-\u9fff]+', '', cleaned.lower())
     return cleaned

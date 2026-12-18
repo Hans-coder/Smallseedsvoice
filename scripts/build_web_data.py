@@ -9,6 +9,7 @@ build_web_data.py
 import json
 import os
 import re
+from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List
@@ -148,6 +149,7 @@ def build_data():
     print(f"讀取原始資料共 {len(events_raw)} 筆...")
 
     normalized_events = []
+    published_sources = Counter()
     venues_counter: Dict[str, Dict] = {}
 
     for idx, e in enumerate(events_raw):
@@ -207,6 +209,7 @@ def build_data():
             "image_url": e.get("image_url") or ""
         }
         normalized_events.append(ev_item)
+        published_sources.update(e.get('_sources') or [])
 
         # 累加展演空間計數
         vid = venue_info["venue_id"]
@@ -243,6 +246,15 @@ def build_data():
 
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    report_path = Path('data/source_report.json')
+    if report_path.exists():
+        with open(report_path, 'r', encoding='utf-8') as f:
+            report = json.load(f)
+        report['published'] = dict(published_sources)
+        report['total_published'] = len(normalized_events)
+        with open(report_path, 'w', encoding='utf-8') as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
 
     print(f"成功輸出 Web 資料庫: {out_file} (共 {len(normalized_events)} 場活動，{len(top_venues)} 個知名展演空間)")
 

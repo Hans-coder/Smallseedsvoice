@@ -37,7 +37,7 @@ class TestCuratorFormatter(unittest.TestCase):
     def test_format_spotlight_post(self):
         post = CuratorFormatter.format_spotlight_post(self.sample_free_event)
         self.assertEqual(post["type"], "spotlight")
-        self.assertIn("《浪人祭前夜祭》（免費）", post["text"])
+        self.assertIn("《2026 浪人祭前夜祭》（免費）", post["text"])
         self.assertIn("♥︎美秀集團", post["text"])
         self.assertIn("♥︎怕胖團", post["text"])
         self.assertIn("❑ 地點：[台南市] 安平觀夕平台 ❑", post["text"])

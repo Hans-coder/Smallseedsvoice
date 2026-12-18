@@ -14,6 +14,23 @@ from src.utils.text_cleaners import refine_image_url, clean_event_title
 
 logger = setup_logger(__name__)
 
+
+def _event_schedule(text: str) -> tuple:
+    """Read a show date from a labeled field, never from Atom publish metadata."""
+    lines = BeautifulSoup(text or '', 'html.parser').get_text('\n').splitlines()
+    for index, line in enumerate(lines):
+        line = line.strip()
+        if any(label in line for label in ('售票', '啟售', '販售', '報名')):
+            continue
+        match = re.search(r'(?:活動|演出|表演|開演)?(?:日期|時間)\s*[:：]\s*(.*)', line)
+        if not match:
+            continue
+        value = match.group(1) or (lines[index + 1].strip() if index + 1 < len(lines) else '')
+        date = parse_taiwan_date(value)
+        if date:
+            return date, parse_time(value)
+    return None, None
+
 class KktixScraper(BaseScraper):
     """KKTIX Event Scraper supporting Atom XML feeds and HTML fallback"""
     
@@ -103,11 +120,6 @@ class KktixScraper(BaseScraper):
                     if not event_data:
                         continue
 
-                    # Date filter
-                    if event_data.get('date'):
-                        if event_data['date'] < today or event_data['date'] > max_date:
-                            continue
-
                     # Negative keyword filter (classical / lectures / kids)
                     name_check = str(event_data.get('name', '')).lower()
                     is_strict_classical = any(k in name_check for k in ['交響', '管樂', '弦樂', '國樂', '愛樂', '協奏曲', '獨奏', '古典'])
@@ -121,12 +133,18 @@ class KktixScraper(BaseScraper):
                     ticket_url = event_data['ticket_url']
                     if ticket_url in seen_urls:
                         continue
-                    seen_urls.add(ticket_url)
-
-                    # Detail enrichment (poster image, ticket sale date, price, performers)
+                    if event_data.get('date') and not today <= event_data['date'] <= max_date:
+                        continue
+                    # Atom published is the listing's publish date. Resolve the
+                    # show date from its content or detail page before filtering.
                     detail = self._fetch_detail(ticket_url)
                     if detail:
                         event_data.update(detail)
+
+                    if not event_data.get('date') or not today <= event_data['date'] <= max_date:
+                        continue
+                    event_data['activity_id'] = f"kktix_{clean_event_title(event_data['name'], preserve_year=False)}_{event_data['date']}"
+                    seen_urls.add(ticket_url)
 
                     all_events.append(event_data)
                     time.sleep(0.05)
@@ -143,8 +161,6 @@ class KktixScraper(BaseScraper):
             title = entry.find('atom:title', ns).text or ''
             link_el = entry.find('atom:link', ns)
             event_url = link_el.attrib.get('href') if link_el is not None else ''
-            pub_el = entry.find('atom:published', ns)
-            pub_text = pub_el.text if pub_el is not None else ''
             content_el = entry.find('atom:content', ns)
             content = content_el.text if content_el is not None else ''
             summary_el = entry.find('atom:summary', ns)
@@ -159,26 +175,15 @@ class KktixScraper(BaseScraper):
             if not name:
                 return None
 
-            # Date & Time from published (ISO format: 2026-09-04T14:00:00+08:00)
-            date_iso = pub_text[:10] if pub_text else None
-            start_time = pub_text[11:16] if len(pub_text) >= 16 else None
-
-            # Fallback to content parsing for time
-            if not date_iso or not start_time:
-                time_match = re.search(r'時間：([^\n]+)', content)
-                if time_match:
-                    time_str = time_match.group(1)
-                    if not date_iso:
-                        date_iso = parse_taiwan_date(time_str)
-                    if not start_time:
-                        t_match = re.search(r'(\d{2}:\d{2})', time_str)
-                        if t_match:
-                            start_time = t_match.group(1)
+            date_iso, start_time = _event_schedule(content)
+            if not date_iso:
+                date_iso, start_time = _event_schedule(summary)
 
             # Location & Venue Name from content
             location = "Unknown"
             venue_name = "Unknown"
-            loc_match = re.search(r'地點：([^\n]+)', content)
+            content_text = BeautifulSoup(content or summary, 'html.parser').get_text('\n')
+            loc_match = re.search(r'地點：([^\n]+)', content_text)
             if loc_match:
                 location = loc_match.group(1).strip()
                 venue_name = location.split('/')[0].strip() if '/' in location else location
@@ -190,7 +195,7 @@ class KktixScraper(BaseScraper):
                     city = f"{c}市" if not c.endswith(('市', '縣')) else c
                     break
 
-            activity_id = f"kktix_{name}_{date_iso}"
+            activity_id = f"kktix_{clean_event_title(name, preserve_year=False)}_{date_iso}"
 
             return {
                 "activity_id": activity_id,
@@ -220,7 +225,7 @@ class KktixScraper(BaseScraper):
             try:
                 resp = self.session.get(url, timeout=10)
                 if resp.status_code == 200 and len(resp.text) > 500:
-                    soup = BeautifulSoup(resp.text, 'lxml')
+                    soup = BeautifulSoup(resp.text, 'html.parser')
             except Exception as req_err:
                 logger.debug(f"Direct request failed for {url}: {req_err}")
 
@@ -235,27 +240,29 @@ class KktixScraper(BaseScraper):
             sale_date = None
             price = None
             start_time = None
+            event_date = None
             performers = []
             
             # 1. Best effort: Extract from JSON-LD structured data first!
             for script in soup.find_all('script', type='application/ld+json'):
                 try:
                     ld_data = json.loads(script.string)
-                    if isinstance(ld_data, list):
-                        ld_data = ld_data[0]
-                    if ld_data.get('@type') == 'Event':
-                        if 'location' in ld_data and 'name' in ld_data['location']:
-                            venue = ld_data['location']['name']
-                        if 'startDate' in ld_data:
-                            start_time_str = ld_data['startDate']
-                            t_match = re.search(r'T(\d{2}:\d{2})', start_time_str)
-                            if t_match:
-                                start_time = t_match.group(1)
+                    candidates = ld_data if isinstance(ld_data, list) else [ld_data]
+                    candidates += [item for obj in candidates if isinstance(obj, dict) for item in obj.get('@graph', [])]
+                    for item in candidates:
+                        if not isinstance(item, dict) or 'Event' not in str(item.get('@type', '')):
+                            continue
+                        location = item.get('location')
+                        if isinstance(location, dict) and location.get('name'):
+                            venue = location['name']
+                        start_date = str(item.get('startDate') or '')
+                        event_date = parse_taiwan_date(start_date) or event_date
+                        start_time = parse_time(start_date.split('T', 1)[1]) if 'T' in start_date else start_time
                 except Exception:
                     pass
 
             # Fallback 1: Venue and Start Time Extraction via Table info
-            if venue == "Unknown" or not start_time:
+            if venue == "Unknown" or not start_time or not event_date:
                 table_info = soup.find(class_='info')
                 if table_info:
                     for row in table_info.find_all('tr'):
@@ -264,12 +271,18 @@ class KktixScraper(BaseScraper):
                         if th and td:
                             th_text = th.get_text(strip=True)
                             if "地點" in th_text and venue == "Unknown":
-                                venue = td.get_text(strip=True).split(maxsplit=1)[0]
-                            elif "時間" in th_text and not start_time:
+                                venue = td.get_text(' ', strip=True).split('(')[0].strip()
+                            elif "時間" in th_text and not start_time and not any(label in th_text for label in ('售票', '販售', '報名', '啟售')):
                                 time_text = td.get_text(strip=True)
                                 time_match = re.search(r'(\d{2}:\d{2})', time_text)
                                 if time_match:
                                     start_time = time_match.group(1)
+                            if ("時間" in th_text or "日期" in th_text) and not any(label in th_text for label in ('售票', '販售', '報名', '啟售')):
+                                event_date = event_date or parse_taiwan_date(td.get_text(' ', strip=True))
+
+            if not event_date:
+                event_date, page_time = _event_schedule(soup.get_text('\n'))
+                start_time = start_time or page_time
 
             # 2. Sale time from tables
             tables = soup.find_all('table')
@@ -357,6 +370,7 @@ class KktixScraper(BaseScraper):
                 "price": price, 
                 "image_url": detail_image,
                 "start_time": start_time,
+                "date": event_date,
                 "performers": performers
             }
             # Only return keys that are not None or 'Unknown'
@@ -489,7 +503,7 @@ class KktixScraper(BaseScraper):
             img_tag = element.find('img')
             image_url = img_tag.get('src') if img_tag else None
             
-            activity_id = f"kktix_{name}_{date_iso}"
+            activity_id = f"kktix_{clean_event_title(name, preserve_year=False)}_{date_iso}"
             
             return {
                 "activity_id": activity_id,

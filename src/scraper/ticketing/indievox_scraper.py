@@ -2,13 +2,22 @@
 from typing import Dict, List, Optional
 import re
 from datetime import datetime, timedelta
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
 from src.utils.text_cleaners import refine_image_url, clean_event_title
 from src.utils.pricing import extract_price_from_description
 from src.utils.event_details import extract_city_from_description, extract_start_time, extract_venue
+from src.utils.date_parser import parse_taiwan_date
 
 logger = setup_logger(__name__)
+
+
+def paginated_url(url: str, page: int) -> str:
+    parts = urlsplit(url)
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    query['page'] = str(page)
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
 
 class IndievoxScraper(BaseScraper):
     """Indievox Event Scraper"""
@@ -20,15 +29,13 @@ class IndievoxScraper(BaseScraper):
         all_events = []
         
         # Scrape first few pages (e.g., 3 pages for radar)
-        max_pages = self.config.get('max_pages', 3)
+        max_pages = self.config.get('indievox_max_pages', 6)
+        seen_urls = set()
         
         logger.info(f"Scraping Indievox: {url}")
 
         for page in range(1, max_pages + 1):
-            if page > 1:
-                page_url = f"{url}&page={page}"
-            else:
-                page_url = url
+            page_url = paginated_url(url, page) if page > 1 else url
             
             logger.info(f"Fetching Indievox page {page}...")
             # Use Selenium for Indievox as well to bypass potential bot detection and handle dynamics
@@ -37,11 +44,20 @@ class IndievoxScraper(BaseScraper):
             
             # Find event items in thumbnail view
             event_rows = soup.select('.thumbnails.activity') or soup.select('.thumbnails .col-md-3')
+            if not event_rows:
+                logger.warning('Indievox: page %s contained no activity cards', page)
+                break
             
             page_events = []
+            new_cards = 0
             for row in event_rows:
                 event_data = self.parse_event(row)
                 if event_data:
+                    ticket_url = event_data.get('ticket_url')
+                    if not ticket_url or ticket_url in seen_urls:
+                        continue
+                    seen_urls.add(ticket_url)
+                    new_cards += 1
                     # Early Date & Keyword Filter
                     today_dt = datetime.now()
                     today = today_dt.strftime("%Y-%m-%d")
@@ -64,11 +80,10 @@ class IndievoxScraper(BaseScraper):
                             event_data.update(detail)
                     page_events.append(event_data)
             
-            if not page_events:
-                logger.info("No events found on page. Stopping.")
-                break
-                
             all_events.extend(page_events)
+            if not new_cards:
+                logger.warning('Indievox: page %s repeated an earlier page; stopping', page)
+                break
             
         logger.info(f"Indievox: Scraped {len(all_events)} events")
         return all_events
@@ -161,8 +176,7 @@ class IndievoxScraper(BaseScraper):
             # 2. Date
             date_div = element.find(class_='date')
             date_str = date_div.get_text(strip=True) if date_div else ""
-            date_match = re.search(r'(\d{4}[/-]\d{1,2}[/-]\d{1,2})', date_str)
-            date = date_match.group(1).replace('/', '-') if date_match else None
+            date = parse_taiwan_date(date_str)
             
             # 3. Venue
             # Main view usually doesn't have venue, will fetch from detail
@@ -173,7 +187,7 @@ class IndievoxScraper(BaseScraper):
             image_url = img_tag.get('src') if img_tag else None
             
             # ID: Platform + Name + Date
-            activity_id = f"indievox_{name}_{date}"
+            activity_id = f"indievox_{clean_event_title(name, preserve_year=False)}_{date}"
             
             return {
                 "activity_id": activity_id,

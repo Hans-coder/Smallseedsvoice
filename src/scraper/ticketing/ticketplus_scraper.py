@@ -1,6 +1,7 @@
 """Ticket Plus (遠大售票) Scraper"""
 from typing import Dict, List, Optional
 import re
+from urllib.parse import urljoin
 from datetime import datetime, timedelta
 from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
@@ -130,8 +131,10 @@ class TicketPlusScraper(BaseScraper):
                          pass
                 event_url = link or ""
             
-            if event_url and not event_url.startswith('http'):
-                event_url = f"https://ticketplus.com.tw{event_url}"
+            if event_url.startswith('/'):
+                event_url = urljoin('https://ticketplus.com.tw/', event_url)
+            if not name or not event_url.startswith(('https://', 'http://')):
+                return None
 
             # 3. Date
             date_tag = element.select_one('.mdi-calendar')
@@ -162,7 +165,7 @@ class TicketPlusScraper(BaseScraper):
                 if parent_span:
                     venue = parent_span.get_text(strip=True)
 
-            activity_id = f"ticketplus_{name}_{date_iso}"
+            activity_id = f"ticketplus_{clean_event_title(name, preserve_year=False)}_{date_iso}"
             
             return {
                 "activity_id": activity_id,

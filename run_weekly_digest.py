@@ -2,6 +2,7 @@ import argparse
 import datetime
 import json
 import os
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -74,6 +75,17 @@ def main():
 
     # --- Step 1: Scrape ---
     if args.step in ['scrape', 'all']:
+        source_counts = {}
+        source_failures = {}
+
+        def add_source(source_name, found):
+            source_counts[source_name] = len(found)
+            for event in found:
+                event['_sources'] = list(dict.fromkeys([*(event.get('_sources') or []), source_name]))
+            events.extend(found)
+            if not found:
+                logger.warning('%s returned zero events; check the source report artifact', source_name)
+
         # 0. Preserve the last successful snapshot until the new scrape completes.
         raw_data_path = Path("data/digest_raw.json")
         if args.append and raw_data_path.exists():
@@ -96,11 +108,12 @@ def main():
                 from src.scraper.discovery.streetvoice_scraper import StreetVoiceScraper
                 sv_scraper = StreetVoiceScraper(config.get("scraper", {}))
                 sv_events = sv_scraper.scrape_events()
-                events.extend(sv_events)
+                add_source('streetvoice', sv_events)
                 logger.info(f"StreetVoice: Added {len(sv_events)} discovery events.")
             except Exception as e:
                 logger.error(f"StreetVoice scrape failed: {e}")
                 log_scraping_error("StreetVoice", e)
+                source_failures['streetvoice'] = str(e)
 
         # Save StreetVoice events separately for backward compatibility
         _sv_events_to_save = locals().get('sv_events', [])
@@ -122,11 +135,12 @@ def main():
                     e['is_hot'] = is_hot_event(e)
                     relevant_kktix.append(e)
                 
-                events.extend(relevant_kktix)
+                add_source('kktix', relevant_kktix)
                 logger.info(f"KKTIX: Found {len(relevant_kktix)} relevant events.")
             except Exception as e:
                 logger.error(f"KKTIX scrape failed: {e}")
                 log_scraping_error("KKTIX", e)
+                source_failures['kktix'] = str(e)
 
         # 3. Indievox Scraper
         if args.source in ['indievox', 'all']:
@@ -141,11 +155,12 @@ def main():
                     e['is_hot'] = is_hot_event(e)
                     relevant_indievox.append(e)
                 
-                events.extend(relevant_indievox)
+                add_source('indievox', relevant_indievox)
                 logger.info(f"Indievox: Found {len(relevant_indievox)} relevant events.")
             except Exception as e:
                 logger.error(f"Indievox scrape failed: {e}")
                 log_scraping_error("Indievox", e)
+                source_failures['indievox'] = str(e)
 
         # 4. tixCraft Scraper
         if args.source in ['tixcraft', 'all']:
@@ -154,11 +169,12 @@ def main():
                 from src.scraper.ticketing.tixcraft_scraper import TixCraftScraper
                 scraper = TixCraftScraper(config.get("scraper", {}))
                 tix_events = scraper.scrape_events()
-                events.extend(tix_events)
+                add_source('tixcraft', tix_events)
                 logger.info(f"tixCraft: Found {len(tix_events)} events.")
             except Exception as e:
                 logger.error(f"tixCraft scrape failed: {e}")
                 log_scraping_error("tixCraft", e)
+                source_failures['tixcraft'] = str(e)
 
         # 5. Ticket Plus Scraper
         if args.source in ['ticketplus', 'all']:
@@ -167,11 +183,12 @@ def main():
                 from src.scraper.ticketing.ticketplus_scraper import TicketPlusScraper
                 scraper = TicketPlusScraper(config.get("scraper", {}))
                 tp_events = scraper.scrape_events()
-                events.extend(tp_events)
+                add_source('ticketplus', tp_events)
                 logger.info(f"Ticket Plus: Found {len(tp_events)} events.")
             except Exception as e:
                 logger.error(f"Ticket Plus scrape failed: {e}")
                 log_scraping_error("Ticket Plus", e)
+                source_failures['ticketplus'] = str(e)
 
         # 6. Instagram Scraper (Optional)
         if args.source in ['instagram', 'all']:
@@ -189,13 +206,19 @@ def main():
                     ig_events = ig_scraper.scrape_multiple_accounts(usernames, max_posts=max_posts)
                     for e in ig_events:
                         e['is_hot'] = is_hot_event(e)
-                    events.extend(ig_events)
+                    add_source('instagram', ig_events)
                     logger.info(f"Found {len(ig_events)} events from Instagram.")
             except Exception as e:
                 logger.error(f"Instagram scrape failed: {e}")
                 log_scraping_error("Instagram", e)
+                source_failures['instagram'] = str(e)
 
         if not events:
+            with open('data/source_report.json', 'w', encoding='utf-8') as f:
+                json.dump({'generated_at': datetime.datetime.now().isoformat(timespec='seconds'),
+                           'selected_source': args.source, 'scraped': source_counts,
+                           'retained_after_dedup': {}, 'failures': source_failures},
+                          f, ensure_ascii=False, indent=2)
             logger.error("No events found from any source. Scrapers may have been blocked or failed.")
             log_scraping_error("Pipeline", Exception("No events collected from any source during scrape step."))
             raise RuntimeError("No events collected; preserving the last successful data.")
@@ -227,7 +250,9 @@ def main():
 
             if matched_idx >= 0:
                 # Merge details into existing event (performers + ticket info + poster)
+                existing_sources = deduplicated_events[matched_idx].get('_sources') or []
                 deduplicated_events[matched_idx] = merge_event_details(deduplicated_events[matched_idx], e)
+                deduplicated_events[matched_idx]['_sources'] = list(dict.fromkeys([*existing_sources, *(e.get('_sources') or [])]))
                 hash_to_idx[content_hash] = matched_idx
             else:
                 new_idx = len(deduplicated_events)
@@ -236,6 +261,17 @@ def main():
 
         final_events = deduplicated_events
         logger.info(f"Total Events: {len(events)} -> Deduplicated & Merged: {len(final_events)}")
+        retained_counts = Counter(source for event in final_events for source in event.get('_sources', []))
+        report = {
+            'generated_at': datetime.datetime.now().isoformat(timespec='seconds'),
+            'selected_source': args.source,
+            'scraped': source_counts,
+            'retained_after_dedup': dict(retained_counts),
+            'failures': source_failures,
+        }
+        with open('data/source_report.json', 'w', encoding='utf-8') as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+        logger.info('Source coverage: %s', json.dumps(report, ensure_ascii=False))
         
         # Save raw events
         with open("data/digest_raw.json", "w", encoding="utf-8") as f:
