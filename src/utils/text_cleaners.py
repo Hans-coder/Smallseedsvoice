@@ -72,6 +72,10 @@ def normalize_venue_name(venue: str) -> str:
     if "legacy" in v_lower:
         if "taichung" in v_lower or "台中" in v:
             return "Legacy Taichung"
+        if "tera" in v_lower:
+            return "Legacy TERA"
+        if "mini" in v_lower:
+            return "Legacy mini"
         return "Legacy Taipei"
     if "revolver" in v_lower:
         return "Revolver"
@@ -161,6 +165,17 @@ def is_same_event(e1: dict, e2: dict) -> bool:
         if has_valid_venue or (min_len >= 2 and (t1 in t2 or t2 in t1)):
             return True
 
+    # Discovery feeds sometimes title a show only "台北一" or "台北二".
+    # Match that card to an official title naming its performer when venue,
+    # date and start time agree, so one show does not appear twice.
+    time1 = str(e1.get('start_time') or '')
+    time2 = str(e2.get('start_time') or '')
+    if has_valid_venue and time1 and time1 == time2:
+        for performers, other_title in ((p1, t2), (p2, t1)):
+            if any(len(name := normalize_title_for_matching(p)) >= 3 and name in other_title
+                   for p in performers):
+                return True
+
     # 標題雙向字元 Jaccard 相似度
     set1, set2 = set(t1), set(t2)
     intersection = len(set1 & set2)
@@ -189,6 +204,16 @@ def merge_event_details(base_event: dict, incoming_event: dict) -> dict:
         # 合併去重並保持順序
         merged_perfs = list(dict.fromkeys(base_perfs + inc_perfs))
         base_event['performers'] = merged_perfs
+
+    # Replace generic discovery labels with the official programme title.
+    base_name = str(base_event.get('name') or '')
+    official_name = str(incoming_event.get('name') or '')
+    visible_base_name = re.sub(r'^【[^】]+】\s*', '', base_name).strip()
+    if (incoming_event.get('reliability') == 'official'
+            and 'legacy.com.tw' in str(incoming_event.get('source_url') or '')
+            and re.fullmatch(r'(?:台北|台中|高雄|新北|台南|桃園)[一二三四五六七八九十]+', visible_base_name)
+            and official_name):
+        base_event['name'] = official_name
 
     # 2. 售票連結與平台
     base_ticket = base_event.get('ticket_url') or ""

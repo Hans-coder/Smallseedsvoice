@@ -20,9 +20,10 @@ from src.utils.event_details import extract_city
 KNOWN_VENUES = [
     {"id": "the_wall", "name": "The Wall Live House", "keywords": ["the wall", "這牆"], "city": "台北市", "tagline": "公館地下傳奇搖滾基地", "vibe": "地下殿堂"},
     {"id": "revolver", "name": "Revolver", "keywords": ["revolver"], "city": "台北市", "tagline": "中正・英式街頭酒館與龐克音牆", "vibe": "街頭躁動"},
-    {"id": "legacy_tpe", "name": "Legacy Taipei", "keywords": ["legacy taipei", "傳 音樂展演空間", "華山legacy"], "city": "台北市", "tagline": "華山旗艦中型專場空間", "vibe": "專場指標"},
-    {"id": "legacy_mini", "name": "Legacy mini", "keywords": ["legacy mini"], "city": "台北市", "tagline": "西門不插電私密近距離舞台", "vibe": "不插電微風"},
     {"id": "legacy_tc", "name": "Legacy Taichung", "keywords": ["legacy taichung", "台中legacy", "傳 音樂展演空間 台中"], "city": "台中市", "tagline": "台中專場旗艦地標", "vibe": "中部核心"},
+    {"id": "legacy_tera", "name": "Legacy TERA", "keywords": ["legacy tera"], "city": "台北市", "tagline": "南港大型現場空間", "vibe": "大型專場"},
+    {"id": "legacy_mini", "name": "Legacy mini", "keywords": ["legacy mini"], "city": "台北市", "tagline": "西門不插電私密近距離舞台", "vibe": "不插電微風"},
+    {"id": "legacy_tpe", "name": "Legacy Taipei", "keywords": ["legacy taipei", "傳 音樂展演空間", "華山legacy"], "city": "台北市", "tagline": "華山旗艦中型專場空間", "vibe": "專場指標"},
     {"id": "riverside", "name": "河岸留言", "keywords": ["河岸留言", "西門紅樓展演館", "公館河岸"], "city": "台北市", "tagline": "西門紅樓・創作音樂的孵化搖籃", "vibe": "老字號經典"},
     {"id": "pipe", "name": "PIPE Live Music", "keywords": ["pipe live music", "水管音樂"], "city": "台北市", "tagline": "公館水岸・自來水抽水機房派對", "vibe": "水岸低頻"},
     {"id": "zepp", "name": "Zepp New Taipei", "keywords": ["zepp new taipei", "zepp"], "city": "新北市", "tagline": "新莊宏匯・日系頂規音場專場", "vibe": "頂級音場"},

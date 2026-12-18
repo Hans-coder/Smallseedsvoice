@@ -11,6 +11,25 @@ class TestEventMerge(unittest.TestCase):
                    'date': '2027-03-03', 'venue_name': 'Legacy TERA'}
         self.assertTrue(is_same_event(official, listing))
 
+    def test_generic_streetvoice_title_merges_with_official_performer_title(self):
+        listing = {'name': '【美秀集團《等無》巡迴 2026】台北一', 'date': '2026-12-19',
+                   'venue_name': 'Legacy TERA', 'start_time': '20:00',
+                   'performers': ['美秀集團'], 'ticket_url': 'https://streetvoice.com/gigs/1/'}
+        official = {'name': '美秀集團《等無》巡迴 2026', 'date': '2026-12-19',
+                    'venue_name': 'Legacy TERA', 'start_time': '20:00',
+                    'ticket_url': 'https://www.indievox.com/activity/detail/26_iv04280c7',
+                    'source_url': 'https://www.legacy.com.tw/article/page/great/3300',
+                    'reliability': 'official'}
+        self.assertTrue(is_same_event(listing, official))
+        wrong_date = dict(official, date='2026-12-20')
+        self.assertFalse(is_same_event(listing, wrong_date))
+        wrong_venue = dict(official, venue_name='Legacy Taipei')
+        self.assertFalse(is_same_event(listing, wrong_venue))
+        merged = merge_event_details(listing, official)
+        self.assertEqual(merged['name'], official['name'])
+        self.assertEqual(merged['performers'], ['美秀集團'])
+        self.assertEqual(merged['ticket_url'], official['ticket_url'])
+
     def test_official_ticket_details_override_bad_listing(self):
         listing = {
             'venue_name': 'Legacy Taipei',

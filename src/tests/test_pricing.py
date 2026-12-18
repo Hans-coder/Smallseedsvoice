@@ -1,7 +1,7 @@
 import unittest
 
 from src.utils.pricing import extract_price_from_description, price_status
-from scripts.build_web_data import format_price_range, get_region
+from scripts.build_web_data import format_price_range, get_region, normalize_venue
 
 
 class TestPricing(unittest.TestCase):
@@ -39,6 +39,13 @@ class TestPricing(unittest.TestCase):
     def test_taiwan_city_spelling(self):
         self.assertEqual(get_region('臺北市'), '雙北與北部')
         self.assertEqual(get_region('臺中市'), '中部')
+
+    def test_legacy_taichung_is_not_mapped_to_taipei(self):
+        self.assertEqual(normalize_venue('Legacy Taichung  傳 音樂展演空間',
+                                         '台中市西屯區安和路117號')['venue_display'],
+                         'Legacy Taichung')
+        self.assertEqual(normalize_venue('Legacy TERA', '台北市南港區')['venue_display'],
+                         'Legacy TERA')
 
 
 if __name__ == '__main__':
