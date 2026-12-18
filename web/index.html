@@ -3,54 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>聽團小聲音 | 台灣 Livehouse 現場與音樂祭指南</title>
-  <meta name="description" content="全台獨立音樂、Livehouse 展演空間演出、音樂祭即時探索。依日期、週末、展演空間一鍵檢索，專為聽團人設計的現場指南。" />
-  <meta property="og:title" content="聽團小聲音 | 台灣 Livehouse 現場與音樂祭指南" />
-  <meta property="og:description" content="專為聽團人設計：依展演空間、週末、免費場次秒查全台演出，一鍵加入行事曆與收藏。" />
+  <title>聽團小聲音 | 搜尋台灣演唱會、音樂祭與現場表演</title>
+  <meta name="description" content="整理台灣演唱會、音樂祭與 Livehouse 演出資訊。搜尋藝人、城市與場館，確認日期、票價，再前往官方活動頁。" />
+  <meta property="og:title" content="聽團小聲音 | 搜尋台灣演唱會、音樂祭與現場表演" />
+  <meta property="og:description" content="搜尋想聽的現場演出，先看日期、場地與票價，再到官方頁確認詳情。" />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Space Grotesk (Display), JetBrains Mono (Dates/Tickets), Noto Sans TC (Body) -->
+  <!-- Chinese-first editorial type, with compact numerals for dates and prices. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-base: #0d0e12;
-      --bg-surface: #14161d;
-      --bg-elevated: #1a1d26;
-      --bg-card: #161820;
-      --bg-card-hover: #1c1f2a;
+      --bg-base: #101419;
+      --bg-surface: #1b222a;
+      --bg-elevated: #222c35;
+      --bg-card: #1b222a;
+      --bg-card-hover: #202a34;
       
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-medium: rgba(255, 255, 255, 0.14);
-      --border-strong: rgba(255, 255, 255, 0.24);
-      --border-ticket: #282b36;
+      --border-subtle: rgba(245, 245, 239, 0.12);
+      --border-medium: rgba(245, 245, 239, 0.2);
+      --border-strong: rgba(245, 245, 239, 0.32);
+      --border-ticket: #34414b;
 
-      --accent-spotlight: #d4ff00; /* 舞台酸性黃/螢光綠 - 標誌性聽團強調色 */
-      --accent-spotlight-text: #0d0e12;
-      --accent-free: #10b981;
-      --accent-free-bg: rgba(16, 185, 129, 0.12);
-      --accent-hot: #ff3b30;
-      --accent-hot-bg: rgba(255, 59, 48, 0.12);
-      --accent-saved: #ffb703;
+      --accent-spotlight: #d7f06d;
+      --accent-spotlight-text: #101419;
+      --accent-free: #9de3ba;
+      --accent-free-bg: rgba(157, 227, 186, 0.12);
+      --accent-hot: #f2a36b;
+      --accent-hot-bg: rgba(242, 163, 107, 0.12);
+      --accent-saved: #d7f06d;
 
-      --text-main: #f4f3ed; /* 暖調非冷調，像實體宣傳單印刷紙感 */
-      --text-muted: #9ba1b0;
-      --text-sub: #676d7d;
+      --text-main: #f5f5ef;
+      --text-muted: #c6cfd1;
+      --text-sub: #aebbc1;
 
-      --radius-xs: 4px;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
       
-      --font-display: 'Space Grotesk', -apple-system, sans-serif;
+      --font-display: 'Noto Sans TC', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-      --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.6);
-      --shadow-hover: 0 16px 36px -8px rgba(0, 0, 0, 0.8);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.16);
+      --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.23);
     }
 
     * {
@@ -60,6 +60,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent-spotlight);
+      outline-offset: 3px;
+    }
+
     body {
       background-color: var(--bg-base);
       color: var(--text-main);
@@ -67,15 +72,13 @@
       min-height: 100vh;
       line-height: 1.5;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(ellipse 80% 50% at 50% -20px, rgba(212, 255, 0, 0.04), transparent 70%),
-        linear-gradient(to bottom, transparent 90%, rgba(0,0,0,0.5) 100%);
+      background-image: radial-gradient(ellipse 80% 35% at 50% 0, rgba(119, 216, 196, 0.045), transparent 70%);
     }
 
     /* Data update timestamp */
     .top-meta-bar {
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(13, 14, 18, 0.95);
+      background: var(--bg-base);
       padding: 6px 16px;
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -92,7 +95,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(13, 14, 18, 0.92);
+      background: rgba(16, 20, 25, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -127,7 +130,7 @@
       border-radius: var(--radius-xs);
       letter-spacing: -0.02em;
       text-transform: uppercase;
-      box-shadow: 0 2px 8px rgba(212, 255, 0, 0.25);
+      box-shadow: none;
     }
 
     .brand-titles {
@@ -147,7 +150,7 @@
     }
 
     .brand-subtitle {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--text-sub);
       font-family: var(--font-mono);
       letter-spacing: 0.02em;
@@ -196,17 +199,17 @@
     main {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 20px 100px;
+      padding: 20px 20px 88px;
     }
 
     /* Editorial Hero Section */
     .hero-editorial {
-      padding: 24px 0 28px;
+      padding: 18px 0 20px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .hero-top-row {
@@ -224,21 +227,21 @@
     }
 
     .issue-tag {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--accent-spotlight);
-      background: rgba(212, 255, 0, 0.08);
-      border: 1px solid rgba(212, 255, 0, 0.2);
-      padding: 2px 8px;
+      background: rgba(215, 240, 109, 0.08);
+      border: 1px solid rgba(215, 240, 109, 0.22);
+      padding: 4px 10px;
       border-radius: var(--radius-xs);
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .hero-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-      font-weight: 800;
+      font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+      font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
       color: var(--text-main);
@@ -246,13 +249,11 @@
 
     .hero-heading span.spotlight-text {
       color: var(--accent-spotlight);
-      text-decoration: underline;
-      text-decoration-thickness: 3px;
-      text-underline-offset: 4px;
+      text-decoration: none;
     }
 
     .hero-curation-text {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       max-width: 720px;
       line-height: 1.6;
@@ -264,10 +265,10 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .search-bar-row {
@@ -286,9 +287,10 @@
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 11px 14px 11px 38px;
+      padding: 13px 44px 13px 42px;
+      min-height: 50px;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: var(--text-main);
       outline: none;
       transition: all 0.15s ease;
@@ -297,11 +299,15 @@
     .search-box input:focus {
       border-color: var(--accent-spotlight);
       background: var(--bg-surface);
-      box-shadow: 0 0 0 2px rgba(212, 255, 0, 0.15);
+      box-shadow: 0 0 0 3px rgba(215, 240, 109, 0.16);
     }
 
     .search-box input::placeholder {
-      color: var(--text-sub);
+      color: var(--text-muted);
+    }
+
+    .search-box input::-webkit-search-cancel-button {
+      display: none;
     }
 
     .search-icon-svg {
@@ -309,8 +315,8 @@
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       color: var(--text-sub);
       pointer-events: none;
     }
@@ -325,7 +331,8 @@
       color: var(--text-sub);
       cursor: pointer;
       font-size: 0.8rem;
-      padding: 4px;
+      min-width: 32px;
+      min-height: 32px;
       display: none;
     }
 
@@ -341,7 +348,7 @@
       justify-content: space-between;
       gap: 12px;
       border-top: 1px solid var(--border-subtle);
-      padding-top: 14px;
+      padding-top: 12px;
     }
 
     .primary-filters {
@@ -372,10 +379,11 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-base);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 8px 12px;
+      min-height: 40px;
       border-radius: var(--radius-xs);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -392,9 +400,9 @@
     }
 
     .filter-chip.active {
-      background: var(--text-main);
-      color: var(--bg-base);
-      border-color: var(--text-main);
+      background: var(--accent-spotlight);
+      color: var(--accent-spotlight-text);
+      border-color: var(--accent-spotlight);
       font-weight: 700;
     }
 
@@ -406,13 +414,13 @@
 
     .filter-chip.chip-free.active {
       background: var(--accent-free);
-      color: #fff;
+      color: var(--bg-base);
       border-color: var(--accent-free);
     }
 
     .filter-chip.chip-saved.active {
       background: var(--accent-saved);
-      color: #000;
+      color: var(--bg-base);
       border-color: var(--accent-saved);
     }
 
@@ -460,17 +468,16 @@
 
     /* Venue Tape / Horizontal Strip */
     .venue-showcase-section {
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .sub-section-title {
       font-family: var(--font-display);
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -478,9 +485,9 @@
 
     .venue-scroll-strip {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       scrollbar-width: thin;
       scrollbar-color: var(--border-ticket) transparent;
     }
@@ -499,13 +506,13 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 14px;
+      padding: 9px 12px;
       cursor: pointer;
       transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
       flex-direction: column;
       gap: 4px;
-      min-width: 170px;
+      min-width: 156px;
       font-family: var(--font-sans);
       text-align: left;
     }
@@ -513,12 +520,12 @@
     .venue-badge-card:hover {
       border-color: var(--border-medium);
       background: var(--bg-elevated);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .venue-badge-card.active {
       border-color: var(--accent-spotlight);
-      background: rgba(212, 255, 0, 0.05);
+      background: rgba(215, 240, 109, 0.07);
     }
 
     .venue-header-row {
@@ -551,7 +558,7 @@
     }
 
     .venue-tagline {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-sub);
       white-space: nowrap;
       overflow: hidden;
@@ -592,7 +599,7 @@
     .events-grid-view {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
+      gap: 18px;
     }
 
     .ticket-card {
@@ -603,27 +610,27 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
       box-shadow: var(--shadow-card);
     }
 
     .ticket-card:hover {
       border-color: var(--border-strong);
-      transform: translateY(-4px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
       background: var(--bg-card-hover);
     }
 
     .ticket-card.is-hot-event {
-      border-color: rgba(255, 59, 48, 0.35);
+      border-color: rgba(242, 163, 107, 0.45);
     }
 
     /* Flyer Cover Header */
     .card-flyer-header {
       position: relative;
       width: 100%;
-      height: 190px;
-      background: #181a22;
+      height: 206px;
+      background: var(--bg-elevated);
       overflow: hidden;
     }
 
@@ -632,12 +639,12 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.35s ease;
-      filter: brightness(0.95);
+      filter: brightness(0.98);
     }
 
     .ticket-card:hover .card-flyer-img {
-      transform: scale(1.03);
-      filter: brightness(1.02);
+      transform: scale(1.015);
+      filter: brightness(1.01);
     }
 
     .card-flyer-fallback {
@@ -647,7 +654,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #161822;
+      background: var(--bg-elevated);
       color: var(--text-sub);
       font-family: var(--font-mono);
       font-size: 0.8rem;
@@ -665,7 +672,7 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: var(--radius-xs);
-      background: rgba(13, 14, 18, 0.85);
+      background: rgba(16, 20, 25, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-medium);
       color: var(--text-main);
@@ -675,13 +682,13 @@
 
     .ticket-stamp-price.free {
       background: var(--accent-free);
-      color: #fff;
+      color: var(--bg-base);
       border-color: var(--accent-free);
     }
 
     .ticket-stamp-price.unknown {
       color: var(--text-main);
-      background: rgba(13, 14, 18, 0.9);
+      background: rgba(16, 20, 25, 0.9);
     }
 
     .ticket-stamp-date {
@@ -690,8 +697,8 @@
       left: 12px;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      font-weight: 800;
-      background: rgba(13, 14, 18, 0.9);
+      font-weight: 700;
+      background: rgba(16, 20, 25, 0.9);
       border: 1px solid var(--border-medium);
       color: var(--text-main);
       padding: 4px 10px;
@@ -709,11 +716,11 @@
 
     /* Ticket Card Body */
     .ticket-card-body {
-      padding: 16px 18px 18px;
+      padding: 16px 18px 8px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 10px;
+      gap: 9px;
     }
 
     .venue-line {
@@ -721,8 +728,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -742,12 +749,12 @@
     }
 
     .card-gig-title {
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.07rem;
+      font-weight: 700;
       line-height: 1.35;
       color: var(--text-main);
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
       letter-spacing: -0.01em;
@@ -764,9 +771,9 @@
     }
 
     .artist-chip {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.72rem;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(245, 245, 239, 0.06);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       padding: 2px 7px;
@@ -776,9 +783,9 @@
     }
 
     .artist-chip:hover {
-      background: rgba(212, 255, 0, 0.1);
+      background: rgba(215, 240, 109, 0.1);
       color: var(--accent-spotlight);
-      border-color: rgba(212, 255, 0, 0.3);
+      border-color: rgba(215, 240, 109, 0.3);
     }
 
     /* Ticket Footer & Actions */
@@ -786,7 +793,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-top: 12px;
+      padding: 12px 18px 18px;
       border-top: 1px dashed var(--border-ticket);
       margin-top: auto;
     }
@@ -795,27 +802,28 @@
       flex: 1;
       padding: 9px 12px;
       border-radius: var(--radius-xs);
-      background: var(--text-main);
-      color: var(--bg-base);
-      font-size: 0.8rem;
+      background: var(--accent-spotlight);
+      color: var(--accent-spotlight-text);
+      font-size: 0.81rem;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 42px;
     }
 
     .btn-ticket-primary:hover {
-      background: var(--accent-spotlight);
+      background: #e7f7a3;
       color: var(--accent-spotlight-text);
     }
 
     .action-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: var(--radius-xs);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -837,8 +845,10 @@
     .action-icon-btn.is-saved {
       color: var(--accent-saved);
       border-color: var(--accent-saved);
-      background: rgba(255, 183, 3, 0.1);
+      background: rgba(215, 240, 109, 0.1);
     }
+
+    .card-primary-meta { display: none; }
 
     /* ========================================================
        VIEW MODE 2: TIMELINE / SCHEDULE VIEW (時間軸模式)
@@ -1139,14 +1149,62 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .quick-filters .filter-chip { min-width: 0; text-align: center; }
-      .region-filters { padding-top: 5px; }
-      .filter-chip { min-height: 38px; }
+      .region-filters { padding-top: 5px; gap: 4px; }
+      .region-filters .filter-chip { padding-inline: 8px; font-size: 0.76rem; }
+      .filter-chip { min-height: 44px; }
       .venue-showcase-section { margin-bottom: 18px; }
       .venue-scroll-hint { display: inline; }
       .ticket-card-actions .action-icon-btn { width: 42px; height: 42px; flex: 0 0 42px; }
       .ticket-card-actions .btn-ticket-primary { min-height: 42px; }
       .events-grid-view {
         grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .ticket-card {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        grid-template-rows: minmax(174px, auto) auto;
+      }
+      .ticket-card:hover { transform: none; }
+      .card-flyer-header {
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        min-height: 174px;
+      }
+      .card-flyer-img {
+        position: absolute;
+        inset: 0;
+        object-position: center;
+      }
+      .card-flyer-fallback { padding: 8px; text-align: center; }
+      .ticket-stamp-price, .ticket-stamp-date { display: none; }
+      .ticket-card-body {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        padding: 12px 13px;
+        gap: 5px;
+      }
+      .card-primary-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+      .card-date-mobile { color: var(--accent-spotlight); }
+      .card-price-mobile { color: var(--text-main); font-weight: 700; }
+      .card-price-mobile.free { color: var(--accent-free); }
+      .venue-line { font-size: 0.73rem; gap: 4px; }
+      .card-gig-title { font-size: 0.98rem; line-height: 1.4; }
+      .lineup-strip { flex: 0 0 auto; margin: 2px 0 0; overflow: hidden; max-height: 26px; }
+      .artist-chip:nth-child(n + 3) { display: none; }
+      .ticket-card-actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: 10px 12px 12px;
       }
       .timeline-row {
         display: grid;
@@ -1168,6 +1226,14 @@
       .timeline-price-col { grid-column: 1; align-self: center; }
       .timeline-actions-col { grid-column: 2; justify-self: end; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
   <script src="version.js" defer></script>
 </head>
@@ -1185,7 +1251,7 @@
         <span class="brand-stamp">GIG</span>
         <div class="brand-titles">
           <h1 class="brand-title">聽團小聲音</h1>
-          <span class="brand-subtitle">TAIWAN INDIE LIVE GUIDE</span>
+          <span class="brand-subtitle">台灣現場音樂指南</span>
         </div>
       </div>
 
@@ -1208,12 +1274,11 @@
     <section class="hero-editorial">
       <div class="hero-top-row">
         <div class="hero-badge-row">
-          <span class="issue-tag">LIVEHOUSE CURATION</span>
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-sub);">// 週報整合現場索引</span>
+          <span class="issue-tag">演唱會・音樂祭・現場表演</span>
         </div>
       </div>
-      <h2 class="hero-heading">探索身邊的 <span class="spotlight-text">現場表演</span></h2>
-      <p class="hero-curation-text">週末想聽誰？搜樂團、挑場館，找到下一場想衝的 Live。</p>
+      <h2 class="hero-heading">找到下一場想聽的 <span class="spotlight-text">現場</span></h2>
+      <p class="hero-curation-text">搜尋演唱會、音樂祭與 Livehouse 演出；先看日期、場地與票價，再決定要不要衝。</p>
     </section>
 
     <!-- Search & Filter Station -->
@@ -1222,7 +1287,7 @@
       <div class="search-bar-row">
         <div class="search-box">
           <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="search-input" placeholder="搜尋樂團、場館或城市" aria-label="搜尋演出" autocomplete="off" />
+          <input type="search" id="search-input" placeholder="搜尋藝人、演出、場館或城市" aria-label="搜尋演出" autocomplete="off" />
           <button class="clear-search-btn" id="btn-clear-search" aria-label="清除搜尋">✕</button>
         </div>
       </div>
@@ -1274,7 +1339,7 @@
     <!-- Venue Explorer Strip -->
     <section class="venue-showcase-section">
       <div class="sub-section-title">
-        <span>依知名展演空間鎖定</span>
+        <span>依場館探索</span>
         <button id="venue-reset-indicator" type="button" style="display: none; font-size: 0.72rem; color: var(--accent-spotlight); cursor: pointer; background: none; border: 0;">清除場館篩選</button>
       </div>
       <p class="venue-scroll-hint">左右滑看更多場館 →</p>
@@ -1286,7 +1351,7 @@
     <!-- Results Status Header -->
     <section>
       <div class="results-header">
-        <h3 class="results-count-title" id="results-headline">全台音樂演出現場</h3>
+        <h3 class="results-count-title" id="results-headline">即將登場</h3>
         <div class="active-filter-indicator" id="filter-status-desc">目前顯示：全部演出</div>
       </div>
 
@@ -1317,8 +1382,8 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-left">
-        <strong style="color: var(--text-main); font-family: var(--font-display);">聽團小聲音 · 台灣 Livehouse 現場指南</strong>
-        <p>整理台灣現場表演資訊，持續更新；活動與票價請以官方頁面為準。</p>
+        <strong style="color: var(--text-main); font-family: var(--font-display);">聽團小聲音 · 台灣現場音樂指南</strong>
+        <p>持續整理台灣演唱會、音樂祭與現場表演；活動與票價請以官方頁面為準。</p>
       </div>
       <div class="footer-links">
         <a href="https://www.threads.net/@smallseedsvoice" target="_blank" rel="noopener">Threads (@smallseedsvoice)</a>
@@ -1344,6 +1409,7 @@
       'the_wall': { tagline: '公館地下傳奇基地', vibe: '地下搖滾聖地' },
       'revolver': { tagline: '中正・英式街頭酒館', vibe: '生啤與龐克音牆' },
       'legacy_tpe': { tagline: '華山旗艦專場空間', vibe: '專場指標' },
+      'legacy_tera': { tagline: '南港大型現場空間', vibe: '大型專場' },
       'legacy_mini': { tagline: '西門精緻不插電空間', vibe: '私密近距離' },
       'legacy_tc': { tagline: '台中專場地標', vibe: '中部核心' },
       'riverside': { tagline: '西門紅樓・創作搖籃', vibe: '經典傳承' },
@@ -1392,9 +1458,7 @@
         ? allEvents.filter(e => savedEventIds.has(e.id) && !isPastEvent(e.date)).length
         : savedEventIds.size;
       const navEl = document.getElementById('saved-counter-nav');
-      const chipEl = document.getElementById('count-saved');
       if (navEl) navEl.textContent = count;
-      if (chipEl) chipEl.textContent = count;
     }
 
     // Helper: Is Date a Weekend (Fri, Sat, Sun)?
@@ -1434,15 +1498,6 @@
           updateTimeEl.textContent = `資料更新：${data.updated_at.split(' ')[0]}`;
         }
 
-        // Show only events that can still be attended.
-        const activeEventsList = allEvents.filter(e => !isPastEvent(e.date));
-        const totalWeekend = activeEventsList.filter(e => isThisWeekendDate(e.date)).length;
-        document.getElementById('count-all').textContent = activeEventsList.length;
-        document.getElementById('count-weekend').textContent = totalWeekend;
-        document.getElementById('count-free').textContent = activeEventsList.filter(e => e.is_free).length;
-        document.getElementById('count-hot').textContent = activeEventsList.filter(e => e.is_hot).length;
-        document.querySelector('.filter-chip[data-filter="hot"]').hidden = !activeEventsList.some(e => e.is_hot);
-
         updateSavedCounters();
         renderVenueStrip();
         renderActiveView();
@@ -1463,13 +1518,32 @@
     }
 
     // Helper: Format Price Range (Lowest to Highest)
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function safeExternalUrl(value) {
+      try {
+        const url = new URL(value);
+        return ['http:', 'https:'].includes(url.protocol) ? escapeHtml(url.href) : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function encodedEventArg(event) {
+      return encodeURIComponent(JSON.stringify(event)).replace(/'/g, '%27');
+    }
+
     function formatPriceDisplay(priceStr, isFree) {
-      if (isFree) return 'FREE ENTRY';
+      if (isFree) return '免費入場';
       if (priceStr === '票價待確認') return '票價待確認';
       if (!priceStr || priceStr === 'None' || priceStr === 'null') return '售票';
       const s = String(priceStr).trim();
       if (s.endsWith('起')) return s;
-      if (['0', '0元', '免費', 'free', '免費入場'].includes(s.toLowerCase())) return 'FREE ENTRY';
+      if (['0', '0元', '免費', 'free', '免費入場'].includes(s.toLowerCase())) return '免費入場';
 
       let currency = 'NT$';
       if (s.toLowerCase().includes('hkd') || s.toLowerCase().includes('hk$') || s.includes('港幣')) currency = 'HK$';
@@ -1519,7 +1593,7 @@
       container.innerHTML = '';
 
       const upcomingCounts = new Map();
-      allEvents.filter(e => !isPastEvent(e.date)).forEach(e => {
+      allEvents.filter(e => !isPastEvent(e.date) && matchesSearchQuery(e)).forEach(e => {
         upcomingCounts.set(e.venue_id, (upcomingCounts.get(e.venue_id) || 0) + 1);
       });
       topVenues.filter(v => upcomingCounts.has(v.id)).forEach(v => {
@@ -1527,16 +1601,23 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = `venue-badge-card ${selectedVenueId === v.id ? 'active' : ''}`;
+        card.setAttribute('aria-pressed', String(selectedVenueId === v.id));
         card.onclick = () => toggleVenueFilter(v.id);
         card.innerHTML = `
           <div class="venue-header-row">
-            <span class="venue-name">${v.name}</span>
+            <span class="venue-name">${escapeHtml(v.name)}</span>
             <span class="venue-count-tag">${upcomingCounts.get(v.id)}</span>
           </div>
-          <span class="venue-tagline">${culture.tagline}</span>
+          <span class="venue-tagline">${escapeHtml(culture.tagline)}</span>
         `;
         container.appendChild(card);
       });
+      if (!container.childElementCount) {
+        const note = document.createElement('span');
+        note.className = 'venue-tagline';
+        note.textContent = '目前沒有相符的精選場館，可直接查看下方演出。';
+        container.appendChild(note);
+      }
     }
 
     function toggleVenueFilter(venueId) {
@@ -1551,17 +1632,36 @@
       renderActiveView();
     }
 
-    // Filter Logic
-    function getFilteredEvents() {
+    function matchesSearchQuery(event) {
+      if (!searchQuery) return true;
+      const query = searchQuery.toLowerCase();
+      return (event.title || '').toLowerCase().includes(query)
+        || (event.venue || '').toLowerCase().includes(query)
+        || (event.city || '').toLowerCase().includes(query)
+        || (event.performers || []).some(performer => String(performer).toLowerCase().includes(query));
+    }
+
+    // Counts describe the current search and venue scope, before the quick filter.
+    function getSearchScopedEvents() {
       return allEvents.filter(e => {
         if (isPastEvent(e.date)) return false;
+        if (selectedVenueId && e.venue_id !== selectedVenueId) return false;
+        return matchesSearchQuery(e);
+      });
+    }
 
-        // Venue filter
-        if (selectedVenueId && e.venue_id !== selectedVenueId) {
-          return false;
-        }
+    function updateFilterCounters(scoped) {
+      document.getElementById('count-all').textContent = scoped.length;
+      document.getElementById('count-weekend').textContent = scoped.filter(e => isThisWeekendDate(e.date)).length;
+      document.getElementById('count-free').textContent = scoped.filter(e => e.is_free).length;
+      const hotCount = scoped.filter(e => e.is_hot).length;
+      document.getElementById('count-hot').textContent = hotCount;
+      document.querySelector('.filter-chip[data-filter="hot"]').hidden = hotCount === 0 && activeFilter !== 'hot';
+      document.getElementById('count-saved').textContent = scoped.filter(e => savedEventIds.has(e.id)).length;
+    }
 
-        // Quick Category Filters
+    function getFilteredEvents(scoped = getSearchScopedEvents()) {
+      return scoped.filter(e => {
         if (activeFilter === 'weekend' && !isThisWeekendDate(e.date)) return false;
         if (activeFilter === 'free' && !e.is_free) return false;
         if (activeFilter === 'hot' && !e.is_hot) return false;
@@ -1571,23 +1671,15 @@
         if (activeFilter === 'region-south' && e.region !== '南部') return false;
         if (activeFilter === 'region-east' && e.region !== '東部') return false;
 
-        // Search query
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          const titleMatch = (e.title || '').toLowerCase().includes(q);
-          const venueMatch = (e.venue || '').toLowerCase().includes(q);
-          const cityMatch = (e.city || '').toLowerCase().includes(q);
-          const perfsMatch = (e.performers || []).some(p => p.toLowerCase().includes(q));
-          return titleMatch || venueMatch || cityMatch || perfsMatch;
-        }
-
         return true;
       });
     }
 
     // Main Render Switcher
     function renderActiveView() {
-      const filtered = getFilteredEvents();
+      const scoped = getSearchScopedEvents();
+      updateFilterCounters(scoped);
+      const filtered = getFilteredEvents(scoped);
       const emptyBox = document.getElementById('empty-results-box');
       const gridContainer = document.getElementById('view-grid-container');
       const timelineContainer = document.getElementById('view-timeline-container');
@@ -1651,13 +1743,15 @@
         const priceBadgeText = formatPriceDisplay(e.price, e.is_free);
         const detailLabel = e.is_free ? '看免費活動詳情' : e.price_status === 'unknown' ? '查官方票價與詳情' : '查看官方資訊與購票';
         const calendarLabel = e.time ? '加到行事曆' : '加到行事曆（全天）';
+        const ticketUrl = safeExternalUrl(e.ticket_url);
+        const eventArg = encodedEventArg(e);
 
         const imageHtml = e.image_url 
-          ? `<img src="${e.image_url}" alt="${e.title}" class="card-flyer-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-flyer-fallback\\'><span>LIVE MUSIC</span><span style=\\'font-size:0.65rem\\'>${e.venue}</span></div>'">`
-          : `<div class="card-flyer-fallback"><span>LIVE MUSIC</span><span style="font-size:0.65rem">${e.venue}</span></div>`;
+          ? `<img src="${safeExternalUrl(e.image_url)}" alt="${escapeHtml(e.title)}" class="card-flyer-img" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="card-flyer-fallback" style="display:none"><span>現場音樂</span><span style="font-size:0.65rem">${escapeHtml(e.venue)}</span></div>`
+          : `<div class="card-flyer-fallback"><span>現場音樂</span><span style="font-size:0.65rem">${escapeHtml(e.venue)}</span></div>`;
 
         const performersHtml = (e.performers && e.performers.length > 0)
-          ? e.performers.slice(0, 5).map(p => `<button type="button" class="artist-chip" data-artist="${encodeURIComponent(p)}">${p}</button>`).join('')
+          ? e.performers.slice(0, 5).map(p => `<button type="button" class="artist-chip" data-artist="${escapeHtml(encodeURIComponent(p))}">${escapeHtml(p)}</button>`).join('')
           : '';
 
         const hotClass = e.is_hot ? 'is-hot-event' : '';
@@ -1666,38 +1760,42 @@
           <div class="ticket-card ${hotClass}">
             <div class="card-flyer-header">
               ${imageHtml}
-              <span class="ticket-stamp-price ${priceBadgeClass}">${priceBadgeText}</span>
-              <span class="ticket-stamp-date ${isWeekend ? 'is-weekend' : ''}">${dateFormatted}</span>
+              <span class="ticket-stamp-price ${priceBadgeClass}">${escapeHtml(priceBadgeText)}</span>
+              <span class="ticket-stamp-date ${isWeekend ? 'is-weekend' : ''}">${escapeHtml(dateFormatted)}</span>
             </div>
             <div class="ticket-card-body">
-              <div class="venue-line">
-                <span class="venue-city-pill">${e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認'}</span>
-                <span>${e.venue}</span>
-                ${e.time ? `<span class="card-showtime">· ${e.time} 開演</span>` : ''}
+              <div class="card-primary-meta">
+                <span class="card-date-mobile">${escapeHtml(dateFormatted)}</span>
+                <span class="card-price-mobile ${priceBadgeClass}">${escapeHtml(priceBadgeText)}</span>
               </div>
-              <h4 class="card-gig-title" title="${e.title}">${e.title}</h4>
+              <div class="venue-line">
+                <span class="venue-city-pill">${escapeHtml(e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認')}</span>
+                <span>${escapeHtml(e.venue)}</span>
+                ${e.time ? `<span class="card-showtime">· ${escapeHtml(e.time)} 開演</span>` : ''}
+              </div>
+              <h4 class="card-gig-title" title="${escapeHtml(e.title)}">${escapeHtml(e.title)}</h4>
               <div class="lineup-strip">
                 ${performersHtml}
               </div>
-              <div class="ticket-card-actions">
-                ${e.ticket_url ? `
-                  <a href="${e.ticket_url}" target="_blank" rel="noopener" class="btn-ticket-primary">
+            </div>
+            <div class="ticket-card-actions">
+                ${ticketUrl ? `
+                  <a href="${ticketUrl}" target="_blank" rel="noopener" class="btn-ticket-primary">
                     <span>${detailLabel}</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
                   </a>
                 ` : `
-                  <span class="btn-ticket-primary" style="opacity:0.6; cursor:default;">現場入場</span>
+                  <span class="btn-ticket-primary" style="opacity:0.6; cursor:default;">官方連結待補</span>
                 `}
-                <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent('${e.id}', event)" title="${isSaved ? '已收藏' : '加入想衝清單'}">
+                <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent(${escapeHtml(JSON.stringify(e.id))}, event)" title="${isSaved ? '已收藏' : '加入想衝清單'}" aria-label="${isSaved ? '已收藏' : '加入想衝清單'}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </button>
-                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="${calendarLabel}" aria-label="${calendarLabel}">
+                <button class="action-icon-btn" onclick="addToCalendar('${eventArg}', event)" title="${calendarLabel}" aria-label="${calendarLabel}">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </button>
-                <button class="action-icon-btn" onclick="copyEventShare('${encodeURIComponent(JSON.stringify(e))}', event)" title="複製標記好友文字">
+                <button class="action-icon-btn" onclick="copyEventShare('${eventArg}', event)" title="複製標記好友文字" aria-label="複製標記好友文字">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 </button>
-              </div>
             </div>
           </div>
         `;
@@ -1732,37 +1830,39 @@
 
         const rowsHtml = dateEvents.map(e => {
           const isSaved = savedEventIds.has(e.id);
+          const ticketUrl = safeExternalUrl(e.ticket_url);
+          const eventArg = encodedEventArg(e);
           const thumbHtml = e.image_url 
-            ? `<img src="${e.image_url}" class="timeline-thumb-img" loading="lazy" onerror="this.style.display='none'">` 
+            ? `<img src="${safeExternalUrl(e.image_url)}" alt="" class="timeline-thumb-img" loading="lazy" onerror="this.style.display='none'">`
             : '';
-          const performersText = (e.performers && e.performers.length) ? e.performers.slice(0, 4).join(' · ') : '';
+          const performersText = (e.performers && e.performers.length) ? escapeHtml(e.performers.slice(0, 4).join(' · ')) : '';
 
           return `
             <div class="timeline-row">
-              ${e.time ? `<div class="timeline-time-col">${e.time} 開演</div>` : ''}
+              ${e.time ? `<div class="timeline-time-col">${escapeHtml(e.time)} 開演</div>` : ''}
               <div class="timeline-thumb-col">${thumbHtml}</div>
               <div class="timeline-info-col">
                 <div class="timeline-venue-meta">
-                  <span class="venue-city-pill">${e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認'}</span>
-                  <span>${e.venue}</span>
+                  <span class="venue-city-pill">${escapeHtml(e.city === '地點待確認' ? '城市待確認' : e.city || '城市待確認')}</span>
+                  <span>${escapeHtml(e.venue)}</span>
                   ${e.is_free ? '<span style="color:var(--accent-free); font-weight:700;">[免費]</span>' : ''}
                 </div>
-                <div class="timeline-event-name" title="${e.title}">${e.title}</div>
+                <div class="timeline-event-name" title="${escapeHtml(e.title)}">${escapeHtml(e.title)}</div>
                 ${performersText ? `<div class="timeline-performers-row">${performersText}</div>` : ''}
               </div>
               <div class="timeline-price-col">
-                <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">${formatPriceDisplay(e.price, e.is_free)}</span>
+                <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">${escapeHtml(formatPriceDisplay(e.price, e.is_free))}</span>
               </div>
               <div class="timeline-actions-col">
-                ${e.ticket_url ? `
-                  <a href="${e.ticket_url}" target="_blank" rel="noopener" class="action-icon-btn" title="查看活動與票價" aria-label="查看活動與票價">
+                ${ticketUrl ? `
+                  <a href="${ticketUrl}" target="_blank" rel="noopener" class="action-icon-btn" title="查看活動與票價" aria-label="查看活動與票價">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
                   </a>
                 ` : ''}
-                <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent('${e.id}', event)" title="收藏">
+                <button class="action-icon-btn ${isSaved ? 'is-saved' : ''}" onclick="toggleSaveEvent(${escapeHtml(JSON.stringify(e.id))}, event)" title="${isSaved ? '已收藏' : '加入想衝清單'}" aria-label="${isSaved ? '已收藏' : '加入想衝清單'}">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </button>
-                <button class="action-icon-btn" onclick="addToCalendar('${encodeURIComponent(JSON.stringify(e))}', event)" title="${e.time ? '加到行事曆' : '加到行事曆（全天）'}" aria-label="${e.time ? '加到行事曆' : '加到行事曆（全天）'}">
+                <button class="action-icon-btn" onclick="addToCalendar('${eventArg}', event)" title="${e.time ? '加到行事曆' : '加到行事曆（全天）'}" aria-label="${e.time ? '加到行事曆' : '加到行事曆（全天）'}">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
                 </button>
               </div>
@@ -1774,8 +1874,8 @@
           <div class="timeline-date-group">
             <div class="timeline-date-header">
               <div class="timeline-date-title ${isWeekend ? 'is-weekend' : ''}">
-                <span>${headerLabel}</span>
-                ${isWeekend ? '<span style="font-size:0.7rem; background:rgba(212,255,0,0.1); padding:2px 6px; border-radius:3px;">WEEKEND</span>' : ''}
+                <span>${escapeHtml(headerLabel)}</span>
+                ${isWeekend ? '<span style="font-size:0.7rem; background:rgba(215,240,109,0.1); padding:2px 6px; border-radius:3px;">週末</span>' : ''}
               </div>
               <span class="timeline-count-badge">${dateEvents.length} 場演出</span>
             </div>
@@ -1793,6 +1893,7 @@
       document.getElementById('search-input').value = artistName;
       searchQuery = artistName;
       document.getElementById('btn-clear-search').style.display = 'block';
+      renderVenueStrip();
       renderActiveView();
       document.getElementById('results-headline').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -1901,6 +2002,7 @@
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value.trim();
       clearBtn.style.display = searchQuery ? 'block' : 'none';
+      renderVenueStrip();
       renderActiveView();
     });
 
@@ -1915,6 +2017,7 @@
       searchInput.value = '';
       searchQuery = '';
       clearBtn.style.display = 'none';
+      renderVenueStrip();
       renderActiveView();
     });
 
