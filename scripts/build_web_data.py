@@ -125,10 +125,17 @@ def format_price_range(raw_price: str) -> str:
 def clean_title(title: str) -> str:
     if not title:
         return ""
-    # 移除常見多餘前綴
-    t = re.sub(r"^\s*【[^】]+】\s*", "", title)
-    t = re.sub(r"^\s*\[[^\]]+\]\s*", "", t)
-    t = re.sub(r"^\s*\d{1,2}[./-]\d{1,2}(?:\s*\([^)]*\))?\s*", "", t)
+    # Only remove a prefix when a usable title remains. Some official pages
+    # wrap the entire event name in brackets.
+    t = title.strip()
+    for pattern in (
+        r"^\s*【[^】]+】\s*",
+        r"^\s*\[[^\]]+\]\s*",
+        r"^\s*\d{1,2}[./-]\d{1,2}(?:\s*\([^)]*\))?\s*",
+    ):
+        candidate = re.sub(pattern, "", t).strip()
+        if candidate:
+            t = candidate
     return t.strip()
 
 def build_data():

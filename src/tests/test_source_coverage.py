@@ -14,10 +14,14 @@ from src.scraper.ticketing.kktix_scraper import KktixScraper
 from src.scraper.ticketing.ticketplus_scraper import TicketPlusScraper
 from src.utils.date_parser import next_month_day, parse_taiwan_date
 from src.utils.text_cleaners import clean_event_title
-from scripts.build_web_data import build_data
+from scripts.build_web_data import build_data, clean_title
 
 
 class TestSourceCoverage(unittest.TestCase):
+    def test_fully_bracketed_event_title_is_not_discarded(self):
+        title = '【Damien Rice "O\' 25th Anniversary tour -Taipei】'
+        self.assertEqual(clean_title(title), title)
+
     def test_listing_date_with_time_and_range(self):
         self.assertEqual(parse_taiwan_date('2026/12/20(日) 19:30'), '2026-12-20')
         self.assertEqual(parse_taiwan_date('2026.12.20－2026.12.21'), '2026-12-20')

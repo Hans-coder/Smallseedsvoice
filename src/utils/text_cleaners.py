@@ -17,7 +17,9 @@ def clean_event_title(title: str, preserve_year: bool = True) -> str:
     title = re.sub(r'(台灣|TAIWAN|Taiwan)[\s\-]*', '', title)
     
     # 3. 移除常見的括號備註 (如 [KKTIX], (已完售) 等)
-    title = re.sub(r'[\[\(【].*?[\]\)】]', '', title)
+    without_notes = re.sub(r'[\[\(【].*?[\]\)】]', '', title)
+    if without_notes.strip():
+        title = without_notes
     
     # 4. 移除多餘空格
     title = title.strip()
@@ -211,8 +213,9 @@ def merge_event_details(base_event: dict, incoming_event: dict) -> dict:
     # 4. 場地正規化與補齊
     base_venue = base_event.get('venue_name') or base_event.get('location') or ""
     inc_venue = incoming_event.get('venue_name') or incoming_event.get('location') or ""
-    inc_venue_valid = bool(inc_venue and inc_venue.lower() not in ["unknown", "未提供", "場地詳見官網", "live house", "see details"])
-    if inc_venue_valid and ((not base_venue or base_venue.lower() in ["unknown", "未提供", "場地詳見官網", "live house"])
+    unknown_venues = {"unknown", "未提供", "場地詳見官網", "場地待確認", "地點待確認", "live house", "see details"}
+    inc_venue_valid = bool(inc_venue and inc_venue.lower() not in unknown_venues)
+    if inc_venue_valid and ((not base_venue or base_venue.lower() in unknown_venues)
                       or (inc_is_ticketing and not base_is_ticketing and base_venue != inc_venue)):
         base_event['venue_name'] = inc_venue
         base_event['location'] = inc_venue

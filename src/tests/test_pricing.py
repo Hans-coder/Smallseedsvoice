@@ -26,6 +26,11 @@ class TestPricing(unittest.TestCase):
         price = extract_price_from_description('票價：單人單日票 $𝟭,𝟮𝟬𝟬 / 雙人票 $𝟯,𝟱𝟬𝟬')
         self.assertEqual(price_status(price), 'paid')
 
+    def test_ntd_price_from_official_venue(self):
+        price = 'NTD 6,280 / NTD 5,480 / NTD 4,680 / 身障席 NTD 2,340'
+        self.assertEqual(price_status(price), 'paid')
+        self.assertEqual(format_price_range(price), 'NT$ 4,680 - 6,280')
+
     def test_currency_and_bundle_are_not_misleading(self):
         self.assertEqual(format_price_range('HK$880 (全場企位)'), 'HK$ 880')
         self.assertEqual(format_price_range('單人預售票 $800 / 四人套票 $3,000 / 現場票 $1,000元'), 'NT$ 800 - 1,000')

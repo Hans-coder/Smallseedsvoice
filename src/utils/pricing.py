@@ -8,6 +8,7 @@ FREE_WORDS = ("免費入場", "自由入場", "免票入場", "免門票", "free
 PAID_WORDS = ("預售", "售票", "現場票", "ticket price", "tickets:")
 POSITIVE_PRICE = re.compile(
     r"(?:NT|HK|TW|US)?\s*\$\s*(?!0(?:\D|$))\d[\d,]*|"
+    r"\b(?:NTD|TWD)\s*[1-9][\d,]+|"
     r"(?<!\d)[1-9]\d*[\d,]*\s*元|"
     r"(?:預售|現場票|ADV|DOOR)\s*[^\n\d]{0,12}\s*[1-9]\d{1,5}",
     re.I,

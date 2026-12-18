@@ -45,7 +45,7 @@ jobs:
             ${{ runner.os }}-performer-history-weekly-
             ${{ runner.os }}-performer-history-
 
-      # ── 全平台抓取（StreetVoice ➔ KKTIX ➔ iNDIEVOX ➔ tixCraft ➔ TicketPlus）──
+      # ── 全平台抓取（StreetVoice ➔ KKTIX ➔ iNDIEVOX ➔ Legacy ➔ tixCraft ➔ TicketPlus）──
       - name: Scrape All Sources & Cross-Platform Deduplicate
         run: python run_weekly_digest.py --step scrape --source all
 

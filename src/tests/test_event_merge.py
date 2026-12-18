@@ -4,6 +4,13 @@ from src.utils.text_cleaners import is_same_event, merge_event_details
 
 
 class TestEventMerge(unittest.TestCase):
+    def test_entirely_bracketed_title_matches_plain_title(self):
+        official = {'name': '【Damien Rice 25th Anniversary tour】',
+                    'date': '2027-03-03', 'venue_name': 'Legacy TERA'}
+        listing = {'name': 'Damien Rice 25th Anniversary tour',
+                   'date': '2027-03-03', 'venue_name': 'Legacy TERA'}
+        self.assertTrue(is_same_event(official, listing))
+
     def test_official_ticket_details_override_bad_listing(self):
         listing = {
             'venue_name': 'Legacy Taipei',
@@ -30,6 +37,14 @@ class TestEventMerge(unittest.TestCase):
         official = {'venue_name': 'Live House', 'ticket_url': 'https://www.indievox.com/activity/detail/1'}
         merged = merge_event_details(listing, official)
         self.assertEqual(merged['venue_name'], 'The Wall Live House')
+
+    def test_official_venue_replaces_published_placeholder(self):
+        listing = {'venue_name': '場地待確認', 'location': '場地待確認',
+                   'ticket_url': 'https://www.indievox.com/activity/detail/1'}
+        official = {'venue_name': 'Legacy Taichung', 'location': '台中市西屯區安和路117號',
+                    'ticket_url': 'https://www.indievox.com/activity/detail/1'}
+        merged = merge_event_details(listing, official)
+        self.assertEqual(merged['venue_name'], 'Legacy Taichung')
 
     def test_date_prefixed_listing_matches_official_event(self):
         official = {

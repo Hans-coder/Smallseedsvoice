@@ -60,7 +60,7 @@ def is_hot_event(event: dict) -> bool:
 def main():
     parser = argparse.ArgumentParser(description='Weekly Digest Pipeline')
     parser.add_argument('--step', type=str, choices=['scrape', 'process', 'post', 'all'], default='all', help='Pipeline step to execute')
-    parser.add_argument('--source', type=str, choices=['instagram', 'kktix', 'indievox', 'ticketplus', 'tixcraft', 'streetvoice', 'all'], default='all', help='Specific source to scrape')
+    parser.add_argument('--source', type=str, choices=['instagram', 'kktix', 'indievox', 'legacy', 'ticketplus', 'tixcraft', 'streetvoice', 'all'], default='all', help='Specific source to scrape')
     parser.add_argument('--append', action='store_true', help='Append results to existing digest_raw.json instead of overwriting (for multi-scraper supplemental runs)')
     parser.add_argument('--exclude-streetvoice', action='store_true', help='Filter out events already captured by StreetVoice (reads data/streetvoice_raw.json)')
     args = parser.parse_args()
@@ -162,7 +162,21 @@ def main():
                 log_scraping_error("Indievox", e)
                 source_failures['indievox'] = str(e)
 
-        # 4. tixCraft Scraper
+        # 4. Legacy's own programme listing (all venues)
+        if args.source in ['legacy', 'all']:
+            try:
+                logger.info('Scraping Legacy official programmes...')
+                from src.scraper.discovery.legacy_scraper import LegacyScraper
+                scraper = LegacyScraper(config.get('scraper', {}))
+                legacy_events = scraper.scrape_events()
+                add_source('legacy', legacy_events)
+                logger.info('Legacy: Found %s official events; diagnostics: %s', len(legacy_events), scraper.stats)
+            except Exception as e:
+                logger.error('Legacy scrape failed: %s', e)
+                log_scraping_error('Legacy', e)
+                source_failures['legacy'] = str(e)
+
+        # 5. tixCraft Scraper
         if args.source in ['tixcraft', 'all']:
             try:
                 logger.info("Scraping tixCraft...")
@@ -176,7 +190,7 @@ def main():
                 log_scraping_error("tixCraft", e)
                 source_failures['tixcraft'] = str(e)
 
-        # 5. Ticket Plus Scraper
+        # 6. Ticket Plus Scraper
         if args.source in ['ticketplus', 'all']:
             try:
                 logger.info("Scraping Ticket Plus...")
@@ -190,7 +204,7 @@ def main():
                 log_scraping_error("Ticket Plus", e)
                 source_failures['ticketplus'] = str(e)
 
-        # 6. Instagram Scraper (Optional)
+        # 7. Instagram Scraper (Optional)
         if args.source in ['instagram', 'all']:
             try:
                 ig_config = config.get("pipelines", {}).get("weekly_digest", {}).get("sources", {}).get("instagram", {})
