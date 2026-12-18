@@ -32,7 +32,7 @@ class TestCuratorFormatter(unittest.TestCase):
         self.assertEqual(CuratorFormatter.format_price_badge(self.sample_free_event), "免費")
         self.assertEqual(CuratorFormatter.format_price_badge(self.sample_ticketed_event), "售票")
         self.assertEqual(CuratorFormatter.format_price_badge({"price": "0"}), "免費")
-        self.assertEqual(CuratorFormatter.format_price_badge({"price": ""}), "免費")
+        self.assertEqual(CuratorFormatter.format_price_badge({"price": ""}), "票價待確認")
 
     def test_format_spotlight_post(self):
         post = CuratorFormatter.format_spotlight_post(self.sample_free_event)
@@ -68,7 +68,7 @@ class TestCuratorFormatter(unittest.TestCase):
         )
         self.assertIn("【全台音樂活動週報 🎸】", cover)
         self.assertIn("45 場音樂現場", cover)
-        self.assertIn("8 場完全免費戶外/市集活動", cover)
+        self.assertIn("8 場已確認免費活動", cover)
         self.assertIn("展演空間", cover)
 
 if __name__ == '__main__':

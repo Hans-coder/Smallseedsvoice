@@ -366,6 +366,22 @@
       align-items: center;
     }
 
+    .quick-filters, .region-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-row-label, .venue-scroll-hint {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .venue-scroll-hint { display: none; }
+
+    .filter-chip[hidden] { display: none; }
+
     .filter-chip {
       appearance: none;
       border: 1px solid var(--border-subtle);
@@ -505,6 +521,8 @@
       flex-direction: column;
       gap: 4px;
       min-width: 170px;
+      font-family: var(--font-sans);
+      text-align: left;
     }
 
     .venue-badge-card:hover {
@@ -572,7 +590,10 @@
       font-size: 1.15rem;
       font-weight: 800;
       color: var(--text-main);
+      scroll-margin-top: 95px;
     }
+
+    .control-station { scroll-margin-top: 95px; }
 
     .active-filter-indicator {
       font-family: var(--font-mono);
@@ -671,6 +692,11 @@
       background: var(--accent-free);
       color: #fff;
       border-color: var(--accent-free);
+    }
+
+    .ticket-stamp-price.unknown {
+      color: var(--text-main);
+      background: rgba(13, 14, 18, 0.9);
     }
 
     .ticket-stamp-date {
@@ -1071,32 +1097,72 @@
 
     /* Responsive adjustments */
     @media (max-width: 768px) {
+      .top-meta-bar { font-size: 0.66rem; }
       .nav-container {
         padding: 10px 14px;
+        gap: 8px;
       }
+      .brand-block { min-width: 0; gap: 8px; }
+      .brand-stamp { flex: 0 0 auto; }
+      .brand-titles { min-width: 0; }
       .brand-title {
         font-size: 1rem;
+        white-space: nowrap;
       }
+      .brand-subtitle { display: none; }
+      .header-actions { gap: 6px; flex: 0 0 auto; }
+      .nav-btn { white-space: nowrap; padding: 7px 8px; }
+      .threads-link span { display: none; }
+      .threads-link::after { content: 'Threads'; }
       main {
         padding: 16px 14px 80px;
       }
       .hero-editorial {
-        padding: 16px 0 20px;
+        padding: 10px 0 16px;
+        margin-bottom: 14px;
       }
+      .hero-curation-text { font-size: 0.86rem; line-height: 1.5; }
+      .control-station { padding: 12px; gap: 10px; margin-bottom: 16px; }
+      .filter-group-container { padding-top: 10px; }
+      .primary-filters { display: block; width: 100%; min-width: 0; }
+      .quick-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+        margin-right: -12px;
+        padding-right: 12px;
+      }
+      .quick-filters::-webkit-scrollbar { display: none; }
+      .quick-filters .filter-chip { flex: 0 0 auto; white-space: nowrap; }
+      .region-filters { padding-top: 5px; }
+      .filter-chip { min-height: 38px; }
+      .venue-showcase-section { margin-bottom: 18px; }
+      .venue-scroll-hint { display: inline; }
+      .ticket-card-actions .action-icon-btn { width: 42px; height: 42px; flex: 0 0 42px; }
+      .ticket-card-actions .btn-ticket-primary { min-height: 42px; }
       .events-grid-view {
         grid-template-columns: 1fr;
       }
       .timeline-row {
-        gap: 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px 10px;
         padding: 12px 14px;
       }
       .timeline-thumb-col {
         display: none;
       }
       .timeline-time-col {
-        width: 44px;
+        width: auto;
+        grid-column: 1 / -1;
         font-size: 0.72rem;
       }
+      .timeline-info-col { grid-column: 1 / -1; min-width: 0; }
+      .timeline-venue-meta { flex-wrap: wrap; }
+      .timeline-event-name { white-space: normal; overflow: visible; }
+      .timeline-price-col { grid-column: 1; align-self: center; }
+      .timeline-actions-col { grid-column: 2; justify-self: end; }
     }
   </style>
 </head>
@@ -1146,9 +1212,7 @@
         </div>
       </div>
       <h2 class="hero-heading">探索身邊的 <span class="spotlight-text">現場音浪</span></h2>
-      <p class="hero-curation-text">
-        告別社群上雜亂的純文字流水帳。無論是週末想去 Revolver 喝杯生啤聽龐克、在 The Wall 沉入地下音牆，或是衝一場熱血戶外音樂祭，一鍵依日期、場館與卡司秒查！
-      </p>
+      <p class="hero-curation-text">週末想聽誰？搜樂團、挑場館，找到下一場想衝的 Live。</p>
     </section>
 
     <!-- Search & Filter Station -->
@@ -1157,8 +1221,8 @@
       <div class="search-bar-row">
         <div class="search-box">
           <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="search-input" placeholder="快速搜尋樂團、卡司名單、場館或關鍵字（如：美秀集團、Legacy、免費）..." autocomplete="off" />
-          <button class="clear-search-btn" id="btn-clear-search">✕</button>
+          <input type="text" id="search-input" placeholder="搜尋樂團、場館或城市" aria-label="搜尋演出" autocomplete="off" />
+          <button class="clear-search-btn" id="btn-clear-search" aria-label="清除搜尋">✕</button>
         </div>
       </div>
 
@@ -1166,11 +1230,12 @@
       <div class="filter-group-container">
         <!-- Category & Quick Time Filters -->
         <div class="primary-filters">
+          <div class="quick-filters">
           <button class="filter-chip active" data-filter="all">
             全部 (<span class="chip-counter" id="count-all">0</span>)
           </button>
           <button class="filter-chip chip-weekend" data-filter="weekend" title="只看週五、週六、週日場次">
-            ⚡ 本週末衝哪場 (<span class="chip-counter" id="count-weekend">0</span>)
+            ⚡ 本週末 (<span class="chip-counter" id="count-weekend">0</span>)
           </button>
           <button class="filter-chip chip-free" data-filter="free">
             ✨ 完全免費 (<span class="chip-counter" id="count-free">0</span>)
@@ -1181,9 +1246,14 @@
           <button class="filter-chip chip-saved" data-filter="saved" id="chip-filter-saved">
             ⭐ 想衝清單 (<span class="chip-counter" id="count-saved">0</span>)
           </button>
+          </div>
+          <div class="region-filters">
+          <span class="filter-row-label">地區</span>
           <button class="filter-chip" data-filter="region-north">雙北/北部</button>
           <button class="filter-chip" data-filter="region-central">中部</button>
           <button class="filter-chip" data-filter="region-south">南部</button>
+          <button class="filter-chip" data-filter="region-east">東部</button>
+          </div>
         </div>
 
         <!-- View Switcher (Poster Grid vs Timeline Schedule) -->
@@ -1204,8 +1274,9 @@
     <section class="venue-showcase-section">
       <div class="sub-section-title">
         <span>依知名展演空間鎖定</span>
-        <span id="venue-reset-indicator" style="display: none; font-size: 0.72rem; color: var(--accent-spotlight); cursor: pointer;">[清除場館篩選]</span>
+        <button id="venue-reset-indicator" type="button" style="display: none; font-size: 0.72rem; color: var(--accent-spotlight); cursor: pointer; background: none; border: 0;">清除場館篩選</button>
       </div>
+      <p class="venue-scroll-hint">左右滑看更多場館 →</p>
       <div class="venue-scroll-strip" id="venue-strip-container">
         <!-- Rendered by JS -->
       </div>
@@ -1316,7 +1387,9 @@
     }
 
     function updateSavedCounters() {
-      const count = savedEventIds.size;
+      const count = allEvents.length
+        ? allEvents.filter(e => savedEventIds.has(e.id) && !isPastEvent(e.date)).length
+        : savedEventIds.size;
       const navEl = document.getElementById('saved-counter-nav');
       const chipEl = document.getElementById('count-saved');
       if (navEl) navEl.textContent = count;
@@ -1330,6 +1403,19 @@
       if (isNaN(dt.getTime())) return false;
       const day = dt.getDay();
       return day === 5 || day === 6 || day === 0; // Friday, Saturday, Sunday
+    }
+
+    function isThisWeekendDate(dateStr) {
+      if (!isWeekendDate(dateStr)) return false;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const friday = new Date(today);
+      const day = today.getDay();
+      friday.setDate(today.getDate() + (day === 0 ? -2 : day === 6 ? -1 : (5 - day + 7) % 7));
+      const sunday = new Date(friday);
+      sunday.setDate(friday.getDate() + 2);
+      const eventDate = new Date(dateStr + 'T00:00:00');
+      return eventDate >= today && eventDate >= friday && eventDate <= sunday;
     }
 
     // Fetch and Initialize Data
@@ -1347,14 +1433,16 @@
           updateTimeEl.textContent = `資料更新：${data.updated_at.split(' ')[0]}`;
         }
 
-        // Count totals (excluding events ended over 1 week ago)
-        const activeEventsList = allEvents.filter(e => !isEndedOverOneWeek(e.date));
-        const totalWeekend = activeEventsList.filter(e => isWeekendDate(e.date)).length;
+        // Show only events that can still be attended.
+        const activeEventsList = allEvents.filter(e => !isPastEvent(e.date));
+        const totalWeekend = activeEventsList.filter(e => isThisWeekendDate(e.date)).length;
         document.getElementById('count-all').textContent = activeEventsList.length;
         document.getElementById('count-weekend').textContent = totalWeekend;
         document.getElementById('count-free').textContent = activeEventsList.filter(e => e.is_free).length;
         document.getElementById('count-hot').textContent = activeEventsList.filter(e => e.is_hot).length;
+        document.querySelector('.filter-chip[data-filter="hot"]').hidden = !activeEventsList.some(e => e.is_hot);
 
+        updateSavedCounters();
         renderVenueStrip();
         renderActiveView();
       } catch (err) {
@@ -1363,27 +1451,27 @@
       }
     }
 
-    // Helper: Check if event ended more than 7 days ago
-    function isEndedOverOneWeek(dateStr) {
+    // An event with no end time remains visible through its scheduled day.
+    function isPastEvent(dateStr) {
       if (!dateStr) return false;
       const dt = new Date(dateStr.replace(/-/g, '/'));
       if (isNaN(dt.getTime())) return false;
-      dt.setHours(23, 59, 59, 999);
-      const oneWeekAgo = new Date();
-      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-      oneWeekAgo.setHours(0, 0, 0, 0);
-      return dt < oneWeekAgo;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return dt < today;
     }
 
     // Helper: Format Price Range (Lowest to Highest)
     function formatPriceDisplay(priceStr, isFree) {
       if (isFree) return 'FREE ENTRY';
+      if (priceStr === '票價待確認') return '票價待確認';
       if (!priceStr || priceStr === 'None' || priceStr === 'null') return '售票';
       const s = String(priceStr).trim();
+      if (s.endsWith('起')) return s;
       if (['0', '0元', '免費', 'free', '免費入場'].includes(s.toLowerCase())) return 'FREE ENTRY';
 
       let currency = 'NT$';
-      if (s.toLowerCase().includes('hkd') || s.includes('港幣')) currency = 'HK$';
+      if (s.toLowerCase().includes('hkd') || s.toLowerCase().includes('hk$') || s.includes('港幣')) currency = 'HK$';
       else if (s.toLowerCase().includes('usd') || s.includes('美元')) currency = 'US$';
       else if (s.toLowerCase().includes('jpy') || s.includes('日圓')) currency = 'JP¥';
 
@@ -1429,15 +1517,20 @@
       const container = document.getElementById('venue-strip-container');
       container.innerHTML = '';
 
-      topVenues.forEach(v => {
+      const upcomingCounts = new Map();
+      allEvents.filter(e => !isPastEvent(e.date)).forEach(e => {
+        upcomingCounts.set(e.venue_id, (upcomingCounts.get(e.venue_id) || 0) + 1);
+      });
+      topVenues.filter(v => upcomingCounts.has(v.id)).forEach(v => {
         const culture = venueCultureMap[v.id] || { tagline: v.tagline || `${v.city || ''} 展演空間`, vibe: v.vibe || '' };
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = `venue-badge-card ${selectedVenueId === v.id ? 'active' : ''}`;
         card.onclick = () => toggleVenueFilter(v.id);
         card.innerHTML = `
           <div class="venue-header-row">
             <span class="venue-name">${v.name}</span>
-            <span class="venue-count-tag">${v.count}</span>
+            <span class="venue-count-tag">${upcomingCounts.get(v.id)}</span>
           </div>
           <span class="venue-tagline">${culture.tagline}</span>
         `;
@@ -1460,8 +1553,7 @@
     // Filter Logic
     function getFilteredEvents() {
       return allEvents.filter(e => {
-        // 排除結束超過一週的過期活動
-        if (isEndedOverOneWeek(e.date)) return false;
+        if (isPastEvent(e.date)) return false;
 
         // Venue filter
         if (selectedVenueId && e.venue_id !== selectedVenueId) {
@@ -1469,13 +1561,14 @@
         }
 
         // Quick Category Filters
-        if (activeFilter === 'weekend' && !isWeekendDate(e.date)) return false;
+        if (activeFilter === 'weekend' && !isThisWeekendDate(e.date)) return false;
         if (activeFilter === 'free' && !e.is_free) return false;
         if (activeFilter === 'hot' && !e.is_hot) return false;
         if (activeFilter === 'saved' && !savedEventIds.has(e.id)) return false;
         if (activeFilter === 'region-north' && e.region !== '雙北與北部') return false;
         if (activeFilter === 'region-central' && e.region !== '中部') return false;
         if (activeFilter === 'region-south' && e.region !== '南部') return false;
+        if (activeFilter === 'region-east' && e.region !== '東部') return false;
 
         // Search query
         if (searchQuery) {
@@ -1502,7 +1595,7 @@
 
       // Update status copy
       let filterName = '全部演出';
-      if (activeFilter === 'weekend') filterName = '⚡ 本週末場次 (五/六/日)';
+      if (activeFilter === 'weekend') filterName = '⚡ 這週五到週日還能衝的場次';
       else if (activeFilter === 'free') filterName = '✨ 免費入場專區';
       else if (activeFilter === 'hot') filterName = '🔥 音樂節與焦點專場';
       else if (activeFilter === 'saved') filterName = '⭐ 我的想衝清單';
@@ -1553,15 +1646,16 @@
           }
         }
 
-        const priceBadgeClass = e.is_free ? 'free' : 'paid';
+        const priceBadgeClass = e.is_free ? 'free' : e.price_status === 'unknown' ? 'unknown' : 'paid';
         const priceBadgeText = formatPriceDisplay(e.price, e.is_free);
+        const detailLabel = e.is_free ? '看免費活動詳情' : e.price_status === 'unknown' ? '查票價與活動資訊' : '查看票價與購票';
 
         const imageHtml = e.image_url 
           ? `<img src="${e.image_url}" alt="${e.title}" class="card-flyer-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-flyer-fallback\\'><span>LIVE MUSIC</span><span style=\\'font-size:0.65rem\\'>${e.venue}</span></div>'">`
           : `<div class="card-flyer-fallback"><span>LIVE MUSIC</span><span style="font-size:0.65rem">${e.venue}</span></div>`;
 
         const performersHtml = (e.performers && e.performers.length > 0)
-          ? e.performers.slice(0, 5).map(p => `<span class="artist-chip" onclick="searchPerformer('${p}', event)">${p}</span>`).join('')
+          ? e.performers.slice(0, 5).map(p => `<button type="button" class="artist-chip" data-artist="${encodeURIComponent(p)}">${p}</button>`).join('')
           : '';
 
         const hotClass = e.is_hot ? 'is-hot-event' : '';
@@ -1585,7 +1679,7 @@
               <div class="ticket-card-actions">
                 ${e.ticket_url ? `
                   <a href="${e.ticket_url}" target="_blank" rel="noopener" class="btn-ticket-primary">
-                    <span>購票 / 官方詳情</span>
+                    <span>${detailLabel}</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
                   </a>
                 ` : `
@@ -1642,7 +1736,7 @@
 
           return `
             <div class="timeline-row">
-              <div class="timeline-time-col">${e.time || '19:30'}</div>
+              <div class="timeline-time-col">${e.time || '時間未定'}</div>
               <div class="timeline-thumb-col">${thumbHtml}</div>
               <div class="timeline-info-col">
                 <div class="timeline-venue-meta">
@@ -1658,7 +1752,7 @@
               </div>
               <div class="timeline-actions-col">
                 ${e.ticket_url ? `
-                  <a href="${e.ticket_url}" target="_blank" rel="noopener" class="action-icon-btn" title="前往購票">
+                  <a href="${e.ticket_url}" target="_blank" rel="noopener" class="action-icon-btn" title="查看活動與票價" aria-label="查看活動與票價">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
                   </a>
                 ` : ''}
@@ -1697,8 +1791,13 @@
       searchQuery = artistName;
       document.getElementById('btn-clear-search').style.display = 'block';
       renderActiveView();
-      window.scrollTo({ top: 280, behavior: 'smooth' });
+      document.querySelector('.control-station').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    document.getElementById('view-grid-container').addEventListener('click', e => {
+      const artist = e.target.closest('[data-artist]');
+      if (artist) searchPerformer(decodeURIComponent(artist.dataset.artist), e);
+    });
 
     // Add to Google Calendar / .ics File
     function addToCalendar(encodedJson, ev) {
@@ -1711,15 +1810,23 @@
           return;
         }
 
-        // Format: YYYYMMDD
-        const startIso = `${dateStr}T113000Z`; // Default UTC approximation
-        const endIso = `${dateStr}T143000Z`;
+        let dates;
+        if (/^([01]?\d|2[0-3]):[0-5]\d$/.test(e.time || '')) {
+          const start = new Date(`${e.date}T${e.time}:00`);
+          const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+          const stamp = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+          dates = `${stamp(start)}/${stamp(end)}`;
+        } else {
+          const nextDay = new Date(`${e.date}T12:00:00`);
+          nextDay.setDate(nextDay.getDate() + 1);
+          dates = `${dateStr}/${nextDay.getFullYear()}${String(nextDay.getMonth() + 1).padStart(2, '0')}${String(nextDay.getDate()).padStart(2, '0')}`;
+        }
         const title = encodeURIComponent(`[聽團] ${e.title}`);
         const location = encodeURIComponent(`${e.venue} (${e.city})`);
-        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n售票/官方連結：${e.ticket_url || '無'}\n來源：聽團小聲音`);
+        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n開始時間與演出長度請以官方頁為準：${e.ticket_url || '無'}\n來源：聽團小聲音`);
 
         // Direct Google Calendar Web Link
-        const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startIso}/${endIso}&details=${details}&location=${location}`;
+        const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&ctz=Asia/Taipei&details=${details}&location=${location}`;
         window.open(gcalUrl, '_blank');
         showToast('已開啟 Google 日曆建立行程 📅');
       } catch (err) {
@@ -1733,11 +1840,12 @@
       try {
         const e = JSON.parse(decodeURIComponent(encodedJson));
         const performersText = (e.performers && e.performers.length) ? e.performers.map(p => `♥︎${p}`).join(' ') : '';
-        const text = `⚑ ${e.date} 《${e.title}》（${e.is_free ? '免費入場' : '售票'}）\n`
+        const priceLabel = e.is_free ? '免費入場' : e.price_status === 'unknown' ? '票價待確認' : '售票';
+        const text = `⚑ ${e.date} 《${e.title}》（${priceLabel}）\n`
           + (performersText ? `➤ 卡司：${performersText}\n` : '')
           + `❑ 地點：[${e.city}] ${e.venue}\n`
           + `💬 快標記聽團朋朋一起衝現場！\n`
-          + `🔗 完整聽團地圖與購票：https://hans-coder.github.io/Smallseedsvoice/\n`
+          + `🔗 完整演出與票價：${window.location.origin + window.location.pathname}\n`
           + `🎧 追蹤 Threads：@smallseedsvoice`;
 
         navigator.clipboard.writeText(text).then(() => {
@@ -1832,7 +1940,7 @@
       savedChip.classList.add('active');
       activeFilter = 'saved';
       renderActiveView();
-      window.scrollTo({ top: 260, behavior: 'smooth' });
+      document.getElementById('results-headline').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     // Keyboard Shortcuts (/ to search, Esc to clear)

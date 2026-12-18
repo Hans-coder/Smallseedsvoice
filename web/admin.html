@@ -1284,12 +1284,14 @@
         const cityStr = sp.city || ev.city || '';
         const cardUrl = sp.card_url || ev.card_url || (sp.images && sp.images[0]) || '';
         const rawUrl = (sp.images && sp.images[0]) || ev.image_url || '';
+        const isFree = ev.price_status === 'free' || (!ev.price_status && ev.is_free === true);
+        const priceLabel = isFree ? '免費入場' : ev.price_status === 'unknown' || (!ev.price_status && !ev.price) ? '票價待確認' : '售票';
 
         const postText = sp.text || (
-          `⚑ ${dateStr} 《${title}》（${ev.is_free ? '免費入場' : '售票'}）\n\n`
+          `⚑ ${dateStr} 《${title}》（${priceLabel}）\n\n`
           + `❑ 地點：[${cityStr}] ${venueStr} ❑\n`
-          + `▶ 售票/官方：${ev.ticket_platform || '官方售票'}\n\n`
-          + `💬 標記那個每次都喊沒錢聽團的朋友快衝 👥\n`
+          + `▶ 活動/官方：${ev.ticket_platform || '官方活動頁'}\n\n`
+          + `💬 喜歡這組卡司？標記朋友一起看現場 👥\n`
           + `👉 追蹤 Threads：@smallseedsvoice`
         );
 
@@ -1307,7 +1309,7 @@
                 <div class="spotlight-meta">📅 ${dateStr} · [${cityStr}] ${venueStr}</div>
                 <div class="spotlight-tag-row">
                   <span class="spotlight-pill highlight">4:5 官方套框圖卡</span>
-                  <span class="spotlight-pill">${ev.is_free ? '免費入場' : '焦點專場'}</span>
+                  <span class="spotlight-pill">${priceLabel}</span>
                 </div>
               </div>
             </div>

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
 from src.utils.text_cleaners import refine_image_url, clean_event_title
+from src.utils.pricing import extract_price_from_description
 
 logger = setup_logger(__name__)
 
@@ -94,6 +95,7 @@ class IndievoxScraper(BaseScraper):
             intro_div = soup.find('div', id='intro')
             if intro_div:
                 intro_text = intro_div.get_text(separator='\n')
+                detail['price'] = extract_price_from_description(intro_text) or None
                 for line in intro_text.split('\n'):
                     line = line.strip()
                     if "演出日期及時間" in line or "演出時間" in line:
@@ -101,8 +103,8 @@ class IndievoxScraper(BaseScraper):
                         time_match = re.search(r'(\d{2}:\d{2})', line)
                         if time_match:
                             detail["start_time"] = time_match.group(1)
-                    elif "票價" in line:
-                        detail["price"] = line.replace("票價：", "").replace("票價:", "").strip()
+                    elif "票價" in line and not detail['price']:
+                        detail["price"] = line.replace("票價：", "").replace("票價:", "").strip() or None
                     elif "售票時間" in line or "啟售時間" in line:
                         detail["ticket_sale_date"] = line.replace("售票時間：", "").replace("售票時間:", "").strip()
                     elif "演出地點" in line:
@@ -112,6 +114,9 @@ class IndievoxScraper(BaseScraper):
                         raw_performers = line.replace("演出者：", "").replace("演出者:", "").strip()
                         raw_performers = raw_performers.replace('、', ',').replace('｜', ',').replace('|', ',').split(',')
                         detail["performers"] = [p.strip() for p in raw_performers if p.strip()]
+
+            if not detail['price']:
+                detail['price'] = extract_price_from_description(soup.get_text(separator='\n')) or None
 
             # Performers fallback in description
             if not detail["performers"]:

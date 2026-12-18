@@ -1,9 +1,11 @@
 """StreetVoice Discovery Scraper"""
 import re
+import json
 from typing import Dict, List, Optional
 from datetime import datetime, timedelta
 from src.scraper.base_scraper import BaseScraper
 from src.utils.logger import setup_logger
+from src.utils.pricing import extract_price_from_description
 
 logger = setup_logger(__name__)
 
@@ -76,7 +78,7 @@ class StreetVoiceScraper(BaseScraper):
         return all_events
 
     def _fetch_detail(self, url: str) -> Dict:
-        """Fetch detail page for high-res image."""
+        """Fetch poster and explicit price evidence from the activity page."""
         try:
             # StreetVoice activity page is usually simple and has og:image in source
             soup = self.fetch_page(url)
@@ -86,7 +88,21 @@ class StreetVoiceScraper(BaseScraper):
             og_img = soup.find('meta', property='og:image')
             if og_img and og_img.get('content'):
                 detail["image_url"] = og_img.get('content')
-                
+
+            structured = soup.find('script', type='application/ld+json')
+            if structured and structured.string:
+                try:
+                    event_data = json.loads(structured.string)
+                except json.JSONDecodeError:
+                    event_data = {}
+                if isinstance(event_data, dict):
+                    description = event_data.get('description') or ''
+                    price = extract_price_from_description(description)
+                    if price:
+                        detail['price'] = price
+                    time_match = re.search(r'演出時間[^\n]*?((?:[01]?\d|2[0-3]):[0-5]\d)', description)
+                    if time_match:
+                        detail['start_time'] = time_match.group(1)
             return detail
         except Exception as e:
             logger.warning(f"Failed to fetch StreetVoice detail for {url}: {e}")

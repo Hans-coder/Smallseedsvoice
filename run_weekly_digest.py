@@ -19,6 +19,7 @@ from src.utils.text_cleaners import (
     merge_event_details,
     refine_image_url,
 )
+from src.utils.pricing import price_status
 
 # Load environment variables from .env file
 load_dotenv()
@@ -38,39 +39,7 @@ def load_config() -> dict:
 
 def is_free_event(event: dict) -> bool:
     """Check if event is free based on price field."""
-    price = event.get('price')
-    if not price:
-        return False # Strict checking
-        
-    price_str = str(price).lower().strip()
-    
-    # 1. Exact "0" check
-    if price_str == '0':
-        return True
-    
-    # 2. Explicit free keywords
-    free_keywords = ['免費', 'free', '0元', '無需購票', '自由入場']
-    if any(k in price_str for k in free_keywords):
-        return True
-    
-    # 3. Check for specific paid patterns if no free keyword found
-    # e.g. "$100", "NT$300", "300元"
-    # We want to AVOID incorrectly matching "2026" (year) as a price
-    import re
-    # Look for $ or NT$ followed by digits, OR digits followed by 元
-    paid_pattern = r'(?:nt\$|\$|twd\$?)\s*(\d+(?:,\d+)*)|(\d+(?:,\d+)*)\s*元'
-    matches = re.findall(paid_pattern, price_str)
-    
-    for match in matches:
-        for group in match:
-            if group and group.replace(',', '').isdigit():
-                 val = int(group.replace(',', ''))
-                 if val > 0:
-                     return False # Found a positive price -> Paid
-    
-    # If we have text but no free keywords and no currency symbols, 
-    # and it's not "0", assume paid/unknown -> False (Strict)
-    return False
+    return price_status(event.get('price'), event.get('is_free')) == 'free'
 
 def is_hot_event(event: dict) -> bool:
     """判斷是否為熱門大型活動 (如音樂祭)"""

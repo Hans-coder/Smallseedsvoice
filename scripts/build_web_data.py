@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List
+from src.utils.pricing import normalize_price_text, price_status
 
 # 知名展演空間正規化對照表 (Venue Mapping)
 KNOWN_VENUES = [
@@ -32,6 +33,8 @@ KNOWN_VENUES = [
     {"id": "tiehua", "name": "鐵花村", "keywords": ["鐵花村"], "city": "台東縣", "tagline": "台東慢市集與草地原聲聚落", "vibe": "東岸原聲"},
 ]
 
+NON_TAIWAN_CITIES = {"九龍", "香港", "香港島", "新界", "澳門"}
+
 def normalize_venue(venue_raw: str, location_raw: str) -> Dict[str, str]:
     combined = f"{venue_raw} {location_raw}".lower()
     for v in KNOWN_VENUES:
@@ -50,6 +53,7 @@ def normalize_venue(venue_raw: str, location_raw: str) -> Dict[str, str]:
     return {"venue_id": "other", "venue_display": clean_v or "全台展演空間", "city": "", "tagline": "", "vibe": ""}
 
 def get_region(city: str) -> str:
+    city = (city or "").replace("臺", "台")
     if any(c in city for c in ["台北", "新北", "基隆", "桃園", "宜蘭"]):
         return "雙北與北部"
     elif any(c in city for c in ["台中", "彰化", "南投", "苗栗", "雲林"]):
@@ -61,23 +65,18 @@ def get_region(city: str) -> str:
     return "全台其他"
 
 def is_free_event(price_str: str) -> bool:
-    if not price_str:
-        return True
-    p = str(price_str).lower().strip()
-    if p in ["0", "0元", "免費", "free", "免費入場", "free entry"]:
-        return True
-    return False
+    return price_status(price_str) == "free"
 
 def format_price_range(raw_price: str) -> str:
     """將單一或多階梯票價正規化為最低至最高價格區間 (如 NT$ 800 - 2,400)"""
     if not raw_price:
         return "售票"
-    s = str(raw_price).strip()
+    s = normalize_price_text(raw_price)
     if is_free_event(s):
         return "免費"
 
     currency = "NT$"
-    if "hkd" in s.lower() or "港幣" in s:
+    if "hkd" in s.lower() or "hk$" in s.lower() or "港幣" in s:
         currency = "HK$"
     elif "usd" in s.lower() or "美元" in s:
         currency = "US$"
@@ -86,16 +85,18 @@ def format_price_range(raw_price: str) -> str:
 
     # 排除身心障礙、愛心票、輪椅等法定半價優惠字樣，避免誤把半價當成全票最低價
     # 注意：絕對不可用逗號 split，因為逗號是千分位符號 (如 5,680)
+    has_bundle = False
     if "/" in s or "、" in s or "|" in s or "\n" in s:
         parts = re.split(r"[/、|\n]", s)
-        valid_parts = [p for p in parts if not any(k in p for k in ["愛心", "身障", "身心障礙", "輪椅", "陪同"])]
+        has_bundle = any(any(k in p for k in ["雙人", "四人", "雙日", "套票"]) for p in parts)
+        valid_parts = [p for p in parts if not any(k in p for k in ["愛心", "身障", "身心", "輪椅", "陪同", "雙人", "四人", "雙日", "套票"])]
         if valid_parts:
             s = " / ".join(valid_parts)
 
     # 清除小數點與零頭 (如 .0 或 .00)
     cleaned = re.sub(r"\.\d+", "", s)
     # 提取所有代表票價的數值
-    raw_nums = re.findall(r"\b\d{1,3}(?:,\d{3})+\b|\b\d{3,6}\b", cleaned)
+    raw_nums = re.findall(r"(?<!\d)\d{1,3}(?:,\d{3})+(?!\d)|(?<!\d)\d{2,6}(?!\d)", cleaned)
     numbers = []
     for n in raw_nums:
         try:
@@ -113,7 +114,7 @@ def format_price_range(raw_price: str) -> str:
     max_p = max(numbers)
 
     if min_p == max_p:
-        return f"{currency} {min_p:,}"
+        return f"{currency} {min_p:,} 起" if has_bundle else f"{currency} {min_p:,}"
     else:
         return f"{currency} {min_p:,} - {max_p:,}"
 
@@ -164,13 +165,18 @@ def build_data():
                 pass
 
         venue_info = normalize_venue(e.get("venue_name", ""), e.get("location", ""))
-        city = e.get("city") or venue_info["city"] or "台灣"
+        raw_city = str(e.get("city") or "").strip()
+        city = raw_city if raw_city not in ["Unknown", "未知", "未提供"] else ""
+        city = city or venue_info["city"] or "地點待確認"
+        if city in NON_TAIWAN_CITIES:
+            continue
         region = get_region(city)
-        price_raw = str(e.get("price", "")).strip()
-        is_free = is_free_event(price_raw)
-        price_display = "免費" if is_free else format_price_range(price_raw)
-        if price_display == "免費":
-            is_free = True
+        price_raw = str(e.get("price") or "").strip()
+        status = price_status(price_raw, e.get("is_free"))
+        is_free = status == "free"
+        price_display = ("免費" if is_free else
+                         "票價待確認" if status == "unknown" else
+                         format_price_range(price_raw))
 
         performers = e.get("performers") or []
         if isinstance(performers, str):
@@ -181,13 +187,14 @@ def build_data():
             "id": e.get("activity_id") or f"ev_{idx}",
             "title": title,
             "date": date_str.split(" ")[0] if date_str else "",
-            "time": e.get("start_time") or (date_str.split(" ")[1][:5] if " " in date_str else ""),
+            "time": e.get("start_time") or (e.get("time") if re.fullmatch(r"\d{1,2}:\d{2}", str(e.get("time") or "")) else "") or (date_str.split(" ")[1][:5] if " " in date_str else ""),
             "venue": venue_info["venue_display"],
             "venue_id": venue_info["venue_id"],
             "location": e.get("location") or venue_info["venue_display"],
             "city": city,
             "region": region,
             "price": price_display,
+            "price_status": status,
             "is_free": is_free,
             "is_hot": e.get("is_hot", False) or ("音樂祭" in title or "音樂節" in title),
             "performers": performers,
@@ -205,7 +212,7 @@ def build_data():
                 venues_counter[vid] = {
                     "id": vid,
                     "name": vname,
-                    "city": city,
+                    "city": venue_info["city"] or city,
                     "tagline": venue_info.get("tagline", ""),
                     "vibe": venue_info.get("vibe", ""),
                     "count": 0

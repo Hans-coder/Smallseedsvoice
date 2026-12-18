@@ -1,6 +1,7 @@
 """文字清理工具"""
 import re
 from datetime import datetime
+from src.utils.pricing import price_status
 
 def clean_event_title(title: str) -> str:
     """清理活動標題，移除贅字"""
@@ -198,13 +199,18 @@ def merge_event_details(base_event: dict, incoming_event: dict) -> dict:
             base_event['ticket_platform'] = incoming_event['ticket_platform']
 
     # 3. 票價
-    if not base_event.get('price') and incoming_event.get('price'):
+    base_status = price_status(base_event.get('price'), base_event.get('is_free'))
+    incoming_status = price_status(incoming_event.get('price'), incoming_event.get('is_free'))
+    if (incoming_status == 'paid' and base_status != 'paid') or (base_status == 'unknown' and incoming_status == 'free'):
         base_event['price'] = incoming_event['price']
+        base_event['is_free'] = incoming_status == 'free'
 
     # 4. 場地正規化與補齊
     base_venue = base_event.get('venue_name') or base_event.get('location') or ""
     inc_venue = incoming_event.get('venue_name') or incoming_event.get('location') or ""
-    if (not base_venue or base_venue.lower() in ["unknown", "未提供", "場地詳見官網"]) and inc_venue:
+    inc_venue_valid = bool(inc_venue and inc_venue.lower() not in ["unknown", "未提供", "場地詳見官網", "live house", "see details"])
+    if inc_venue_valid and ((not base_venue or base_venue.lower() in ["unknown", "未提供", "場地詳見官網", "live house"])
+                      or (inc_is_ticketing and not base_is_ticketing and base_venue != inc_venue)):
         base_event['venue_name'] = inc_venue
         base_event['location'] = inc_venue
 

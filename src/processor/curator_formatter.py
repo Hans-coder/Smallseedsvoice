@@ -10,6 +10,7 @@ import random
 from typing import Dict, List, Optional, Tuple
 from datetime import datetime
 from src.utils.text_cleaners import clean_event_title
+from src.utils.pricing import price_status
 
 
 class CuratorFormatter:
@@ -22,7 +23,7 @@ class CuratorFormatter:
     CTA_TAG_FRIEND = [
         "💬 標記那個每次都說要聽團、但最後放鳥的朋友一起衝 👥",
         "💬 這陣容太扯了吧！快 @ 你那個聽團狂魔朋友 👇",
-        "💬 這場免費入場太香了，標記你想一起去吹風聽歌的人！",
+        "💬 這場現場太香了，標記你想一起聽團的人！",
         "💬 假日還不知道去哪晃？先轉發收藏起來，找朋友衝一波 🏃‍♂️",
     ]
 
@@ -71,10 +72,8 @@ class CuratorFormatter:
 
     @classmethod
     def format_price_badge(cls, event: Dict) -> str:
-        price = str(event.get("price", "")).strip()
-        if not price or price in ["0", "0元", "免費", "Free", "free"]:
-            return "免費"
-        return "售票"
+        status = price_status(event.get("price"), event.get("is_free"))
+        return {"free": "免費", "paid": "售票", "unknown": "票價待確認"}[status]
 
     @classmethod
     def format_spotlight_post(
@@ -105,6 +104,7 @@ class CuratorFormatter:
             date_display = event.get("date", "近期活動")
 
         # 2. 票價性質
+        status = price_status(event.get('price'), event.get('is_free'))
         price_badge = cls.format_price_badge(event)
 
         # 3. 地點
@@ -171,7 +171,7 @@ class CuratorFormatter:
             "title": name,
             "text": post_text,
             "images": images,
-            "event": event
+            "event": {**event, "price_status": status, "is_free": status == "free"}
         }
 
     @classmethod
@@ -251,7 +251,7 @@ class CuratorFormatter:
 
         highlights = []
         if free_count > 0:
-            highlights.append(f"✨ {free_count} 場完全免費戶外/市集活動")
+            highlights.append(f"✨ {free_count} 場已確認免費活動")
         if hot_count > 0:
             highlights.append(f"🔥 {hot_count} 場焦點熱門大專場")
 

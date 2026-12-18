@@ -1,6 +1,6 @@
 [
   {
-    "text": "【全台音樂活動週報 🎸】(12/21 (週一) - 12/27 (週日))\n\n下週全台共有 21 場音樂現場！\n✨ 10 場完全免費戶外/市集活動，聽團行事曆準備排起來 🏃‍♂️\n\n詳細每日場次請看下方串文整理 👇\n💬 這週你打算衝哪幾場？還是要去哪個 Livehouse 喝酒？留言區開聊！\n\n🗺️ 想依照「展演空間」或「縣市」秒查所有演出？首頁網站已同步更新！\n\n📅 12/21 (週一)\n• [高雄] 高雄聖誕生活節 - 12/21 @ 高雄中央公園\n\n📅 12/22 (週二)\n• [高雄] 高雄聖誕生活節 - 12/22 @ 中央公園\n\n📅 12/23 (週三)\n• [高雄] 高雄聖誕生活節 - 12/23 @ 高雄中央公園\n• [台北] 你太白了，去曬黑 《早點曬黑》台北專場 @ 聲色 Sounds Good\n• [台北] HOME 𝗫 傷心欲絕 台北演出 @ SUB\n• [台北] Jondoe無名氏Ｘ大竹研 @ 野地方 Wild Lab\n• [台北] 耶！復活了 -聖誕混沌大決戰- @ Revolver\n\n📅 12/24 (週四)",
+    "text": "【全台音樂活動週報 🎸】(12/21 (週一) - 12/27 (週日))\n\n下週全台共有 21 場音樂現場！\n✨ 4 場確認免費活動，聽團行事曆準備排起來 🏃‍♂️\n\n詳細每日場次請看下方串文整理 👇\n💬 這週你打算衝哪幾場？還是要去哪個 Livehouse 喝酒？留言區開聊！\n\n🗺️ 想依照「展演空間」或「縣市」秒查所有演出？首頁網站已同步更新！\n\n📅 12/21 (週一)\n• [高雄] 高雄聖誕生活節 - 12/21 @ 高雄中央公園\n\n📅 12/22 (週二)\n• [高雄] 高雄聖誕生活節 - 12/22 @ 中央公園\n\n📅 12/23 (週三)\n• [高雄] 高雄聖誕生活節 - 12/23 @ 高雄中央公園\n• [台北] 你太白了，去曬黑 《早點曬黑》台北專場 @ 聲色 Sounds Good\n• [台北] HOME 𝗫 傷心欲絕 台北演出 @ SUB\n• [台北] Jondoe無名氏Ｘ大竹研 @ 野地方 Wild Lab\n• [台北] 耶！復活了 -聖誕混沌大決戰- @ Revolver\n\n📅 12/24 (週四)",
     "images": [
       "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bd3d79ca2a5b44bdb7e55ceb686b3868.jpeg",
       "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bc68f593c6274d398749afaf92b3c248.jpeg",
@@ -24,9 +24,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bd3d79ca2a5b44bdb7e55ceb686b3868.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10490/",
-        "price": "",
+        "price": "免費",
         "is_hot": false,
-        "card_url": "cards/card_1.jpg"
+        "card_url": "cards/card_1.jpg",
+        "price_status": "free",
+        "is_free": true
       },
       {
         "name": "2026高雄聖誕生活節 - 12/22",
@@ -41,9 +43,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/bc68f593c6274d398749afaf92b3c248.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10491/",
-        "price": "",
+        "price": "免費",
         "is_hot": false,
-        "card_url": "cards/card_2.jpg"
+        "card_url": "cards/card_2.jpg",
+        "price_status": "free",
+        "is_free": true
       },
       {
         "name": "2026高雄聖誕生活節 - 12/23",
@@ -58,9 +62,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/279e7b703a5f4e6c95aba49e44e00d59.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10492/",
-        "price": "",
+        "price": "免費",
         "is_hot": false,
-        "card_url": "cards/card_3.jpg"
+        "card_url": "cards/card_3.jpg",
+        "price_status": "free",
+        "is_free": true
       },
       {
         "name": "2026 你太白了，去曬黑 《早點曬黑》台北專場",
@@ -73,9 +79,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/11/09/77db32517f68445998f1be155ffa4531.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10328/",
-        "price": "",
+        "price": "NT$ 700",
         "is_hot": false,
-        "card_url": "cards/card_4.jpg"
+        "card_url": "cards/card_4.jpg",
+        "price_status": "paid",
+        "is_free": false
       },
       {
         "name": "HOME 𝗫 傷心欲絕 台北演出",
@@ -91,7 +99,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv042677b",
         "price": "預售票",
         "is_hot": false,
-        "card_url": "cards/card_5.jpg"
+        "card_url": "cards/card_5.jpg",
+        "price_status": "paid"
       },
       {
         "name": "【週三野孩】Jondoe無名氏Ｘ大竹研",
@@ -105,9 +114,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/03/c689f8a4dd7b478bb109619978f3d337.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10439/",
-        "price": "",
+        "price": "NT$ 350 - 400",
         "is_hot": false,
-        "card_url": "cards/card_6.jpg"
+        "card_url": "cards/card_6.jpg",
+        "price_status": "paid",
+        "is_free": false
       },
       {
         "name": "耶！復活了 -聖誕混沌大決戰-",
@@ -122,9 +133,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/09/0c1c39d3b3474f04b44a91ca20924193.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10471/",
-        "price": "",
+        "price": "票價待確認",
         "is_hot": false,
-        "card_url": "cards/card_7.jpg"
+        "card_url": "cards/card_7.jpg",
+        "price_status": "unknown",
+        "is_free": false
       }
     ],
     "cards": [
@@ -164,9 +177,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/12/07bbb2b920bd4af2a9c2c0c7b5a27d2e.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10493/",
-        "price": "",
+        "price": "免費",
         "is_hot": false,
-        "card_url": "cards/card_8.jpg"
+        "card_url": "cards/card_8.jpg",
+        "price_status": "free",
+        "is_free": true
       },
       {
         "name": "Chillin’Mother 聖誕金屬大戰｜醜毛衣特別企劃",
@@ -181,9 +196,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/05/37ca1fb4c91e44818a8dcb9a5b598567.jpeg",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10447/",
-        "price": "",
+        "price": "NT$ 400 - 500",
         "is_hot": false,
-        "card_url": "cards/card_9.jpg"
+        "card_url": "cards/card_9.jpg",
+        "price_status": "paid",
+        "is_free": false
       },
       {
         "name": "《聖誕》─ 王欣茹 X 吳思岑 X 林哲安 X 謝博安-12/24",
@@ -199,9 +216,11 @@
         "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/12/16/f89e5371381c45c4b7d92dea3854205a.png",
         "ticket_platform": "",
         "ticket_url": "https://streetvoice.com/gigs/10368/",
-        "price": "",
+        "price": "NT$ 600 - 750",
         "is_hot": false,
-        "card_url": "cards/card_10.jpg"
+        "card_url": "cards/card_10.jpg",
+        "price_status": "paid",
+        "is_free": false
       },
       {
         "name": "魚條《變形》——台北場",
@@ -216,7 +235,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv042981d",
         "price": "預售700元／現場800元",
         "is_hot": false,
-        "card_url": "cards/card_11.jpg"
+        "card_url": "cards/card_11.jpg",
+        "price_status": "paid"
       },
       {
         "name": "Legacy Presents王中平＆江念庭《中意一曲，念念...",
@@ -231,7 +251,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0429100",
         "price": "預售票 1980 元 / 現場票 2300 元 / 身障票 990 元（線上購票）",
         "is_hot": false,
-        "card_url": "cards/card_12.jpg"
+        "card_url": "cards/card_12.jpg",
+        "price_status": "paid"
       },
       {
         "name": "12.25  您好，我聽一下。Hello， Let me have a listen.",
@@ -244,7 +265,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0434298",
         "price": "｜票價Ticket",
         "is_hot": false,
-        "card_url": "cards/card_13.jpg"
+        "card_url": "cards/card_13.jpg",
+        "price_status": "unknown"
       },
       {
         "name": "Legacy Presents趙詠華＆于冠華",
@@ -259,7 +281,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv043029a",
         "price": "預售票 1980 元 / 現場票 2300 元 / 身障票 990 元（線上購票）",
         "is_hot": false,
-        "card_url": "cards/card_14.jpg"
+        "card_url": "cards/card_14.jpg",
+        "price_status": "paid"
       },
       {
         "name": "Wah SUB！020 暖空氣 ; 閃閃閃閃ＸManic Sheep",
@@ -274,7 +297,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv04332de",
         "price": "預售票",
         "is_hot": false,
-        "card_url": "cards/card_15.jpg"
+        "card_url": "cards/card_15.jpg",
+        "price_status": "paid"
       },
       {
         "name": "AFTER IMAGE",
@@ -287,9 +311,11 @@
         "image_url": "https://indievox.static.tixcraft.com/images/activity/26_iv0429409_3330dae38623d76c33b56f5f62f6a4b3.jpg",
         "ticket_platform": "Indievox",
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0429409",
-        "price": "",
+        "price": "售票",
         "is_hot": false,
-        "card_url": "cards/card_16.jpg"
+        "card_url": "cards/card_16.jpg",
+        "price_status": "paid",
+        "is_free": false
       }
     ],
     "cards": [
@@ -327,7 +353,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv042954d",
         "price": "單人預售票 700元 / 雙人預售套票 1200元 / 現場票 900元 / 身障票 350元（線上購票）",
         "is_hot": false,
-        "card_url": "cards/card_17.jpg"
+        "card_url": "cards/card_17.jpg",
+        "price_status": "paid"
       },
       {
         "name": "高雄場｜The Cheers Cheers  「Clove·Tou...",
@@ -342,7 +369,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0427755",
         "price": "票價｜單人預售 650 / 現場票 800",
         "is_hot": false,
-        "card_url": "cards/card_18.jpg"
+        "card_url": "cards/card_18.jpg",
+        "price_status": "paid"
       },
       {
         "name": "Unknown Event",
@@ -360,7 +388,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0422821",
         "price": "單人預售票",
         "is_hot": false,
-        "card_url": "cards/card_19.jpg"
+        "card_url": "cards/card_19.jpg",
+        "price_status": "paid"
       },
       {
         "name": "淺堤《沈默的鉅作》空間敘事三部曲 Part 2...",
@@ -375,7 +404,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0427142",
         "price": "｜票價｜NT$ 2,680／NT$ 2,080／NT$ 1,580／NT$ 980",
         "is_hot": false,
-        "card_url": "cards/card_20.jpg"
+        "card_url": "cards/card_20.jpg",
+        "price_status": "paid"
       },
       {
         "name": "國語作業簿 🎄台北歡樂耶誕城",
@@ -390,7 +420,8 @@
         "ticket_url": "https://www.indievox.com/activity/detail/26_iv0421171",
         "price": null,
         "is_hot": false,
-        "card_url": "cards/card_21.jpg"
+        "card_url": "cards/card_21.jpg",
+        "price_status": "unknown"
       }
     ],
     "cards": [
