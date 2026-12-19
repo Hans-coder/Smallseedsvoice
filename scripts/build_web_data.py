@@ -27,10 +27,11 @@ KNOWN_VENUES = [
     {"id": "riverside", "name": "河岸留言", "keywords": ["河岸留言", "西門紅樓展演館", "公館河岸"], "city": "台北市", "tagline": "西門紅樓・創作音樂的孵化搖籃", "vibe": "老字號經典"},
     {"id": "pipe", "name": "PIPE Live Music", "keywords": ["pipe live music", "水管音樂"], "city": "台北市", "tagline": "公館水岸・自來水抽水機房派對", "vibe": "水岸低頻"},
     {"id": "zepp", "name": "Zepp New Taipei", "keywords": ["zepp new taipei", "zepp"], "city": "新北市", "tagline": "新莊宏匯・日系頂規音場專場", "vibe": "頂級音場"},
-    {"id": "live_warehouse", "name": "駁二 LIVE WAREHOUSE", "keywords": ["live warehouse", "駁二"], "city": "高雄市", "tagline": "高雄港邊倉庫・南方聽團大本營", "vibe": "港都浪潮"},
+    {"id": "live_warehouse", "name": "駁二 LIVE WAREHOUSE", "keywords": ["live warehouse", "駁二"], "city": "高雄市", "tagline": "高雄港邊倉庫・南方現場音樂基地", "vibe": "港都浪潮"},
     {"id": "paramount", "name": "百樂門酒館", "keywords": ["百樂門酒館", "paramount bar"], "city": "高雄市", "tagline": "高雄熱血獨立龐克小酒館", "vibe": "南方地下核心"},
     {"id": "kpm", "name": "高流 (高雄流行音樂中心)", "keywords": ["高流", "高雄流行音樂中心", "鯨魚堤岸", "海音館"], "city": "高雄市", "tagline": "真愛碼頭・國際港灣音樂地標", "vibe": "港灣地標"},
-    {"id": "taipei_arena", "name": "台北小巨蛋 / 北流", "keywords": ["小巨蛋", "北流", "臺北流行音樂中心", "台北流行音樂中心"], "city": "台北市", "tagline": "大型萬人體育館與流行音樂中心", "vibe": "殿堂大場"},
+    {"id": "taipei_arena", "name": "台北小巨蛋", "keywords": ["小巨蛋"], "city": "台北市", "tagline": "台北大型演唱會場館", "vibe": "殿堂大場"},
+    {"id": "taipei_music_center", "name": "臺北流行音樂中心", "keywords": ["北流", "臺北流行音樂中心", "台北流行音樂中心"], "city": "台北市", "tagline": "南港的現場音樂場館", "vibe": "流行音樂現場"},
     {"id": "clapper", "name": "Clapper Studio", "keywords": ["clapper studio", "三創"], "city": "台北市", "tagline": "三創生活・科技聲光展演館", "vibe": "科技聲光"},
     {"id": "corridor", "name": "迴響音樂藝文展演空間", "keywords": ["迴響音樂", "sound live house"], "city": "台中市", "tagline": "台中老字號獨立搖滾溫床", "vibe": "台中搖滾現場"},
     {"id": "tiehua", "name": "鐵花村", "keywords": ["鐵花村"], "city": "台東縣", "tagline": "台東慢市集與草地原聲聚落", "vibe": "東岸原聲"},
@@ -43,9 +44,13 @@ def normalize_venue(venue_raw: str, location_raw: str) -> Dict[str, str]:
     for v in KNOWN_VENUES:
         for kw in v["keywords"]:
             if kw.lower() in combined:
+                display = v["name"]
+                if v["id"] == "taipei_music_center" and "表演廳" in venue_raw:
+                    display = venue_raw.strip()
                 return {
                     "venue_id": v["id"],
-                    "venue_display": v["name"],
+                    "venue_display": display,
+                    "venue_group": v["name"],
                     "city": v["city"],
                     "tagline": v.get("tagline", ""),
                     "vibe": v.get("vibe", "")
@@ -221,7 +226,7 @@ def build_data():
 
         # 累加展演空間計數
         vid = venue_info["venue_id"]
-        vname = venue_info["venue_display"]
+        vname = venue_info.get("venue_group", venue_info["venue_display"])
         if vid != "other":
             if vid not in venues_counter:
                 venues_counter[vid] = {

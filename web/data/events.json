@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19 01:03:53",
-  "total_events": 97,
+  "updated_at": "2026-12-19 14:20:45",
+  "total_events": 98,
   "total_free": 9,
   "total_hot": 0,
   "top_venues": [
@@ -45,12 +45,12 @@
       "count": 3
     },
     {
-      "id": "taipei_arena",
-      "name": "台北小巨蛋 / 北流",
+      "id": "taipei_music_center",
+      "name": "臺北流行音樂中心",
       "city": "台北市",
-      "tagline": "大型萬人體育館與流行音樂中心",
-      "vibe": "殿堂大場",
-      "count": 2
+      "tagline": "南港的現場音樂場館",
+      "vibe": "流行音樂現場",
+      "count": 3
     },
     {
       "id": "the_wall",
@@ -145,9 +145,9 @@
       "title": "2026 北流耶誕小鎮－耶誕老公公不在家2 - 12/19",
       "date": "2026-12-19",
       "time": "13:00",
-      "venue": "台北小巨蛋 / 北流",
-      "venue_id": "taipei_arena",
-      "location": "台北小巨蛋 / 北流",
+      "venue": "臺北流行音樂中心",
+      "venue_id": "taipei_music_center",
+      "location": "臺北流行音樂中心",
       "city": "台北市",
       "region": "雙北與北部",
       "price": "免費",
@@ -227,6 +227,27 @@
       "ticket_platform": "官方售票",
       "ticket_url": "https://streetvoice.com/gigs/10026/",
       "image_url": "https://akstatic.streetvoice.com/venue_activity_image/2026/09/25/a63f451d01e24cd2be205fe0f316b1e0.jpeg"
+    },
+    {
+      "id": "kktix_Atarayo ASIA TOUR 『夕立が去ったその後で』in TAIPEI_2026-12-19",
+      "title": "Atarayo ASIA TOUR 2026『夕立が去ったその後で』in TAIPEI",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "venue": "台北流行音樂中心・表演廳",
+      "venue_id": "taipei_music_center",
+      "location": "台北流行音樂中心・表演廳",
+      "city": "台北市",
+      "region": "雙北與北部",
+      "price": "NT$ 2,600 - 3,800",
+      "price_status": "paid",
+      "is_free": false,
+      "is_hot": false,
+      "performers": [
+        "Atarayo"
+      ],
+      "ticket_platform": "KKTIX",
+      "ticket_url": "https://binliveco.kktix.cc/events/sbgr01",
+      "image_url": "https://assets.kktix.io/upload_images/575152/KKTIX_EDM_1200_630_original.jpg"
     },
     {
       "id": "ev_4",
@@ -507,9 +528,9 @@
       "title": "2026 北流耶誕小鎮－耶誕老公公不在家2 - 12/20",
       "date": "2026-12-20",
       "time": "13:00",
-      "venue": "台北小巨蛋 / 北流",
-      "venue_id": "taipei_arena",
-      "location": "台北小巨蛋 / 北流",
+      "venue": "臺北流行音樂中心",
+      "venue_id": "taipei_music_center",
+      "location": "臺北流行音樂中心",
       "city": "台北市",
       "region": "雙北與北部",
       "price": "免費",

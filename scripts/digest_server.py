@@ -444,7 +444,7 @@ HTML_PAGE = """<!DOCTYPE html>
   <div style="display:flex; gap:8px; margin-top:10px; overflow-x:auto;">
     <button class="chip" onclick="loadMode('digest')" id="tabDigest" style="cursor:pointer; background:var(--primary); color:#fff;">📋 每週週報串</button>
     <button class="chip" onclick="loadMode('spotlights')" id="tabSpotlights" style="cursor:pointer;">🔥 單場爆款焦點 (8場)</button>
-    <button class="chip" onclick="loadMode('picks')" id="tabPicks" style="cursor:pointer;">🎧 小聲音私心推</button>
+    <button class="chip" onclick="loadMode('picks')" id="tabPicks" style="cursor:pointer;">🎧 現場私心推</button>
   </div>
 </div>
 
@@ -711,7 +711,7 @@ async function loadMode(mode) {{
       const r = await fetch('/api/candidates/picks');
       posts = await r.json();
       render();
-      showToast('🎧 已載入小聲音私心推貼文', 'ok');
+      showToast('🎧 已載入現場私心推貼文', 'ok');
     }} catch(e) {{ showToast('載入失敗: ' + e, 'err'); }}
   }}
 }}

@@ -14,6 +14,15 @@ from src.utils.text_cleaners import refine_image_url, clean_event_title
 
 logger = setup_logger(__name__)
 
+DEFAULT_ORGANIZER_FEEDS = (
+    "https://binliveco.kktix.cc/events.atom",
+)
+
+
+def _is_ticket_add_on(title: str) -> bool:
+    """A VIP upgrade needs an existing concert ticket; it is not a show."""
+    return bool(re.search(r'(?:VIP\s*Upgrade|VIP\s*升級|VIP\s*加購|限量[^】]*加購)', title, re.I))
+
 
 def _event_schedule(text: str) -> tuple:
     """Read a show date from a labeled field, never from Atom publish metadata."""
@@ -69,9 +78,11 @@ class KktixScraper(BaseScraper):
             # 2. Key search queries across subdomains (e.g. binliveco.kktix.cc)
             search_keywords = ["演唱會", "音樂祭", "巡迴", "livehouse", "live house", "流浪祭", "爛泥發芽", "Atarayo"]
             
-            feeds_to_scrape = [
-                ("https://kktix.com/events.atom?event_tag_ids_in=1", True)
-            ]
+            # Direct organizer feeds surface subdomain shows even when KKTIX's
+            # global tag/search index is incomplete. Fetch them before broad
+            # queries so the primary ticket page wins duplicate listings.
+            feeds_to_scrape = [(feed, False) for feed in self.config.get('organizer_feeds', DEFAULT_ORGANIZER_FEEDS)]
+            feeds_to_scrape.append(("https://kktix.com/events.atom?event_tag_ids_in=1", True))
             for kw in search_keywords:
                 kw_encoded = urllib.parse.quote(kw)
                 feeds_to_scrape.append(
@@ -89,6 +100,7 @@ class KktixScraper(BaseScraper):
 
         all_events = []
         seen_urls = set()
+        seen_shows = set()
         max_pages = self.config.get('max_pages', 3)
         ns = {'atom': 'http://www.w3.org/2005/Atom'}
 
@@ -144,7 +156,11 @@ class KktixScraper(BaseScraper):
                     if not event_data.get('date') or not today <= event_data['date'] <= max_date:
                         continue
                     event_data['activity_id'] = f"kktix_{clean_event_title(event_data['name'], preserve_year=False)}_{event_data['date']}"
+                    show_key = (event_data['activity_id'], str(event_data.get('venue_name') or '').casefold())
+                    if show_key in seen_shows:
+                        continue
                     seen_urls.add(ticket_url)
+                    seen_shows.add(show_key)
 
                     all_events.append(event_data)
                     time.sleep(0.05)
@@ -159,6 +175,8 @@ class KktixScraper(BaseScraper):
         """Parse an <atom:entry> element into an event dictionary"""
         try:
             title = entry.find('atom:title', ns).text or ''
+            if _is_ticket_add_on(title):
+                return None
             link_el = entry.find('atom:link', ns)
             event_url = link_el.attrib.get('href') if link_el is not None else ''
             content_el = entry.find('atom:content', ns)

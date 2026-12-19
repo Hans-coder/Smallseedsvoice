@@ -52,7 +52,7 @@ class TestCuratorFormatter(unittest.TestCase):
             highlight_song="大風吹"
         )
         self.assertEqual(post["type"], "curator_pick")
-        self.assertIn("【小聲音私心推 🎧】《草東沒有派對 專場巡演》", post["text"])
+        self.assertIn("【現場私心推 🎧】《草東沒有派對 專場巡演》", post["text"])
         self.assertIn(note, post["text"])
         self.assertIn("〈大風吹〉", post["text"])
         self.assertIn("Legacy Taipei", post["text"])

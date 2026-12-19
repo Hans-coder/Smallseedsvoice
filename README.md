@@ -1,10 +1,10 @@
-# Smallseedsvoice — 你的聽團小聲音 🎧
+# Smallseedsvoice — 揪要聽現場 🎧
 
-全台音樂演出自動化策展與展演空間探索系統。整合多平台爬蟲（KKTIX、iNDIEVOX、tixCraft、TicketPlus、StreetVoice），透過 AI 與品味策展轉化為高互動社群貼文，並提供專屬的「全台 Livehouse 展演空間探索地圖網站」。
+「揪要聽現場」是 Smallseedsvoice 旗下的台灣現場音樂搜尋網站，整理演唱會、音樂祭與其他現場表演。資料來源包含 KKTIX、iNDIEVOX、tixCraft、TicketPlus、StreetVoice 與 Legacy 官方節目表；活動資料仍持續擴充。
 
 ## 版本與本機預覽
 
-目前版本：`v0.9.0-preview.4`。前台頁面最下方、後台登入頁與管理頁都會顯示版本。版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+目前版本：`v0.9.0-preview.8`。前台頁面最下方、後台登入頁與管理頁都會顯示版本。版本紀錄見 [CHANGELOG.md](CHANGELOG.md)。
 
 每次要提供可比較的版本時，同步更新 `web/version.json` 與 `src/__init__.py`，測試後建立對應的 Git tag（格式：`v主版.次版.修訂版-preview.序號`）。預覽版 tag 只表示本地檢視基準，不代表已上線。既有提交 `b472257` 回溯標記為 `v0.9.0-preview.1`，該版當時尚未在頁面顯示版號。
 
@@ -16,7 +16,7 @@
 
 ```
                                ┌──► 模式 A：單場爆款焦點（愛心卡司、免費標籤、揪團 CTA）
-                               ├──► 模式 B：小聲音私心推（樂團短評、品味推薦、話語權 IP）
+                               ├──► 模式 B：現場私心推（各類演出短評）
 全台爬蟲引擎 ──► 策展格式引擎 ──┤
 (KKTIX, iNDIEVOX,              └──► 模式 C：升級版每週週報（亮點統計、日曆、導流至網站）
  StreetVoice, tixCraft)                   │
@@ -27,7 +27,7 @@
 
 1. **爆款社群貼文引擎 (`src/processor/curator_formatter.py`)**：
    - **單場爆款焦點 (Spotlight)**：主打免費音樂祭與熱門大卡司，採用 Unicode 粗體、愛心卡司 (`♥︎藝人`)、地點方框與社交揪團 CTA（促發 Threads 收藏與標記好友演算法）。
-   - **小聲音私心推 (Curator Pick)**：結合 Gemini AI 與獨立樂團策展口吻，專門推坑 Livehouse 特色專場與聲音風格，建立帳號專業度與話語權。
+   - **現場私心推 (Curator Pick)**：依已知資料撰寫演出短評，涵蓋個人歌手、J-pop、K-pop、樂團與音樂祭。
    - **升級版每週週報 (Smart Digest)**：整合全台演出日曆，精準提煉免費場與焦點大場，引導讀者至網站查閱地圖。
 
 2. **全台 Livehouse 展演空間地圖網站 (`web/index.html`)**：
@@ -38,7 +38,7 @@
 
 3. **進階預覽與編輯伺服器 (`scripts/digest_server.py`)**：
    - 支援電腦與手機（同 WiFi）開啟 `http://localhost:5055`。
-   - 頂部一鍵切換預覽「每週週報串」、「單場爆款候選」與「小聲音私心推」。
+   - 頂部一鍵切換預覽「每週週報串」、「單場爆款候選」與「現場私心推」。
    - 內建字數計量器、增刪圖片、即時編輯草稿，確認後可一鍵發布至 Threads。
    - 整合 `/web/` 路由直接預覽展演空間網站。
 

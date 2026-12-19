@@ -2,7 +2,7 @@
 Curator Formatter Module
 Responsible for packaging Taiwan music events into high-engagement Threads formats:
 1. Spotlight Post (單場焦點爆款 / 免費音樂祭 / 大活動) - 格式參考頂級社群帳號 (@sky_silp)
-2. Curator Pick Post (小聲音私心推) - 具備樂團風格評析、個人品味與話語權
+2. Curator Pick Post (現場私心推) - 分享各類現場演出的聆聽理由
 3. Conversational CTAs (社交型行動呼籲) - 觸發 Threads 演算法的「收藏」與「標記朋友」機制
 """
 
@@ -21,9 +21,9 @@ class CuratorFormatter:
 
     # 社交型行動召喚 (CTA) 庫
     CTA_TAG_FRIEND = [
-        "💬 標記那個每次都說要聽團、但最後放鳥的朋友一起衝 👥",
-        "💬 這陣容太扯了吧！快 @ 你那個聽團狂魔朋友 👇",
-        "💬 這場現場太香了，標記你想一起聽團的人！",
+        "💬 標記那個每次都說要看演出、但最後放鳥的朋友一起衝 👥",
+        "💬 這陣容你想跟誰一起看？快標記對方 👇",
+        "💬 這場你想揪誰一起去現場？",
         "💬 假日還不知道去哪晃？先轉發收藏起來，找朋友衝一波 🏃‍♂️",
     ]
 
@@ -133,7 +133,7 @@ class CuratorFormatter:
             cta_text = custom_cta
         elif price_badge == "免費":
             cta_text = random.choice([
-                "💬 免費入場太佛了吧！標記那個每次都喊沒錢聽團的朋友快衝 👥",
+                "💬 免費入場！標記想一起去聽現場的朋友 👥",
                 "💬 這週末免費去處有了！轉發分享給想一起聽歌的人 🎶"
             ])
         else:
@@ -182,10 +182,10 @@ class CuratorFormatter:
         highlight_song: Optional[str] = None
     ) -> Dict:
         """
-        生成「小聲音私心推」貼文
+        生成「現場私心推」貼文
         特色：
-        - 建立小聲音 IP 的音樂品味與話語權
-        - 強調聽團感受、現場氛圍、歌曲亮點
+        - 建立揪要聽現場的 的音樂品味與話語權
+        - 強調現場氛圍、歌曲亮點
         - 針對樂迷社群的互動設計
         """
         name = clean_event_title(event.get("name") or event.get("activity_name") or "演出")
@@ -198,7 +198,7 @@ class CuratorFormatter:
         price_badge = cls.format_price_badge(event)
 
         lines = [
-            f"【小聲音私心推 🎧】《{name}》\n",
+            f"【現場私心推 🎧】《{name}》\n",
             f"{curator_recommendation}\n",
         ]
 
@@ -223,7 +223,7 @@ class CuratorFormatter:
 
         return {
             "type": "curator_pick",
-            "title": f"小聲音私心推：{name}",
+            "title": f"現場私心推：{name}",
             "text": post_text,
             "images": images,
             "event": event
@@ -256,9 +256,9 @@ class CuratorFormatter:
             highlights.append(f"🔥 {hot_count} 場焦點熱門大專場")
 
         if highlights:
-            lines.append("、".join(highlights) + "，聽團行事曆準備排起來 🏃‍♂️\n")
+            lines.append("、".join(highlights) + "，現場行事曆準備排起來 🏃‍♂️\n")
         else:
-            lines.append("你的聽團行事曆排滿了嗎？\n")
+            lines.append("你的演出行事曆排滿了嗎？\n")
 
         lines.extend([
             "詳細每日場次請看下方串文整理 👇",

@@ -14,7 +14,7 @@ from src.scraper.ticketing.kktix_scraper import KktixScraper
 from src.scraper.ticketing.ticketplus_scraper import TicketPlusScraper
 from src.utils.date_parser import next_month_day, parse_taiwan_date
 from src.utils.text_cleaners import clean_event_title
-from scripts.build_web_data import build_data, clean_title
+from scripts.build_web_data import build_data, clean_title, normalize_venue
 
 
 class TestSourceCoverage(unittest.TestCase):
@@ -85,6 +85,47 @@ class TestSourceCoverage(unittest.TestCase):
         detail = scraper._fetch_detail('https://example.kktix.cc/events/show')
         self.assertEqual(detail['date'], show_date)
         self.assertEqual(detail['start_time'], '20:00')
+
+    def test_kktix_organizer_feed_keeps_main_show_not_vip_upgrade(self):
+        show_date = (datetime.now() + timedelta(days=2)).date().isoformat()
+        title = 'Atarayo ASIA TOUR 2026『夕立が去ったその後で』in TAIPEI'
+        xml = f'''<feed xmlns="http://www.w3.org/2005/Atom">
+          <entry><title>【演唱會】{title}</title>
+            <link href="https://binliveco.kktix.cc/events/sbgr01" />
+            <content type="html">活動時間：{show_date} 19:00 地點：臺北流行音樂中心・表演廳</content></entry>
+          <entry><title>【限量VIP Upgrade加購】{title}</title>
+            <link href="https://binliveco.kktix.cc/events/sbgr02" />
+            <content type="html">活動時間：{show_date} 19:00 地點：臺北流行音樂中心・表演廳</content></entry>
+          <entry><title>{title}</title>
+            <link href="https://binliveco.kktix.cc/events/kbrte" />
+            <content type="html">活動時間：{show_date} 19:00 地點：臺北流行音樂中心・表演廳</content></entry>
+        </feed>'''
+        scraper = KktixScraper({'max_pages': 1})
+        requests = []
+
+        def feed_response(url, timeout=None):
+            requests.append(url)
+            body = xml if url == 'https://binliveco.kktix.cc/events.atom' else '<feed xmlns="http://www.w3.org/2005/Atom" />'
+            return Mock(status_code=200, content=body.encode())
+
+        scraper.session.get = Mock(side_effect=feed_response)
+        scraper._fetch_detail = Mock(side_effect=lambda url: {
+            'price': 'TWD$3,800 / TWD$2,600' if url.endswith('sbgr01') else 'TWD$1,200',
+            'venue_name': '臺北流行音樂中心・表演廳',
+        })
+        with patch('src.scraper.ticketing.kktix_scraper.time.sleep'):
+            events = scraper.scrape_events_atom()
+        self.assertEqual(requests[0], 'https://binliveco.kktix.cc/events.atom')
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['ticket_url'], 'https://binliveco.kktix.cc/events/sbgr01')
+        self.assertIn('2,600', events[0]['price'])
+        self.assertEqual(events[0]['start_time'], '19:00')
+
+    def test_taipei_music_center_is_not_taipei_arena(self):
+        venue = normalize_venue('臺北流行音樂中心・表演廳', '')
+        self.assertEqual(venue['venue_id'], 'taipei_music_center')
+        self.assertEqual(venue['venue_display'], '臺北流行音樂中心・表演廳')
+        self.assertEqual(normalize_venue('台北小巨蛋', '')['venue_id'], 'taipei_arena')
 
     def test_indievox_pagination_and_duplicate_page(self):
         show_date = (datetime.now() + timedelta(days=2)).date().isoformat()

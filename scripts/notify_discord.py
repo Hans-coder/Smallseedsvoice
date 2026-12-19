@@ -104,7 +104,7 @@ def main():
         top_venue_names = ", ".join([v.get('name', '') for v in top_venues[:4] if v.get('name')])
 
         embed = {
-            "title": "🎧 【聽團小聲音】活動資料庫與發文後台已更新",
+            "title": "🎧 【揪要聽現場】活動資料庫與發文後台已更新",
             "description": "全台最新 Livehouse 音樂演出與 Threads 策展文案已完成同步，隨時可前往後台挑選發布！",
             "color": 0xf59e0b if error_msgs else 0x10b981, # 綠色正常，橘色警示
             "fields": [
@@ -145,7 +145,7 @@ def main():
     else:
         # Fallback or generic handling for other types (radar / sale)
         embed = {
-            "title": f"🔔 【聽團小聲音】{args.name}更新通知",
+            "title": f"🔔 【揪要聽現場】{args.name}更新通知",
             "color": 0x10b981,
             "description": f"已完成 `{args.type}` 排程資料更新！",
             "fields": [

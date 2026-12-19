@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>聽團小聲音 | 搜尋台灣演唱會、音樂祭與現場表演</title>
+  <title>揪要聽現場 | 搜尋台灣演唱會、音樂祭與現場表演</title>
   <meta name="description" content="整理台灣演唱會、音樂祭與 Livehouse 演出資訊。搜尋藝人、城市與場館，確認日期、票價，再前往官方活動頁。" />
-  <meta property="og:title" content="聽團小聲音 | 搜尋台灣演唱會、音樂祭與現場表演" />
+  <meta property="og:title" content="揪要聽現場 | 搜尋台灣演唱會、音樂祭與現場表演" />
   <meta property="og:description" content="搜尋想聽的現場演出，先看日期、場地與票價，再到官方頁確認詳情。" />
   <meta property="og:type" content="website" />
 
@@ -1122,13 +1122,13 @@
         gap: 8px;
       }
       .brand-block { min-width: 0; gap: 8px; }
-      .brand-stamp { flex: 0 0 auto; }
+      .brand-stamp { display: none; }
       .brand-titles { min-width: 0; }
       .brand-title {
         font-size: 1rem;
         white-space: nowrap;
       }
-      .brand-subtitle { display: none; }
+      .brand-subtitle { font-size: 0.62rem; }
       .header-actions { gap: 6px; flex: 0 0 auto; }
       .nav-btn { white-space: nowrap; padding: 7px 8px; }
       .threads-link span { display: none; }
@@ -1250,8 +1250,8 @@
       <div class="brand-block" id="nav-brand-reset" title="重設所有篩選並回首頁">
         <span class="brand-stamp">GIG</span>
         <div class="brand-titles">
-          <h1 class="brand-title">聽團小聲音</h1>
-          <span class="brand-subtitle">台灣現場音樂指南</span>
+          <h1 class="brand-title">揪要聽現場</h1>
+          <span class="brand-subtitle">by Smallseedsvoice</span>
         </div>
       </div>
 
@@ -1382,7 +1382,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-left">
-        <strong style="color: var(--text-main); font-family: var(--font-display);">聽團小聲音 · 台灣現場音樂指南</strong>
+        <strong style="color: var(--text-main); font-family: var(--font-display);">揪要聽現場 · by Smallseedsvoice</strong>
         <p>持續整理台灣演唱會、音樂祭與現場表演；活動與票價請以官方頁面為準。</p>
       </div>
       <div class="footer-links">
@@ -1415,7 +1415,7 @@
       'riverside': { tagline: '西門紅樓・創作搖籃', vibe: '經典傳承' },
       'pipe': { tagline: '公館水岸・抽水機房', vibe: '水岸派對' },
       'zepp': { tagline: '新莊宏匯・日系頂規', vibe: '頂級音場' },
-      'live_warehouse': { tagline: '高雄港邊倉庫', vibe: '南方聽團基地' },
+      'live_warehouse': { tagline: '高雄港邊倉庫', vibe: '南方現場音樂基地' },
       'paramount': { tagline: '高雄獨立龐克酒館', vibe: '南方地下核心' },
       'kpm': { tagline: '真愛碼頭・國際港灣', vibe: '高流海音館' },
       'taipei_arena': { tagline: '萬人體育館與北流', vibe: '殿堂級舞台' },
@@ -1926,9 +1926,9 @@
           nextDay.setDate(nextDay.getDate() + 1);
           dates = `${dateStr}/${nextDay.getFullYear()}${String(nextDay.getMonth() + 1).padStart(2, '0')}${String(nextDay.getDate()).padStart(2, '0')}`;
         }
-        const title = encodeURIComponent(`[聽團] ${e.title}`);
+        const title = encodeURIComponent(`[現場表演] ${e.title}`);
         const location = encodeURIComponent(`${e.venue} (${e.city})`);
-        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n${hasStartTime ? `本站收錄開演時間：${e.time}；日曆結束時間暫估為開演後 2 小時。` : '依演出日期建立全天提醒；開演鐘點請見官方活動資訊。'}\n實際演出時間與長度請以官方頁為準：${e.ticket_url || '無'}\n來源：聽團小聲音`);
+        const details = encodeURIComponent(`活動資訊：${e.title}\n場地：${e.venue}\n票價：${e.price}\n${hasStartTime ? `本站收錄開演時間：${e.time}；日曆結束時間暫估為開演後 2 小時。` : '依演出日期建立全天提醒；開演鐘點請見官方活動資訊。'}\n實際演出時間與長度請以官方頁為準：${e.ticket_url || '無'}\n來源：揪要聽現場 by Smallseedsvoice`);
 
         // Direct Google Calendar Web Link
         const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&ctz=Asia/Taipei&details=${details}&location=${location}`;
@@ -1950,7 +1950,7 @@
           + (performersText ? `➤ 卡司：${performersText}\n` : '')
           + (e.time ? `◷ 開演：${e.time}\n` : '')
           + `❑ 地點：[${e.city}] ${e.venue}\n`
-          + `💬 快標記聽團朋朋一起衝現場！\n`
+          + `💬 揪朋友一起衝現場！\n`
           + `🔗 官方活動資訊：${e.ticket_url || '未提供'}\n`
           + `🔎 更多演出：${window.location.origin + window.location.pathname}\n`
           + `🎧 追蹤 Threads：@smallseedsvoice`;

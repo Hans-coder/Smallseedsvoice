@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 create_social_cards.py
-全台音樂活動 / 聽團小聲音 官方社群圖卡產生器 (1080x1350, 4:5 比例)
+全台音樂活動 / 揪要聽現場 官方社群圖卡產生器 (1080x1350, 4:5 比例)
 套用日系雜誌感 Japanese Paper + 復古獨立音樂 Zine 風格雙層邊框。
 可為每週 Threads 串文 (Digest Posts) 與 單場焦點爆款 (Spotlight Posts) 自動生成套框圖卡。
 """
@@ -109,7 +109,7 @@ def generate_social_cards_html(cards_data: List[Dict], zoom_level: str = "1.0") 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>聽團小聲音 | 官方社群圖卡預覽庫</title>
+<title>揪要聽現場 | 官方社群圖卡預覽庫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
